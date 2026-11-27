@@ -1185,7 +1185,7 @@ export default class SynCalendar extends SynergyElement {
         focusedYear: this.focusedYear,
         navigation: {
           disabled: this.disabled,
-          label: `${this.yearBlockStart} - ${this.yearBlockStart + 11}`,
+          label: `${this.yearBlockStart}–${this.yearBlockStart + 11}`,
           nextDisabled: this.#isYearBlockNavigationDisabled(this.yearBlockStart, 12, bounds, navigable),
           nextLabel: this.localize.term('calendarNextYearBlock'),
           onChoose: () => this.#showDayView(),

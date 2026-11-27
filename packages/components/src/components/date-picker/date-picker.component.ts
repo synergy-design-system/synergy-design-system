@@ -38,6 +38,7 @@ import {
 } from '../calendar/utility/index.js';
 import SynIcon from '../icon/icon.component.js';
 import SynPopup from '../popup/popup.component.js';
+import SynTag from '../tag/tag.component.js';
 import styles from './date-picker.styles.js';
 import inputStyles from '../input/input.styles.js';
 import { enableDefaultSettings } from '../../utilities/defaultSettings/decorator.js';
@@ -65,6 +66,7 @@ import {
  * @dependency syn-calendar
  * @dependency syn-icon
  * @dependency syn-popup
+ * @dependency syn-tag
  *
  * @slot label - The input's label. Alternatively, you can use the `label` attribute.
  * @slot help-text - The input's help text. Alternatively, you can use the `help-text` attribute.
@@ -97,7 +99,9 @@ import {
  * @csspart segment - An editable day, month, or year spinbutton.
  * @csspart segment-literal - A locale-specific separator between fields.
  * @csspart range-separator - The separator between start and end date groups.
- * @csspart remove-date-button - A multiple-selection date's remove button.
+ * @csspart remove-date-button - A multiple-selection date or draft's remove button.
+ * @csspart tag - A selected date tag in multiple mode.
+ * @csspart tag-limit - The button showing the number of hidden dates and drafts.
  * @csspart expand-button - The calendar toggle button.
  * @csspart clear-button - The field's Clear button when clearable and a selection or draft is present.
  * @csspart calendar - The calendar component.
@@ -162,6 +166,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     'syn-calendar': SynCalendar,
     'syn-icon': SynIcon,
     'syn-popup': SynPopup,
+    'syn-tag': SynTag,
   };
 
   private readonly hasSlotController = new HasSlotController(
@@ -241,7 +246,17 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
 
   #hasFocus = false;
 
+  #datesExpanded = false;
+
+  #visibleTags = Number.POSITIVE_INFINITY;
+
+  #showAddGroup = true;
+
+  #tagObserver?: ResizeObserver;
+
   #customValidity = '';
+
+  #pasteError = '';
 
   @query('.popup') popup: SynPopup;
 
@@ -413,12 +428,17 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     if (this.hasUpdated && this.open) {
       this.#addOpenListeners();
     }
+    if (this.hasUpdated && this.mode === 'multiple') {
+      this.requestUpdate();
+    }
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.#hasFocus = false;
     this.#slotObserver?.disconnect();
+    this.#tagObserver?.disconnect();
+    this.#tagObserver = undefined;
     this.#removeOpenListeners();
     this.#settlePopup();
     this.#popupRevision += 1;
@@ -457,6 +477,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
       this.#settlePopup();
     }
     this.#updateValidity();
+    this.#measureTags();
     const pending = this.#pendingSegmentFocus;
     this.#pendingSegmentFocus = undefined;
     // Explicit actions may target a newly rendered group; locale-only updates must not steal outside focus.
@@ -469,6 +490,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
   @watch('mode')
   handleModeChange() {
     this.#valueRevision += 1;
+    this.#datesExpanded = false;
   }
 
   @watch(['disabled', 'readonly'])
@@ -476,6 +498,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     // An application state override cancels editing, unlike ordinary blur, which preserves invalid drafts.
     if (this.disabled || this.readonly) {
       this.open = false;
+      this.#datesExpanded = false;
       this.#syncSegments();
     }
   }
@@ -546,6 +569,14 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
 
   /** Focuses the first empty date segment, or the last active segment for a complete date. */
   focus(options?: FocusOptions) {
+    if (this.mode === 'multiple' && !this.disabled) {
+      this.#datesExpanded = true;
+      this.requestUpdate();
+      if (this.readonly) {
+        this.renderRoot.querySelector<HTMLElement>('.segments')?.focus(options);
+        return;
+      }
+    }
     const emptyGroup = this.#groups.findIndex(group => Object.values(group).some(value => value === null));
     if (emptyGroup >= 0) {
       this.#activeGroup = emptyGroup;
@@ -577,6 +608,9 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     this.#updateValidity();
     if (!this.validity.valid) {
       // Native validation uses a clipped proxy input, but correction belongs on a visible date segment.
+      if (this.mode === 'multiple') {
+        this.#datesExpanded = true;
+      }
       const invalid = this.#groups.findIndex(group => this.#isDraft(group)
         || (group.committed && isDateDisabled(parseIsoDate(group.committed)!, this.#getConstraints())));
       this.#activeGroup = Math.max(invalid, 0);
@@ -609,6 +643,71 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     return getSegmentLayout(this.localize.lang()).flatMap(token => (token.field ? [token.field] : []));
   }
 
+  #formatDate(value: string) {
+    const date = parseIsoDate(value);
+    if (!date) {
+      return value;
+    }
+    return getSegmentLayout(this.localize.lang()).map(token => (
+      token.field ? String(date[token.field]).padStart(token.field === 'year' ? 4 : 2, '0') : token.text
+    )).join('');
+  }
+
+  #measureTags() {
+    const container = this.renderRoot.querySelector<HTMLElement>('.segments');
+    const measure = this.renderRoot.querySelector<HTMLElement>('.tag-measure');
+    if (!this.isConnected || this.mode !== 'multiple' || !container || !measure) {
+      this.#tagObserver?.disconnect();
+      this.#tagObserver = undefined;
+      return;
+    }
+    if (!this.#tagObserver) {
+      this.#tagObserver = new ResizeObserver(() => this.#measureTags());
+      this.#tagObserver.observe(container);
+    }
+    this.#tagObserver.observe(measure);
+    const tags = Array.from(measure.querySelectorAll<HTMLElement>('[data-measure-item]'));
+    const limit = measure.querySelector<HTMLElement>('[data-measure-limit]');
+    const limitTag = limit?.querySelector<HTMLElement>('syn-tag');
+    const count = this.#multipleEntries().length;
+    const style = getComputedStyle(container);
+    const available = container.getBoundingClientRect().width
+      - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth)
+      - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const gap = parseFloat(getComputedStyle(measure).columnGap) || 0;
+    const widths = tags.map(tag => {
+      const itemStyle = getComputedStyle(tag);
+      return tag.getBoundingClientRect().width
+        + parseFloat(itemStyle.marginInlineStart) + parseFloat(itemStyle.marginInlineEnd);
+    });
+    let visible = count;
+    let occupied = widths.slice(0, count).reduce((sum, width) => sum + width, 0)
+      + Math.max(0, count - 1) * gap;
+    let limitWidth = 0;
+    if (limit && limitTag && occupied > available) {
+      while (visible > 0) {
+        visible -= 1;
+        occupied -= widths[visible] + (visible > 0 ? gap : 0);
+        limitTag.textContent = `+${count - visible}`;
+        limitWidth = limit.getBoundingClientRect().width;
+        if (occupied + limitWidth + (visible > 0 ? gap : 0) <= available) {
+          break;
+        }
+      }
+    }
+    const addWidth = widths[count];
+    const hasLimit = visible < count;
+    const showAddGroup = addWidth !== undefined && (count === 0 || (
+      occupied + addWidth + (visible > 0 ? gap : 0)
+      + (hasLimit ? limitWidth + gap : 0) <= available
+    ));
+    if (visible !== this.#visibleTags || showAddGroup !== this.#showAddGroup) {
+      this.#visibleTags = visible;
+      this.#showAddGroup = showAddGroup;
+      this.requestUpdate();
+    }
+  }
+
   #selectionValues() {
     // Keep form-facing data independent from visible draft groups and temporary before-change proposals.
     return normalizeCalendarValue(parseCalendarValue(this.#committedValue), this.mode);
@@ -635,6 +734,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     this.#activeGroup = Math.min(this.#activeGroup, this.#groups.length - 1);
     this.#buffers.clear();
     this.#batches.clear();
+    this.#pasteError = '';
     this.#updateCalendarValue();
   }
 
@@ -649,6 +749,10 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
       || this.#fields().some(field => this.#buffers.has(`${group.id}:${field}`));
   }
 
+  #multipleEntries() {
+    return this.#groups.filter(group => group.committed || this.#isDraft(group));
+  }
+
   #hasDrafts() {
     return this.#groups.some(group => this.#isDraft(group));
   }
@@ -659,8 +763,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
 
   #ensureAddGroup() {
     const last = this.#groups[this.#groups.length - 1];
-    if (this.mode === 'multiple' && (last.committed || this.#isDraft(last))) {
-      // Keep a separate untouched entry available; it does not invalidate an otherwise complete selection.
+    if (this.mode === 'multiple' && (!last || (last.committed && !this.#hasDrafts()))) {
       this.#groups.push(this.#newGroup());
     }
   }
@@ -755,7 +858,8 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
         }
       });
       this.#groups = [...unique.values()].sort((first, second) => first.committed.localeCompare(second.committed));
-      this.#groups.push(...drafts, this.#newGroup());
+      this.#groups.push(...drafts);
+      this.#ensureAddGroup();
     }
     this.#activeGroup = Math.min(this.#activeGroup, this.#groups.length - 1);
     this.requestUpdate();
@@ -820,10 +924,16 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     if (this.disabled) {
       return;
     }
-    this.#activeGroup = group;
+    const targetGroup = this.mode === 'multiple' && this.#groups[group]?.committed && !this.#isDraft(this.#groups[group])
+      ? this.#groups.findIndex(candidate => !candidate.committed || this.#isDraft(candidate))
+      : group;
+    if (targetGroup < 0) {
+      return;
+    }
+    this.#activeGroup = targetGroup;
     this.#activeField = field;
     this.requestUpdate();
-    const {id} = this.#groups[group];
+    const {id} = this.#groups[targetGroup];
     const target = this.renderRoot.querySelector<HTMLElement>(`[data-group-id="${id}"][data-segment="${field}"]`);
     if (target) {
       target.focus(options);
@@ -850,7 +960,11 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     // Ranges and pasted lists commit together; ordinary multiple-date edits commit only their own group.
     const groups = this.mode === 'range' ? this.#groups : this.#groups.filter(group => batch?.ids.includes(group.id) || group === active);
     // Do not partially publish a range or paste batch while any member is still incomplete or impossible.
-    if (groups.some(group => !this.#groupDate(group))) {
+    const constraints = this.mode === 'multiple' ? this.#getConstraints() : undefined;
+    if (groups.some(group => {
+      const date = parseIsoDate(this.#groupDate(group));
+      return !date || (constraints !== undefined && isDateDisabled(date, constraints));
+    })) {
       this.#refreshDraft();
       this.emit('syn-input');
       return;
@@ -881,6 +995,10 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     if (value !== previous) {
       this.emit('syn-change');
     }
+    if (this.mode === 'multiple' && this.shadowRoot?.activeElement instanceof HTMLElement
+      && this.shadowRoot.activeElement.dataset.groupId === String(active.id)) {
+      this.#focusField(this.#fields()[0], { preventScroll: true }, this.#groups.length - 1);
+    }
   }
 
   #removeDate(group: number) {
@@ -895,6 +1013,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     if (!this.#requestUserValue(value, value !== previous)) {
       return;
     }
+    this.#pasteError = '';
     if (target.batch !== undefined) {
       this.#restoreBatch(target.batch);
     }
@@ -906,7 +1025,41 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     if (value !== previous) {
       this.emit('syn-change');
     }
-    this.#focusField(this.#activeField);
+    this.focus({ preventScroll: true });
+  }
+
+  #removeDraft(target: DateInputGroup) {
+    if (this.mode !== 'multiple' || this.disabled || this.readonly || !this.#isDraft(target)) {
+      return;
+    }
+
+    this.#pasteError = '';
+    const batchId = target.batch;
+    const batch = batchId === undefined ? undefined : this.#batches.get(batchId);
+    if (batch && batchId !== undefined && batch.ids.length === 1) {
+      this.#restoreBatch(batchId);
+    } else if (batch) {
+      batch.ids = batch.ids.filter(id => id !== target.id);
+      if (target.committed) {
+        const remaining = this.#groups.find(group => batch.ids.includes(group.id));
+        if (remaining) {
+          remaining.committed = target.committed;
+        }
+      }
+      this.#groups = this.#groups.filter(group => group !== target);
+      this.#clearGroupBuffers(target);
+    } else if (target.committed) {
+      Object.assign(target, isoToSegments(target.committed), { edited: [] });
+      this.#clearGroupBuffers(target);
+    } else {
+      this.#groups = this.#groups.filter(group => group !== target);
+      this.#clearGroupBuffers(target);
+    }
+
+    this.#activeGroup = Math.max(0, this.#groups.length - 1);
+    this.#refreshDraft();
+    this.emit('syn-input');
+    this.focus({ preventScroll: true });
   }
 
   #updateValidity() {
@@ -927,9 +1080,19 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     if (this.#customValidity) {
       return this.#customValidity;
     }
+    if (this.#pasteError) {
+      return this.#pasteError;
+    }
     const values = this.#selectionValues();
     // A retained old value cannot make an unfinished visible draft eligible for normal submission.
     if (this.#hasDrafts()) {
+      const constraints = this.#getConstraints();
+      if (this.mode === 'multiple' && this.#groups.some(group => {
+        const date = this.#isDraft(group) ? parseIsoDate(this.#groupDate(group)) : null;
+        return date && isDateDisabled(date, constraints);
+      })) {
+        return 'Choose an available date.';
+      }
       return 'Enter a complete, valid date.';
     }
     if (this.mode === 'range' && values.length === 1) {
@@ -952,6 +1115,9 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     }
     this.#activeGroup = group;
     this.#activeField = segment as DateField;
+    if (this.mode === 'multiple' && !this.readonly) {
+      this.#datesExpanded = true;
+    }
     this.requestUpdate();
   }
 
@@ -985,7 +1151,8 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
       return;
     }
     // The open-popup Escape is dismissal only; a subsequent closed-popup Escape cancels unfinished editing.
-    if (event.key === 'Escape' && !this.open && this.#hasDrafts()) {
+    if (event.key === 'Escape' && !this.open && this.#hasDrafts()
+      && !(this.mode === 'multiple' && this.#datesExpanded)) {
       event.preventDefault();
       event.stopPropagation();
       this.#syncSegments();
@@ -1059,6 +1226,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
 
   #handleSegmentEditing(event: KeyboardEvent, field: DateField) {
     if (/^\d$/.test(event.key)) {
+      this.#pasteError = '';
       event.preventDefault();
       // Storybook and other enclosing shortcut handlers must not reinterpret digits consumed by this spinbutton.
       event.stopPropagation();
@@ -1085,12 +1253,14 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
       return;
     }
     if (['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
+      this.#pasteError = '';
       event.preventDefault();
       event.stopPropagation();
       this.#stepSegment(field, event.key);
       return;
     }
     if (event.key === 'Backspace' || event.key === 'Delete') {
+      this.#pasteError = '';
       event.preventDefault();
       event.stopPropagation();
       this.#buffers.delete(this.#bufferKey(field));
@@ -1102,6 +1272,12 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
       // Clearing an unused add-date group returns it to its neutral state, rather than leaving an invalid draft.
       if (!group.committed && group.batch === undefined && this.#fields().every(candidate => group[candidate] === null)) {
         group.edited = [];
+        this.#clearGroupBuffers(group);
+        if (this.mode === 'multiple' && this.#activeGroup < this.#groups.length - 1) {
+          this.#groups.splice(this.#activeGroup, 1);
+          this.#activeGroup = this.#groups.length - 1;
+          this.#focusField(field, { preventScroll: true });
+        }
       }
       this.#refreshDraft();
       this.emit('syn-input');
@@ -1140,11 +1316,28 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
       return;
     }
     event.preventDefault();
-    const fields = parsePastedSelection(event.clipboardData?.getData('text') ?? '', this.localize.lang(), this.mode);
+    const text = event.clipboardData?.getData('text') ?? '';
+    const fields = parsePastedSelection(text, this.localize.lang(), this.mode);
     // Unknown/ambiguous text leaves both the current draft and committed selection untouched.
     if (!fields) {
+      if (this.mode === 'multiple' && text.trim().split(/[\s,;]+/).length > 1) {
+        this.#pasteError = 'Paste complete, available dates.';
+        this.reportValidity();
+      }
       return;
     }
+    if (this.mode === 'multiple' && fields.length > 1) {
+      const constraints = this.#getConstraints();
+      if (fields.some(segments => {
+        const date = parseIsoDate(segmentsToIso(segments));
+        return !date || isDateDisabled(date, constraints);
+      })) {
+        this.#pasteError = 'Paste complete, available dates.';
+        this.reportValidity();
+        return;
+      }
+    }
+    this.#pasteError = '';
     const active = this.#groups[this.#activeGroup];
     // Replacing a member of an atomic paste first restores that whole pending operation.
     if (active.batch !== undefined) {
@@ -1183,6 +1376,10 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     }
 
     event.preventDefault();
+    if (this.mode === 'multiple' && !this.readonly) {
+      this.#datesExpanded = true;
+      this.requestUpdate();
+    }
 
     const segmentEl = path.find((node): node is HTMLElement => node instanceof HTMLElement
       && node.hasAttribute('data-segment'));
@@ -1196,7 +1393,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
       this.focus({ preventScroll: true });
     }
 
-    if (!this.readonly && !this.open) {
+    if (this.mode !== 'multiple' && !this.readonly && !this.open) {
       this.open = true;
     }
   }
@@ -1214,6 +1411,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     if (this.#ignoreCalendarEvents || this.disabled || this.readonly) {
       return;
     }
+    this.#pasteError = '';
     const values = normalizeCalendarValue(this.calendar.value, this.mode);
     // A first calendar range click is a picker draft, not a one-endpoint form value.
     if (this.mode === 'range' && values.length === 1) {
@@ -1301,6 +1499,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     queueMicrotask(() => {
       if (this.isConnected && this.#hasFocus && !this.matches(':focus-within')) {
         this.#finishSegment();
+        this.#datesExpanded = false;
         this.#showErrors = true;
         this.#reconcileGroups();
         this.#hasFocus = false;
@@ -1325,6 +1524,32 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
       this.#focusField(this.#activeField);
     }
   };
+
+  async #handleDatesKeyDown(event: KeyboardEvent) {
+    if (event.key === 'Escape' && !event.isComposing && !this.open && this.#datesExpanded) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.#datesExpanded = false;
+      this.requestUpdate();
+      await this.updateComplete;
+      if (!this.isConnected || !this.#hasFocus || this.#datesExpanded) {
+        return;
+      }
+      const target = this.renderRoot.querySelector<HTMLElement>(
+        this.readonly ? '.segments' : '.tag-limit, [part="expand-button"]',
+      );
+      target?.focus({ preventScroll: true });
+    }
+  }
+
+  #expandDates() {
+    if (this.disabled) {
+      return;
+    }
+    this.#datesExpanded = true;
+    this.requestUpdate();
+    this.focus({ preventScroll: true });
+  }
 
   #handleClearClick() {
     this.#clearSelection();
@@ -1369,25 +1594,37 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     this.ownerDocument.removeEventListener('keydown', this.#handleDocumentKeyDown);
   }
 
-  #renderSegment(field: DateField, group: number) {
+  #segmentText(field: DateField, segments: DateInputGroup) {
+    const value = segments[field];
+    const label = getDateFieldName(this.localize.lang(), field);
+    const initial = label.slice(0, 1).toLocaleUpperCase(this.localize.lang());
+    const placeholder = (/^[A-Z]$/.test(initial) ? initial : field[0].toUpperCase())
+      .repeat(field === 'year' ? 4 : 2);
+    const display = value === null ? placeholder : String(value).padStart(field === 'year' ? 4 : 2, '0');
+    return this.#buffers.get(`${segments.id}:${field}`) ?? display;
+  }
+
+  #renderSegment(field: DateField, group: number, measure = false) {
     const segments = this.#groups[group];
     const value = segments[field];
     const buffer = this.#buffers.get(this.#bufferKey(field, group));
-    const placeholder = field === 'year' ? 'yyyy' : `${field[0]}${field[0]}`;
     const { max, min } = segmentBounds(field, segments);
     const label = getDateFieldName(this.localize.lang(), field);
     const groupLabel = this.mode === 'range' ? ['Start date', 'End date'][group] : `Date ${group + 1}`;
-    let valueText = value === null ? placeholder : String(value);
+    let valueText = value === null ? this.#segmentText(field, segments) : String(value);
     if (field === 'month' && value !== null) {
       valueText = getMonthNames(this.localize.lang())[value - 1];
     }
-    const display = value === null ? placeholder : String(value).padStart(field === 'year' ? 4 : 2, '0');
+    const classes = classMap({ segment: true, 'segment--empty': value === null, 'segment--year': field === 'year' });
+    if (measure) {
+      return html`<span class=${classes}>${this.#segmentText(field, segments)}</span>`;
+    }
     const segmentId = `segment-label-${segments.id}-${field}`;
     const hasLabel = !!this.label || this.hasSlotController.test('label');
     return html`
       <span class="sr-only" id=${segmentId}>${this.mode === 'single' ? label : `${groupLabel} ${label}`}</span>
       <span
-        class=${classMap({ segment: true, 'segment--empty': value === null, 'segment--year': field === 'year' })}
+        class=${classes}
         data-segment=${field}
         data-group=${group}
         data-group-id=${segments.id}
@@ -1410,7 +1647,46 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
         @focus=${this.#handleSegmentFocus}
         @blur=${this.#handleSegmentBlur}
         @paste=${this.#handleSegmentPaste}
-      >${buffer ?? display}</span>
+      >${this.#segmentText(field, segments)}</span>
+    `;
+  }
+
+  #renderDateEntry(segments: DateInputGroup, group: number, measure = false) {
+    const layout = getSegmentLayout(this.localize.lang());
+    const draft = this.mode === 'multiple' && this.#isDraft(segments);
+    const text = layout.map(token => (token.field ? this.#segmentText(token.field, segments) : token.text)).join('');
+    return html`
+      <span class="date-entry" ?data-measure-item=${measure}>
+        ${repeat(layout, (token, index) => token.field ?? `literal-${index}`, token => (token.field
+    ? this.#renderSegment(token.field, group, measure)
+    : html`<span class="segment-literal" part=${ifDefined(measure ? undefined : 'segment-literal')} aria-hidden="true">${token.text}</span>`))}
+        ${draft && !this.disabled && !this.readonly ? html`
+          <button
+            class="remove-date"
+            part=${ifDefined(measure ? undefined : 'remove-date-button')}
+            type="button"
+            aria-label=${`${this.localize.term('clearEntry')} ${text}`}
+            @click=${() => this.#removeDraft(segments)}
+          ><syn-icon library="system" name="x-lg"></syn-icon></button>
+        ` : nothing}
+      </span>
+    `;
+  }
+
+  #renderDateTag(item: DateInputGroup, measure = false) {
+    return html`
+      <syn-tag part=${ifDefined(measure ? undefined : 'tag')} size=${this.size} ?data-measure-item=${measure}>
+        ${this.#formatDate(item.committed)}
+        ${!this.disabled && !this.readonly ? html`
+          <button
+            class="remove-date"
+            part=${ifDefined(measure ? undefined : 'remove-date-button')}
+            type="button"
+            aria-label=${`${this.localize.term('clearEntry')} ${this.#formatDate(item.committed)}`}
+            @click=${() => this.#removeDate(this.#groups.indexOf(item))}
+          ><syn-icon library="system" name="x-lg"></syn-icon></button>
+        ` : nothing}
+      </syn-tag>
     `;
   }
 
@@ -1423,6 +1699,9 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     const hasLabel = Boolean(this.label || hasLabelSlot);
     const hasHelpText = Boolean(this.helpText || hasHelpTextSlot);
     const hasClearIcon = this.clearable && (!this.disabled && !this.readonly) && (!!this.value || this.#hasDrafts());
+    const entries = this.mode === 'multiple' ? this.#multipleEntries() : [];
+    const addGroup = this.mode === 'multiple' && (!this.readonly || !this.#committedValue)
+      ? this.#groups.find(item => !entries.includes(item)) : undefined;
 
     return html`
       <div
@@ -1439,6 +1718,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
         part="form-control"
         @focusin=${this.#handleFocusIn}
         @focusout=${this.#handleFocusOut}
+        @keydown=${this.#handleDatesKeyDown}
       >
         <span class="sr-only" id="validation-message" role="alert">${this.#showErrors ? this.validationMessage : ''}</span>
         <label
@@ -1464,12 +1744,14 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
             <div
               class=${classMap({
                 input: true,
+                'input--dates-expanded': this.mode === 'multiple' && this.#datesExpanded,
                 'input--disabled': this.disabled,
                 'input--empty': !this.value,
                 'input--focused': this.#hasFocus,
                 'input--large': this.size === 'large',
                 'input--medium': this.size === 'medium',
                 'input--multiple-dates': this.mode !== 'single',
+                'input--multiple-selection': this.mode === 'multiple',
                 'input--readonly': this.readonly,
                 'input--small': this.size === 'small',
                 'input--standard': !this.readonly,
@@ -1488,25 +1770,41 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
                 class="input__control segments"
                 part="input"
                 role="group"
+                tabindex=${this.mode === 'multiple' && this.readonly && !this.disabled ? '0' : '-1'}
               >
-                ${repeat(this.#groups, segments => segments.id, (segments, group) => html`
+                ${this.mode === 'multiple' ? html`
+                  ${repeat(this.#groups, item => item.id, (item, group) => {
+    const index = entries.indexOf(item);
+    if (index < 0) {
+      return item === addGroup && (this.#datesExpanded || this.#showAddGroup)
+        ? this.#renderDateEntry(item, group) : nothing;
+    }
+    if (!this.#datesExpanded && index >= this.#visibleTags) {
+      return nothing;
+    }
+    return this.#isDraft(item)
+      ? this.#renderDateEntry(item, group) : this.#renderDateTag(item);
+  })}
+                  ${!this.#datesExpanded && this.#visibleTags < entries.length ? html`
+        <button
+          class="tag-limit"
+          part="tag-limit"
+          type="button"
+          aria-expanded="false"
+          ?disabled=${this.disabled}
+          @click=${this.#expandDates}
+        ><syn-tag size=${this.size}>+${entries.length - this.#visibleTags}</syn-tag></button>
+      ` : nothing}
+                  <div class="tag-measure" aria-hidden="true" inert>
+                    ${entries.map(item => (this.#isDraft(item)
+    ? this.#renderDateEntry(item, this.#groups.indexOf(item), true) : this.#renderDateTag(item, true)))}
+                    ${addGroup ? this.#renderDateEntry(addGroup, this.#groups.indexOf(addGroup), true) : nothing}
+                    <button class="tag-limit tag-measure-limit" data-measure-limit type="button"><syn-tag size=${this.size}>+0</syn-tag></button>
+                  </div>
+                ` : repeat(this.#groups, segments => segments.id, (segments, group) => html`
                   ${this.mode === 'range' && group === 1
-                    ? html`<span class="segment-literal" part="range-separator" aria-hidden="true"> - </span>` : nothing}
-                  <span class="date-entry">
-                    ${repeat(getSegmentLayout(this.localize.lang()), (token, index) => token.field ?? `literal-${index}`, token => (token.field
-                      ? this.#renderSegment(token.field, group)
-                      : html`<span class="segment-literal" part="segment-literal" aria-hidden="true">${token.text}</span>`))}
-                    ${this.mode === 'multiple' && segmentsToIso(segments) ? html`
-                      <button
-                        class="remove-date"
-                        part="remove-date-button"
-                        type="button"
-                        aria-label=${`${this.localize.term('clearEntry')} ${segmentsToIso(segments)}`}
-                        ?disabled=${this.disabled || this.readonly}
-                        @click=${() => this.#removeDate(group)}
-                      ><syn-icon library="system" name="x-circle-fill"></syn-icon></button>
-                    ` : nothing}
-                  </span>
+                    ? html`<span class="segment-literal" part="range-separator" aria-hidden="true">${'\u00a0–\u00a0'}</span>` : nothing}
+                  ${this.#renderDateEntry(segments, group)}
                 `)}
               </div>
               <input
@@ -1521,10 +1819,6 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
                 @focus=${() => this.#focusField(this.#activeField)}
                 @invalid=${this.#handleInvalid}
               />
-
-              <span class="input__suffix" part="suffix">
-                <slot name="suffix"></slot>
-              </span>
 
               ${hasClearIcon
                 ? html`
@@ -1544,6 +1838,10 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
                   `
                 : ''}
 
+              <span class="input__suffix" part="suffix">
+                <slot name="suffix"></slot>
+              </span>
+
               <button
                 class="date-picker__expand-button"
                 part="expand-button"
@@ -1553,7 +1851,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
                 aria-expanded=${this.open}
                 aria-controls="calendar"
                 @click=${this.#handleToggle}
-                tabindex="-1"
+                tabindex=${this.mode === 'multiple' ? '0' : '-1'}
                 ?disabled=${this.disabled || this.readonly}
               >
                 <slot class="date-picker__expand-icon" name="expand-icon" part="expand-icon">

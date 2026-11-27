@@ -35,6 +35,7 @@ import '@synergy-design-system/components/components/date-picker/date-picker.js'
  * @dependency syn-calendar
  * @dependency syn-icon
  * @dependency syn-popup
+ * @dependency syn-tag
  *
  * @slot label - The input's label. Alternatively, you can use the `label` attribute.
  * @slot help-text - The input's help text. Alternatively, you can use the `help-text` attribute.
@@ -67,7 +68,9 @@ import '@synergy-design-system/components/components/date-picker/date-picker.js'
  * @csspart segment - An editable day, month, or year spinbutton.
  * @csspart segment-literal - A locale-specific separator between fields.
  * @csspart range-separator - The separator between start and end date groups.
- * @csspart remove-date-button - A multiple-selection date's remove button.
+ * @csspart remove-date-button - A multiple-selection date or draft's remove button.
+ * @csspart tag - A selected date tag in multiple mode.
+ * @csspart tag-limit - The button showing the number of hidden dates and drafts.
  * @csspart expand-button - The calendar toggle button.
  * @csspart clear-button - The field's Clear button when clearable and a selection or draft is present.
  * @csspart calendar - The calendar component.

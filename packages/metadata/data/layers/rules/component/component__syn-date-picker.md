@@ -29,6 +29,10 @@ A date picker component for selecting dates.
 
 - Make clear whether users should choose one date, a continuous period, or several separate dates.
 - For a date range, clearly identify the start and end dates. Do not treat the period as complete until both have been chosen.
+- In multiple mode, selected dates appear as removable tags. Expand the field to see all dates and enter another date; open the calendar independently with its button.
+- In multiple mode, finish or remove the current typed date before starting another. A new entry is offered only after the date is complete and available.
+- A pasted list of multiple dates is rejected as a whole if any date is invalid or unavailable; the current entry is retained for correction.
+- In collapsed multiple mode, selected dates and unfinished drafts that do not fit on one line are counted in +N. An unused blank entry is shown only when it fits and is not included in the count. Unfinished drafts can be removed or corrected after expanding the field.
 - Allow users to correct or clear their entry without restarting the surrounding task.
 - Avoid preselecting a date unless it is a meaningful default for the task. Do not imply that users have made a choice they have not confirmed.
 
@@ -45,6 +49,11 @@ A date picker component for selecting dates.
 - Explain what needs to change with a specific message, such as "Choose a date within the next 30 days", rather than only stating "Invalid date".
 - Do not accept an incomplete date or date range as a finished answer when users submit the form.
 - Wrap the date picker in syn-validate for consistent inline or tooltip validation messages, including custom messages.
+
+### Localization and Mobile
+
+- The field order and separators, calendar language, and week start follow the effective lang. Values remain whitespace-separated ISO dates.
+- The calendar currently opens in a popup at all viewport sizes. Mobile keyboard entry needs device-specific verification; a bottom sheet is not implemented.
 
 ## Accessibility
 

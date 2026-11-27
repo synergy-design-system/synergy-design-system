@@ -30,6 +30,7 @@ export default {
         'Make clear whether users should choose one date, a continuous period, or several separate dates.',
         'For a date range, clearly distinguish the start, the end, and the days in between.',
         'Wait until both the start and end dates are chosen before treating a date range as complete.',
+        'The Today, This month, and This year controls navigate to the current period without selecting a date.',
         'Allow users to correct or clear their selection without restarting the surrounding task.',
       ],
       id: 'selection_behavior',
@@ -47,6 +48,7 @@ export default {
     {
       content: [
         'Use month and weekday names in the language of the surrounding interface.',
+        'The first weekday follows the effective locale; adjacent-month days remain visible in the six-week day grid.',
         'Keep date numbers easy to scan. Additional labels or symbols should support the date rather than obscure it.',
         'Explain unfamiliar symbols near the calendar instead of relying on users to interpret them.',
         'Provide enough space for readable labels and comfortable selection, including on smaller screens.',

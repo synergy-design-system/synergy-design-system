@@ -8,7 +8,6 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import type { SynSelect } from '@synergy-design-system/components';
 import { html } from 'lit';
 import { userEvent } from 'storybook/test';
-import { openSelect } from '../../src/helpers/select.js';
 import {
   generateScreenshotStory,
   generateStoryDescription,
@@ -23,6 +22,21 @@ import { Chromatic_Modes_All } from '../../.storybook/modes.js';
 const { args, argTypes } = storybookDefaults('syn-select');
 const { overrideArgs } = storybookHelpers('syn-select');
 const { generateTemplate } = storybookTemplate('syn-select');
+
+const openSelect = (selector: string, withOptgroup: boolean = true) => html`
+  <script>
+    const promises = [
+      customElements.whenDefined('syn-select'),
+      ${withOptgroup} ? customElements.whenDefined('syn-optgroup') : Promise.resolve(),
+      customElements.whenDefined('syn-option')
+    ];
+
+    Promise.all(promises).then(async () => {
+      const elm = document.querySelector('${selector}');
+      await elm?.show();
+    });
+  </script>
+`;
 
 const meta: Meta = {
   args,

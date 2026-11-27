@@ -46,6 +46,8 @@ export const renderCalendarItem = (options: CalendarItemOptions) => {
       aria-current=${states.today ? 'date' : 'false'}
       class=${classMap({
         'calendar-item': true,
+        'calendar-item--fade-end': !!options.rangeFadeEnd,
+        'calendar-item--fade-start': !!options.rangeFadeStart,
         ...Object.fromEntries(descriptors.map(({ enabled, name }) => [`calendar-item--${name}`, enabled])),
       })}
       data-kind=${options.kind}
@@ -66,6 +68,7 @@ export const renderCalendarItem = (options: CalendarItemOptions) => {
 export const renderCalendarNavigation = (options: CalendarNavigationOptions) => html`
   <syn-icon-button
     @click=${options.onPrevious}
+    color="primary"
     exportparts="base:previous-button__base"
     label=${options.previousLabel}
     library="system"
@@ -88,6 +91,7 @@ export const renderCalendarNavigation = (options: CalendarNavigationOptions) => 
   ` : html`<span part="navigation-label">${options.label}</span>`}
   <syn-icon-button
     @click=${options.onNext}
+    color="primary"
     exportparts="base:next-button__base"
     label=${options.nextLabel}
     library="system"

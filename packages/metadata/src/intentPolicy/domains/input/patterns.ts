@@ -277,6 +277,23 @@ export const inputPatterns: IntentUsagePattern[] = [
       },
     },
     priority: 100,
+    structure: {
+      component: 'syn-date-picker',
+      config: {
+        contentRules: [{
+          code: 'DATE_PICKER_LABEL_REQUIRED',
+          kind: 'requiredAnyContentSource',
+          message: 'Date pickers should provide a label, either through the label property or the label slot.',
+          rationale: 'A descriptive label gives the date field an accessible name and explains the purpose of the selection.',
+          severity: 'warning',
+          sources: [
+            { kind: 'prop', prop: 'label' },
+            { kind: 'slot', slot: 'label' },
+          ],
+          suggestedFix: 'Provide a non-empty label property or add content to the label slot.',
+        }],
+      },
+    },
     target: { id: 'component:syn-date-picker', kind: 'component', name: 'syn-date-picker' },
     targetRole: 'standalone',
   },
@@ -293,6 +310,23 @@ export const inputPatterns: IntentUsagePattern[] = [
       },
     },
     priority: 100,
+    structure: {
+      component: 'syn-date-picker',
+      config: {
+        contentRules: [{
+          code: 'DATE_PICKER_LABEL_REQUIRED',
+          kind: 'requiredAnyContentSource',
+          message: 'Date pickers should provide a label, either through the label property or the label slot.',
+          rationale: 'A descriptive label gives the date field an accessible name and explains the purpose of the selection.',
+          severity: 'warning',
+          sources: [
+            { kind: 'prop', prop: 'label' },
+            { kind: 'slot', slot: 'label' },
+          ],
+          suggestedFix: 'Provide a non-empty label property or add content to the label slot.',
+        }],
+      },
+    },
     target: { id: 'component:syn-date-picker', kind: 'component', name: 'syn-date-picker' },
     targetRole: 'standalone',
   },
@@ -306,6 +340,23 @@ export const inputPatterns: IntentUsagePattern[] = [
       },
     },
     priority: 100,
+    structure: {
+      component: 'syn-date-picker',
+      config: {
+        contentRules: [{
+          code: 'DATE_PICKER_LABEL_REQUIRED',
+          kind: 'requiredAnyContentSource',
+          message: 'Date pickers should provide a label, either through the label property or the label slot.',
+          rationale: 'A descriptive label gives the date field an accessible name and explains the purpose of the selection.',
+          severity: 'warning',
+          sources: [
+            { kind: 'prop', prop: 'label' },
+            { kind: 'slot', slot: 'label' },
+          ],
+          suggestedFix: 'Provide a non-empty label property or add content to the label slot.',
+        }],
+      },
+    },
     target: { id: 'component:syn-date-picker', kind: 'component', name: 'syn-date-picker' },
     targetRole: 'standalone',
   },

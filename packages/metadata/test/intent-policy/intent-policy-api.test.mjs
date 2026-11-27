@@ -73,6 +73,53 @@ describe('intent policy api (separate from integration tests)', () => {
     }
   });
 
+  for (const [intent, mode] of [
+    ['input.date.day', 'single'],
+    ['input.date.range', 'range'],
+    ['input.date.multiple', 'multiple'],
+  ]) {
+    it(`warns about missing labels without invalidating ${intent}`, async () => {
+      const { validateComponent } = await loadPublicApi();
+      const fixture = await createFixtureDataDir();
+
+      try {
+        for (const labelContent of [
+          {},
+          { props: { label: '   ' } },
+          { props: { label: 'Appointment' } },
+          { children: [{ component: 'text', slot: 'label', text: 'Appointment' }] },
+        ]) {
+          const response = await validateComponent({
+            component: 'syn-date-picker',
+            framework: 'react-web-components',
+            includePhases: ['experimental'],
+            intent,
+            structure: {
+              component: 'syn-date-picker',
+              ...labelContent,
+              props: { mode, ...labelContent.props },
+            },
+          }, {
+            dataDir: fixture.dataDir,
+          });
+
+          assert.strictEqual(response.errors, undefined);
+          assert.notStrictEqual(response.data, null);
+          assert.strictEqual(response.data.valid, true);
+          const labelIssue = response.data.issues.find(issue => issue.code === 'DATE_PICKER_LABEL_REQUIRED');
+          const hasLabel = Boolean(labelContent.props?.label?.trim() || labelContent.children?.length);
+          if (hasLabel) {
+            assert.strictEqual(labelIssue, undefined);
+          } else {
+            assert.strictEqual(labelIssue?.severity, 'warning');
+          }
+        }
+      } finally {
+        await fixture.cleanup();
+      }
+    });
+  }
+
   it('resolves structural usage patterns for confirmation dialogs', async () => {
     const { resolveIntent } = await loadPublicApi();
     const fixture = await createFixtureDataDir();

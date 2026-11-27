@@ -2058,84 +2058,120 @@
         }
       },
       "bullet-series-default": {
-        "title": { "value": "Bullet Chart", "type": "text" },
+        "title": {
+          "value": "Bullet Chart",
+          "type": "text"
+        },
         "description": {
           "value": "Bullet charts provide a compact comparison of a measured value with a reference range. Use them to monitor operating conditions, production metrics or other KPIs against their expected limits. In this implementation, the bar shows the range and the contrasting marker shows the actual value. Label the metric and its units, and provide a text alternative or data table.",
           "type": "text"
         }
       },
       "bullet-series-preset": {
-        "title": { "value": "Bullet Chart Configuration", "type": "text" },
+        "title": {
+          "value": "Bullet Chart Configuration",
+          "type": "text"
+        },
         "description": {
           "value": "Configure a bullet chart via the chart config with `type: 'synBullet'` or with the `seriesBullet` preset function. Each data item requires numeric `start`, `end` and `current` values: the range extends from `start` to `end` and the marker shows `current`, which can be inside or outside the range. Range thickness adapts to the available category space and is capped by `barMaxWidth` by default.",
           "type": "text"
         }
       },
       "bullet-series-vertical": {
-        "title": { "value": "Vertical Bullet Chart", "type": "text" },
+        "title": {
+          "value": "Vertical Bullet Chart",
+          "type": "text"
+        },
         "description": {
           "value": "Place categories on the x-axis and values on the y-axis to compare actual values with their reference ranges vertically. This orientation works well for a small number of categories.",
           "type": "text"
         }
       },
       "bullet-series-horizontal": {
-        "title": { "value": "Horizontal Bullet Chart", "type": "text" },
+        "title": {
+          "value": "Horizontal Bullet Chart",
+          "type": "text"
+        },
         "description": {
           "value": "Place categories on the y-axis and values on the x-axis. Horizontal bullets provide more room for category labels and can be useful for compact KPI dashboards.",
           "type": "text"
         }
       },
       "bullet-series-color-by": {
-        "title": { "value": "Bullet Chart Color Assignment", "type": "text" },
+        "title": {
+          "value": "Bullet Chart Color Assignment",
+          "type": "text"
+        },
         "description": {
           "value": "Use `colorBy: 'data'` to assign range colors by item or `colorBy: 'series'` to give the items in a series the same color.",
           "type": "text"
         }
       },
       "bullet-series-palette": {
-        "title": { "value": "Bullet Chart Palette", "type": "text" },
+        "title": {
+          "value": "Bullet Chart Palette",
+          "type": "text"
+        },
         "description": {
           "value": "Use the `palette` attribute to apply another Synergy chart color palette to the bullet series.",
           "type": "text"
         }
       },
       "bullet-series-custom-color": {
-        "title": { "value": "Bullet Chart Custom Colors", "type": "text" },
+        "title": {
+          "value": "Bullet Chart Custom Colors",
+          "type": "text"
+        },
         "description": {
           "value": "Set `itemStyle` on the series or on individual data items to customize range colors, border or shadows. Use Synergy chart tokens and keep the actual-value marker distinguishable from the range.",
           "type": "text"
         }
       },
       "bullet-series-tooltip": {
-        "title": { "value": "Bullet Chart Tooltip", "type": "text" },
+        "title": {
+          "value": "Bullet Chart Tooltip",
+          "type": "text"
+        },
         "description": {
           "value": "Enable a tooltip to inspect the range and actual value on hover. Set a `name` on each data item to show it in the tooltip. Without a name, the category label is used instead. Set `tooltip.axisPointer.type` to `'shadow'` to highlight the corresponding category and compare values across series.",
           "type": "text"
         }
       },
       "bullet-series-legend": {
-        "title": { "value": "Bullet Chart Legend", "type": "text" },
+        "title": {
+          "value": "Bullet Chart Legend",
+          "type": "text"
+        },
         "description": {
           "value": "Show a legend for named bullet items so users can identify ranges and toggle individual items.",
           "type": "text"
         }
       },
       "bullet-series-value-range": {
-        "title": { "value": "Bullet Chart Value Range", "type": "text" },
+        "title": {
+          "value": "Bullet Chart Value Range",
+          "type": "text"
+        },
         "description": {
           "value": "Set `min` and `max` on the value axis to keep the scale consistent across charts or updates. Include the relevant range endpoints and actual values so they remain visible.",
           "type": "text"
         }
       },
       "bullet-series-custom-width": {
-        "title": { "value": "Bullet Chart Custom Range Width", "type": "text" },
+        "title": {
+          "value": "Bullet Chart Custom Range Width",
+          "type": "text"
+        },
         "description": {
           "value": "Set `barWidth` to control the thickness of the bullet range. A number specifies a fixed width in pixels, while a percentage string sets the width relative to the category band and adapts to the chart size. By default, ranges are responsive but capped at 24 px by the theme's `barMaxWidth` setting. To use ranges wider than 24 px, increase `barMaxWidth` on the series or explicitly set `barMaxWidth: undefined` in the initial series configuration to remove the maximum. Explicit `barWidth` ignores `barCategoryGap` and remains subject to `barMinWidth`.",
           "type": "text"
         }
       },
       "bullet-series-marker": {
-        "title": { "value": "Bullet Chart Marker Styling", "type": "text" },
+        "title": {
+          "value": "Bullet Chart Marker Styling",
+          "type": "text"
+        },
         "description": {
           "value": "Use `markerStyle` to set the actual-value marker's color, border, opacity, width and height. Width and height are physical pixel dimensions independent of orientation, the marker remains centered on the actual value.",
           "type": "text"
@@ -5674,6 +5710,118 @@
         }
       }
     },
+    "date-picker": {
+      "default": {
+        "title": {
+          "value": "Date Picker",
+          "type": "text"
+        },
+        "description": {
+          "value": "The date picker combines a segmented date field with a calendar popup. Users can type a date or select it in the calendar. It supports a single date, a date range, or multiple separate dates. Use syn-calendar when the calendar should remain visible.",
+          "type": "text"
+        }
+      },
+      "single-date": {
+        "title": {
+          "value": "Single Date",
+          "type": "text"
+        },
+        "description": {
+          "value": "Users select one date with a single click; the popup closes as soon as the date is complete. The field shows the date as segments in the order of the current locale, e.g. 15.10.2026 for de-DE. Users can also type the date: day, month and year are separate segments, day and month are zero-padded, the year always has four digits.\n\nUse single mode whenever one point in time is needed: appointments, deadlines, birth dates or a single reference date in a filter.",
+          "type": "text"
+        }
+      },
+      "clearable": {
+        "title": {
+          "value": "Clearable",
+          "type": "text"
+        },
+        "description": {
+          "value": "Use the clearable attribute to make the control clearable. The clear button appears for an enabled, editable field when a date is selected or date entry has started.",
+          "type": "text"
+        }
+      },
+      "date-range": {
+        "title": {
+          "value": "Date Range",
+          "type": "text"
+        },
+        "description": {
+          "value": "Set mode to range. The first click sets the start date, the second click the end date; the popup closes when both are set. Until the end is chosen, a preview follows the pointer or keyboard. Days in between are highlighted and fade out towards the start and end date.\n\nThe field always shows both complete dates, separated by an en dash with spaces: 15.10.2026 – 20.10.2026. Use min-range and max-range to limit the length of a range (both endpoints included).",
+          "type": "text"
+        }
+      },
+      "multiple-dates": {
+        "title": {
+          "value": "Multiple Dates",
+          "type": "text"
+        },
+        "description": {
+          "value": "Set mode to multiple to select any number of separate days. The popup stays open while selecting. Each selected date appears as a removable tag in the field.\n\nIf not all tags fit into one row, the remaining ones are summarised in a \"+N\" tag. Clicking it expands the field: all tags wrap onto several rows, followed by an empty date group for typing another date. The field collapses again when focus leaves it.",
+          "type": "text"
+        }
+      },
+      "current-date": {
+        "title": {
+          "value": "Current Date",
+          "type": "text"
+        },
+        "description": {
+          "value": "Today's date is marked with a dot beneath the day number. It stays visible regardless of the selected date. The Today button in the footer jumps to the current month without selecting a date; in the month and year view it reads This month and This year.\n\nThe day view always shows six weeks. Days of the adjacent months fill the grid in a quieter colour and can be selected.",
+          "type": "text"
+        }
+      },
+      "month-and-year": {
+        "title": {
+          "value": "Selection of Month and Year",
+          "type": "text"
+        },
+        "description": {
+          "value": "Clicking the month label in the calendar header opens the month view; clicking the year label opens the year view with a block of twelve years, e.g. 2016–2027. Selecting a value returns to the next finer view. The arrows page through years or year blocks. Months and years outside the allowed range are shown but cannot be selected.",
+          "type": "text"
+        }
+      },
+      "unavailable-dates": {
+        "title": {
+          "value": "Unavailable Dates",
+          "type": "text"
+        },
+        "description": {
+          "value": "Use min, max, disabled-dates, disabled-weekdays, or a custom rule to restrict dates. Unavailable dates remain visible but cannot be selected. Typed unavailable dates remain visible and invalidate the field. Explain restrictions in the help text.",
+          "type": "text"
+        }
+      },
+      "states": {
+        "title": {
+          "value": "States",
+          "type": "text"
+        },
+        "description": {
+          "value": "The field supports focus, invalid, disabled, and readonly states. Readonly prevents opening the calendar. Validation styling appears after focus leaves the picker or validation is explicitly reported.",
+          "type": "text"
+        }
+      },
+      "localization": {
+        "title": {
+          "value": "Localization",
+          "type": "text"
+        },
+        "description": {
+          "value": "The lang attribute determines the order and separators of date segments, the calendar language, and the first day of the week. The submitted value remains ISO formatted.",
+          "type": "text"
+        }
+      },
+      "sizes": {
+        "title": {
+          "value": "Sizes",
+          "type": "text"
+        },
+        "description": {
+          "value": "Choose small, medium, or large to match the surrounding layout. Avoid mixing sizes in the same form. Calendar widths are 298, 390, and 420 pixels respectively, capped to the viewport.",
+          "type": "text"
+        }
+      }
+    },
     "calendar": {
       "default": {
         "title": {
@@ -5801,7 +5949,7 @@
           "type": "text"
         },
         "description": {
-          "value": "A single click selects a date and the calendar closes immediately if triggered from an input field, or keeps the selection visible if used inline. The selected date is highlighted with a filled circle.\n\nThe input field displays the selected value in the format DD.MM.YYYY, e.g. 08.12.2026. Day and month are always zero-padded to two digits; the four-digit year is never abbreviated.\n\nUse single date mode whenever the use case requires one discrete point in time: appointment dates, deadlines, birth dates, or filter fields with a single reference date. ",
+          "value": "A single click selects a date. The date picker closes its popup after selection, while a standalone calendar remains visible. Date fields follow the locale; day and month are zero-padded and the year has four digits.",
           "type": "text"
         }
       },
@@ -5811,7 +5959,7 @@
           "type": "text"
         },
         "description": {
-          "value": "Enable range selection by setting the mode attribute to range. Users select a start date first; the end date is confirmed with a second click. The selected span is highlighted across the calendar grid.\n\nThe input field displays the range in a condensed format:\n\n- Same month: DD.MM. – DD.MM.YYYY → e.g. 08.12. – 16.12.2026\n- Different months: DD.MM.YYYY – DD.MM.YYYY → e.g. 28.11.2026 – 16.01.2027",
+          "value": "Set mode to range to select a start and end date. The selected span is highlighted across the calendar grid. The date picker displays both complete dates in the current locale.",
           "type": "text"
         }
       },
@@ -5871,7 +6019,7 @@
           "type": "text"
         },
         "description": {
-          "value": "On mobile viewports, the Date Picker does not render inline. Instead, it opens inside a bottom sheet — a panel that slides up from the bottom edge of the screen and overlays the page with a dimmed backdrop.\n\nThe calendar itself is identical to the desktop version: same grid structure, same header navigation, same Today and Clear actions. What changes is the container and how it's triggered and dismissed.\n\nThe bottom sheet opens when the user taps on the icon of the input field. If the user prefers to enter the date directly, they can tap the input field instead.\n\nThe size is always rendered in medium size for mobile.",
+          "value": "A mobile bottom sheet is a future concept and is not implemented. The date picker currently uses a popup at all viewport sizes. Mobile keyboard entry requires further investigation.",
           "type": "text"
         }
       }

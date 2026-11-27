@@ -7,6 +7,8 @@ A date picker component for selecting dates.
 ## Documentation
 
 - [Component Documentation](https://synergy-design-system.github.io/?path=/docs/components-syn-date-picker--docs)
+- [Figma Examples](https://www.figma.com/design/bZFqk9urD3NlghGUKrkKCR/branch/YVbQim7RsMPGR76ynD57kB/Synergy-Library?node-id=56999-53321)
+- [Figma Component](https://www.figma.com/design/bZFqk9urD3NlghGUKrkKCR/branch/YVbQim7RsMPGR76ynD57kB/Synergy-Library?node-id=56986-54575)
 
 ## Class Information
 
@@ -341,10 +343,12 @@ Shows the calendar unless the date picker is disabled or readonly.
 - `popup`: The popup's exported container.
 - `prefix`: The container that wraps the prefix slot.
 - `range-separator`: The separator between start and end date groups.
-- `remove-date-button`: A multiple-selection date's remove button.
+- `remove-date-button`: A multiple-selection date or draft's remove button.
 - `segment`: An editable day, month, or year spinbutton.
 - `segment-literal`: A locale-specific separator between fields.
 - `suffix`: The container that wraps the suffix slot.
+- `tag`: A selected date tag in multiple mode.
+- `tag-limit`: The button showing the number of hidden dates and drafts.
 
 ## Available Events
 
@@ -419,3 +423,4 @@ Emitted when the calendar opens.
 - `syn-calendar`
 - `syn-icon`
 - `syn-popup`
+- `syn-tag`

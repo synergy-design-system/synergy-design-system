@@ -367,7 +367,7 @@
       "name": "range-separator"
     },
     {
-      "description": "A multiple-selection date's remove button.",
+      "description": "A multiple-selection date or draft's remove button.",
       "name": "remove-date-button"
     },
     {
@@ -381,12 +381,21 @@
     {
       "description": "The container that wraps the suffix slot.",
       "name": "suffix"
+    },
+    {
+      "description": "A selected date tag in multiple mode.",
+      "name": "tag"
+    },
+    {
+      "description": "The button showing the number of hidden dates and drafts.",
+      "name": "tag-limit"
     }
   ],
   "dependencies": [
     "syn-calendar",
     "syn-icon",
-    "syn-popup"
+    "syn-popup",
+    "syn-tag"
   ],
   "documentation": "https://synergy-design-system.github.io/?path=/docs/components-syn-date-picker--docs",
   "events": [
@@ -446,6 +455,8 @@
       "type": "SynShowEvent"
     }
   ],
+  "figmaComponentId": "https://www.figma.com/design/bZFqk9urD3NlghGUKrkKCR/branch/YVbQim7RsMPGR76ynD57kB/Synergy-Library?node-id=56986-54575",
+  "figmaDocsId": "https://www.figma.com/design/bZFqk9urD3NlghGUKrkKCR/branch/YVbQim7RsMPGR76ynD57kB/Synergy-Library?node-id=56999-53321",
   "methods": [
     {
       "description": "Removes focus from the date picker.",

@@ -5674,6 +5674,52 @@
         }
       }
     },
+    "date-picker": {
+      "default": {
+        "title": { "value": "Date Picker", "type": "text" },
+        "description": { "value": "The date picker combines a segmented date field with a calendar popup. Users can type a date or select it in the calendar. It supports a single date, a date range, or multiple separate dates. Use syn-calendar when the calendar should remain visible.", "type": "text" }
+      },
+      "single-date": {
+        "title": { "value": "Single Date", "type": "text" },
+        "description": { "value": "Choose one date by typing its segments or selecting it in the calendar. The popup closes after a date is selected. Day and month use two digits and the year uses four digits.", "type": "text" }
+      },
+      "clearable": {
+        "title": { "value": "Clearable", "type": "text" },
+        "description": { "value": "Use the clearable attribute to make the control clearable. The clear button appears for an enabled, editable field when a date is selected or date entry has started.", "type": "text" }
+      },
+      "date-range": {
+        "title": { "value": "Date Range", "type": "text" },
+        "description": { "value": "Set mode to range. Select a start and end date; the popup closes when both are selected. The field displays both complete dates. Use min-range and max-range to limit the inclusive number of days.", "type": "text" }
+      },
+      "multiple-dates": {
+        "title": { "value": "Multiple Dates", "type": "text" },
+        "description": { "value": "Set mode to multiple to select separate dates. The calendar remains open while selecting. Selected dates appear as removable tags. A typed date must be complete and available before another entry is offered; an unfinished date remains editable and can be removed. In the collapsed field, +N counts dates and unfinished entries that do not fit on one line. An unused blank entry is shown when it fits and is not included in the count. Expand the field to see all entries and enter another date; use the calendar button to open the calendar independently.", "type": "text" }
+      },
+      "current-date": {
+        "title": { "value": "Current Date", "type": "text" },
+        "description": { "value": "Today's date is marked with a dot. Today navigates to the current period without selecting a date. The day view displays six weeks, including selectable days from adjacent months.", "type": "text" }
+      },
+      "month-and-year": {
+        "title": { "value": "Selection of Month and Year", "type": "text" },
+        "description": { "value": "Use the month and year labels in the calendar header to switch views. The arrows navigate between years or twelve-year blocks. Periods outside the allowed range cannot be selected.", "type": "text" }
+      },
+      "unavailable-dates": {
+        "title": { "value": "Unavailable Dates", "type": "text" },
+        "description": { "value": "Use min, max, disabled-dates, disabled-weekdays, or a custom rule to restrict dates. Unavailable dates remain visible but cannot be selected. Typed unavailable dates remain visible and invalidate the field. Explain restrictions in the help text.", "type": "text" }
+      },
+      "states": {
+        "title": { "value": "States", "type": "text" },
+        "description": { "value": "The field supports focus, invalid, disabled, and readonly states. Readonly prevents opening the calendar. Validation styling appears after focus leaves the picker or validation is explicitly reported.", "type": "text" }
+      },
+      "localization": {
+        "title": { "value": "Localization", "type": "text" },
+        "description": { "value": "The lang attribute determines the order and separators of date segments, the calendar language, and the first day of the week. The submitted value remains ISO formatted.", "type": "text" }
+      },
+      "sizes": {
+        "title": { "value": "Sizes", "type": "text" },
+        "description": { "value": "Choose small, medium, or large to match the surrounding layout. Avoid mixing sizes in the same form. Calendar widths are 298, 390, and 420 pixels respectively, capped to the viewport.", "type": "text" }
+      }
+    },
     "calendar": {
       "default": {
         "title": {
@@ -5681,7 +5727,7 @@
           "type": "text"
         },
         "description": {
-          "value": "A Calendar renders an inline calendar that lets users select a single date or a continuous date range. It always shows the full month in context — giving users the spatial orientation of weekdays, weeks, and adjacent months before they commit to a choice.",
+          "value": "An inline calendar for selecting a single date, a continuous range, or multiple individual dates. Set mode to single, range, or multiple; value is a whitespace-separated list of ISO dates.",
           "type": "text"
         }
       },
@@ -5701,7 +5747,7 @@
           "type": "text"
         },
         "description": {
-          "value": "Pass a date or an array of dates to the disabled property to prevent specific dates from being selected. Disabled dates remain visible in the grid but are not interactive. Use this to reflect real constraints — booked-out slots, past dates, blackout periods — rather than hiding options entirely. Keeping disabled dates visible helps users understand why a date is unavailable.",
+          "value": "Set disabled to disable all calendar controls without clearing the value. Use disabled-dates, disabled-weekdays, min, max, or isDateDisabled to restrict individual dates instead.",
           "type": "text"
         }
       },
@@ -5721,7 +5767,7 @@
           "type": "text"
         },
         "description": {
-          "value": "A single click selects a date and the calendar closes immediately if triggered from an input field, or keeps the selection visible if used inline. The selected date is highlighted with a filled circle.\n\nThe input field displays the selected value in the format DD.MM.YYYY, e.g. 08.12.2026. Day and month are always zero-padded to two digits; the four-digit year is never abbreviated.\n\nUse single date mode whenever the use case requires one discrete point in time: appointment dates, deadlines, birth dates, or filter fields with a single reference date. ",
+          "value": "A single click selects a date. The date picker closes its popup after selection, while a standalone calendar remains visible. Date fields follow the locale; day and month are zero-padded and the year has four digits.",
           "type": "text"
         }
       },
@@ -5731,7 +5777,7 @@
           "type": "text"
         },
         "description": {
-          "value": "Enable range selection by setting the mode attribute to range. Users select a start date first; the end date is confirmed with a second click. The selected span is highlighted across the calendar grid.\n\nThe input field displays the range in a condensed format:\n\n- Same month: DD.MM. – DD.MM.YYYY → e.g. 08.12. – 16.12.2026\n- Different months: DD.MM.YYYY – DD.MM.YYYY → e.g. 28.11.2026 – 16.01.2027",
+          "value": "Set mode to range to select a start and end date. The selected span is highlighted across the calendar grid. The date picker displays both complete dates in the current locale.",
           "type": "text"
         }
       },
@@ -5751,7 +5797,7 @@
           "type": "text"
         },
         "description": {
-          "value": "On mobile viewports, the Date Picker does not render inline. Instead, it opens inside a bottom sheet — a panel that slides up from the bottom edge of the screen and overlays the page with a dimmed backdrop.\n\nThe calendar itself is identical to the desktop version: same grid structure, same header navigation, same Today and Clear actions. What changes is the container and how it's triggered and dismissed.\n\nThe bottom sheet opens when the user taps on the icon of the input field. If the user prefers to enter the date directly, they can tap the input field instead.\n\nThe size is always rendered in medium size for mobile.",
+          "value": "A mobile bottom sheet is a future concept and is not implemented. The date picker currently uses a popup at all viewport sizes. Mobile keyboard entry requires further investigation.",
           "type": "text"
         }
       }

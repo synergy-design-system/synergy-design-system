@@ -90,6 +90,8 @@ export interface CalendarItemOptions {
   /** The requested endpoint is adjusted by a range length limit; snapping remains available. */
   rangeClipped?: boolean;
   rangeEnd?: boolean;
+  rangeFadeEnd?: boolean;
+  rangeFadeStart?: boolean;
   rangeInterior?: boolean;
   rangeInteriorEnd?: boolean;
   rangeInteriorStart?: boolean;

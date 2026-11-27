@@ -109,6 +109,11 @@ export default css`
     color: var(--syn-color-neutral-0);
   }
 
+  :where(.calendar:not(.calendar--readonly)) .calendar-item--active:hover,
+  .calendar-item--active:focus-visible {
+    box-shadow: inset 0 0 0 var(--syn-border-width-medium) var(--syn-color-neutral-0);
+  }
+
   .calendar-item--range-clipped {
     cursor: not-allowed;
   }
@@ -125,8 +130,7 @@ export default css`
     background-color: var(--syn-date-picker-color-range);
   }
 
-  .calendar-item--range-preview-start,
-  .calendar-item--range-interior-start {
+  .calendar-item--fade-start {
     background-image: linear-gradient(
       to right,
       var(--syn-date-picker-gradient-start),
@@ -134,8 +138,7 @@ export default css`
     );
   }
 
-  .calendar-item--range-preview-end,
-  .calendar-item--range-interior-end {
+  .calendar-item--fade-end {
     background-image: linear-gradient(
       to left,
       var(--syn-date-picker-gradient-start),
@@ -143,8 +146,7 @@ export default css`
     );
   }
 
-  .calendar--rtl .calendar-item--range-preview-start,
-  .calendar--rtl .calendar-item--range-interior-start {
+  .calendar--rtl .calendar-item--fade-start {
     background-image: linear-gradient(
       to left,
       var(--syn-date-picker-gradient-start),
@@ -152,8 +154,7 @@ export default css`
     );
   }
 
-  .calendar--rtl .calendar-item--range-preview-end,
-  .calendar--rtl .calendar-item--range-interior-end {
+  .calendar--rtl .calendar-item--fade-end {
     background-image: linear-gradient(
       to right,
       var(--syn-date-picker-gradient-start),
@@ -161,8 +162,7 @@ export default css`
     );
   }
 
-  .calendar-item--range-preview-start.calendar-item--range-preview-end,
-  .calendar-item--range-interior-start.calendar-item--range-interior-end {
+  .calendar-item--fade-start.calendar-item--fade-end {
     background-image:
       linear-gradient(to right, var(--syn-date-picker-gradient-start), var(--syn-date-picker-gradient-end)),
       linear-gradient(to left, var(--syn-date-picker-gradient-start), var(--syn-date-picker-gradient-end));
@@ -196,11 +196,11 @@ export default css`
   .calendar-item--today::after {
     background: var(--syn-typography-color-text);
     border-radius: var(--syn-border-radius-circle);
-    bottom: 10px;
     content: "";
     height: var(--syn-spacing-2x-small);
     left: calc(50% - var(--syn-spacing-2x-small) / 2);
     position: absolute;
+    top: calc(50% + 0.6em);
     width: var(--syn-spacing-2x-small);
   }
 
@@ -256,7 +256,11 @@ export default css`
   .calendar--size-small {
     --calendar-day-size: var(--syn-spacing-medium);
     --calendar-min-width: 298px;
-    --calendar-item-font: var(--syn-body-small-regular);
+    --calendar-item-font: var(--syn-body-x-small-regular);
+    --day-selector-th-font: var(--syn-body-2x-small-bold);
+  }
+
+  .calendar--size-medium {
     --day-selector-th-font: var(--syn-body-x-small-bold);
   }
 

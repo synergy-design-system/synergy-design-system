@@ -82,6 +82,137 @@
         "sourcePath": "packages/vue/src/components/SynVueDatePicker.vue"
       }
     },
+    "override": {
+      "figmaComponentId": "https://www.figma.com/design/bZFqk9urD3NlghGUKrkKCR/branch/YVbQim7RsMPGR76ynD57kB/Synergy-Library?node-id=56986-54575",
+      "figmaDocsId": "https://www.figma.com/design/bZFqk9urD3NlghGUKrkKCR/branch/YVbQim7RsMPGR76ynD57kB/Synergy-Library?node-id=56999-53321",
+      "stories": [
+        {
+          "description": {
+            "type": "text",
+            "value": "The date picker combines a segmented date field with a calendar popup. Users can type a date or select it in the calendar. It supports a single date, a date range, or multiple separate dates. Use syn-calendar when the calendar should remain visible."
+          },
+          "name": "default",
+          "title": {
+            "type": "text",
+            "value": "Date Picker"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Choose one date by typing its segments or selecting it in the calendar. The popup closes after a date is selected. Day and month use two digits and the year uses four digits."
+          },
+          "name": "single-date",
+          "title": {
+            "type": "text",
+            "value": "Single Date"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Use the clearable attribute to make the control clearable. The clear button appears for an enabled, editable field when a date is selected or date entry has started."
+          },
+          "name": "clearable",
+          "title": {
+            "type": "text",
+            "value": "Clearable"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Set mode to range. Select a start and end date; the popup closes when both are selected. The field displays both complete dates. Use min-range and max-range to limit the inclusive number of days."
+          },
+          "name": "date-range",
+          "title": {
+            "type": "text",
+            "value": "Date Range"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Set mode to multiple to select separate dates. The calendar remains open while selecting. Selected dates appear as removable tags. A typed date must be complete and available before another entry is offered; an unfinished date remains editable and can be removed. In the collapsed field, +N counts dates and unfinished entries that do not fit on one line. An unused blank entry is shown when it fits and is not included in the count. Expand the field to see all entries and enter another date; use the calendar button to open the calendar independently."
+          },
+          "name": "multiple-dates",
+          "title": {
+            "type": "text",
+            "value": "Multiple Dates"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Today's date is marked with a dot. Today navigates to the current period without selecting a date. The day view displays six weeks, including selectable days from adjacent months."
+          },
+          "name": "current-date",
+          "title": {
+            "type": "text",
+            "value": "Current Date"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Use the month and year labels in the calendar header to switch views. The arrows navigate between years or twelve-year blocks. Periods outside the allowed range cannot be selected."
+          },
+          "name": "month-and-year",
+          "title": {
+            "type": "text",
+            "value": "Selection of Month and Year"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Use min, max, disabled-dates, disabled-weekdays, or a custom rule to restrict dates. Unavailable dates remain visible but cannot be selected. Typed unavailable dates remain visible and invalidate the field. Explain restrictions in the help text."
+          },
+          "name": "unavailable-dates",
+          "title": {
+            "type": "text",
+            "value": "Unavailable Dates"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "The field supports focus, invalid, disabled, and readonly states. Readonly prevents opening the calendar. Validation styling appears after focus leaves the picker or validation is explicitly reported."
+          },
+          "name": "states",
+          "title": {
+            "type": "text",
+            "value": "States"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "The lang attribute determines the order and separators of date segments, the calendar language, and the first day of the week. The submitted value remains ISO formatted."
+          },
+          "name": "localization",
+          "title": {
+            "type": "text",
+            "value": "Localization"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Choose small, medium, or large to match the surrounding layout. Avoid mixing sizes in the same form. Calendar widths are 298, 390, and 420 pixels respectively, capped to the viewport."
+          },
+          "name": "sizes",
+          "title": {
+            "type": "text",
+            "value": "Sizes"
+          }
+        }
+      ],
+      "storySourcePath": "components.date-picker",
+      "storyTags": [
+        "Forms"
+      ]
+    },
     "rules": {
       "accessibility": [
         "Provide a persistent, descriptive label, such as \"Delivery date\" or \"Reporting period\". Do not rely on the empty date fields alone to explain the purpose.",
@@ -121,6 +252,10 @@
           "content": [
             "Make clear whether users should choose one date, a continuous period, or several separate dates.",
             "For a date range, clearly identify the start and end dates. Do not treat the period as complete until both have been chosen.",
+            "In multiple mode, selected dates appear as removable tags. Expand the field to see all dates and enter another date; open the calendar independently with its button.",
+            "In multiple mode, finish or remove the current typed date before starting another. A new entry is offered only after the date is complete and available.",
+            "A pasted list of multiple dates is rejected as a whole if any date is invalid or unavailable; the current entry is retained for correction.",
+            "In collapsed multiple mode, selected dates and unfinished drafts that do not fit on one line are counted in +N. An unused blank entry is shown only when it fits and is not included in the count. Unfinished drafts can be removed or corrected after expanding the field.",
             "Allow users to correct or clear their entry without restarting the surrounding task.",
             "Avoid preselecting a date unless it is a meaningful default for the task. Do not imply that users have made a choice they have not confirmed."
           ],
@@ -146,6 +281,14 @@
           ],
           "id": "validation_and_feedback",
           "name": "Validation and Feedback"
+        },
+        {
+          "content": [
+            "The field order and separators, calendar language, and week start follow the effective lang. Values remain whitespace-separated ISO dates.",
+            "The calendar currently opens in a popup at all viewport sizes. Mobile keyboard entry needs device-specific verification; a bottom sheet is not implemented."
+          ],
+          "id": "localization_and_mobile",
+          "name": "Localization and Mobile"
         }
       ],
       "useCases": [
@@ -226,6 +369,10 @@
     },
     {
       "id": "component:syn-popup",
+      "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-tag",
       "type": "dependsOn"
     }
   ],

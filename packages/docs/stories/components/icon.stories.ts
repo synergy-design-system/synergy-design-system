@@ -236,8 +236,8 @@ export const CDNIconLibrary: Story = {
 export const DataUrl: Story = {
   render: () => html`
     <div id="data-urls" style="display: flex; gap: var(--syn-spacing-medium);">
-      <img width="24" height="24" alt="Warning" />
-      <img width="24" height="24" alt="Inventory" />
+      <span role="img" aria-label="Warning"></span>
+      <span role="img" aria-label="Inventory"></span>
     </div>
     <script type="module">
       // To get an svg data url for an icon, use "getIconDataURL" from the components package
@@ -246,10 +246,17 @@ export const DataUrl: Story = {
         getIconDataURL('warning'),
         getIconDataURL('inventory'),
       ]);
-      document.querySelectorAll('#data-urls img').forEach((image, index) => {
-        image.src = icons[index];
+      document.querySelectorAll('#data-urls span').forEach((image, index) => {
+        image.style.maskImage = 'url("' + icons[index] + '")';
       });
     </script>
+    <style>
+      #data-urls span {
+        width: var(--syn-spacing-large);
+        height: var(--syn-spacing-large);
+        background-color: currentColor;
+      }
+    </style>
   `,
 };
 
@@ -341,18 +348,28 @@ export const BundledIconDataURL: Story = {
         return '';
       },
     });
-    return html`<div style="display: flex; gap: var(--syn-spacing-medium);">
-        <img id="data-url-bundled-warning" width="24" height="24" alt="Warning" />
-        <img id="data-url-bundled-inventory" width="24" height="24" alt="Inventory" />
+    return html`<div id="bundled-data-urls" style="display: flex; gap: var(--syn-spacing-medium);">
+        <span role="img" aria-label="Warning"></span>
+        <span role="img" aria-label="Inventory"></span>
       </div>
       <script type="module">
         // To get an svg data url for an icon, use "getIconDataURL" from the components package
         // import { getIconDataURL }  from '@synergy-design-system/components/utilities/icon-library.js'.
-        const warningIcon = await getIconDataURL('warning', 'bundled-default');
-        const inventoryIcon = await getIconDataURL('inventory', 'bundled-default');
-        document.querySelector('#data-url-bundled-warning').src = warningIcon;
-        document.querySelector('#data-url-bundled-inventory').src = inventoryIcon;
+        const icons = await Promise.all([
+          getIconDataURL('warning', 'bundled-default'),
+          getIconDataURL('inventory', 'bundled-default'),
+        ]);
+        document.querySelectorAll('#bundled-data-urls span').forEach((image, index) => {
+          image.style.maskImage = 'url("' + icons[index] + '")';
+        });
       </script>
+      <style>
+        #bundled-data-urls span {
+          width: var(--syn-spacing-large);
+          height: var(--syn-spacing-large);
+          background-color: currentColor;
+        }
+      </style>
       `;
   },
 };
@@ -429,9 +446,9 @@ export const SpriteSheetDataURL: Story = {
       resolver: name => `/sprite.svg#${name}`,
       spriteSheet: true,
     });
-    return html`<div style="display: flex; gap: var(--syn-spacing-medium);">
-        <img id="data-url-sprite-settings" width="24" height="24" alt="Settings" />
-        <img id="data-url-sprite-refresh" width="24" height="24" alt="Refresh" />
+    return html`<div id="sprite-data-urls" style="display: flex; gap: var(--syn-spacing-medium);">
+        <span role="img" aria-label="Settings"></span>
+        <span role="img" aria-label="Refresh"></span>
       </div>
       <script type="module">
         // import { getIconDataURL } from '@synergy-design-system/components/utilities/icon-library.js';
@@ -439,9 +456,17 @@ export const SpriteSheetDataURL: Story = {
           getIconDataURL('settings', 'sprite'),
           getIconDataURL('refresh', 'sprite'),
         ]);
-        document.querySelector('#data-url-sprite-settings').src = icons[0];
-        document.querySelector('#data-url-sprite-refresh').src = icons[1];
+        document.querySelectorAll('#sprite-data-urls span').forEach((image, index) => {
+          image.style.maskImage = 'url("' + icons[index] + '")';
+        });
       </script>
+      <style>
+        #sprite-data-urls span {
+          width: var(--syn-spacing-large);
+          height: var(--syn-spacing-large);
+          background-color: currentColor;
+        }
+      </style>
     `;
   },
 };

@@ -1,9 +1,12 @@
 ## Sprite Sheet Data URL
 
 ```html
-<div style="display: flex; gap: var(--syn-spacing-medium)">
-  <img id="data-url-sprite-settings" width="24" height="24" alt="Settings" />
-  <img id="data-url-sprite-refresh" width="24" height="24" alt="Refresh" />
+<div
+  id="sprite-data-urls"
+  style="display: flex; gap: var(--syn-spacing-medium)"
+>
+  <span role="img" aria-label="Settings"></span>
+  <span role="img" aria-label="Refresh"></span>
 </div>
 <script type="module">
   // import { getIconDataURL } from '@synergy-design-system/components/utilities/icon-library.js';
@@ -11,7 +14,17 @@
     getIconDataURL("settings", "sprite"),
     getIconDataURL("refresh", "sprite"),
   ]);
-  document.querySelector("#data-url-sprite-settings").src = icons[0];
-  document.querySelector("#data-url-sprite-refresh").src = icons[1];
+  document
+    .querySelectorAll("#sprite-data-urls span")
+    .forEach((image, index) => {
+      image.style.maskImage = 'url("' + icons[index] + '")';
+    });
 </script>
+<style>
+  #sprite-data-urls span {
+    width: var(--syn-spacing-large);
+    height: var(--syn-spacing-large);
+    background-color: currentColor;
+  }
+</style>
 ```

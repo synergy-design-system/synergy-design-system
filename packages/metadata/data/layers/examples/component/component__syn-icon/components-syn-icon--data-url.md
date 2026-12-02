@@ -2,8 +2,8 @@
 
 ```html
 <div id="data-urls" style="display: flex; gap: var(--syn-spacing-medium)">
-  <img width="24" height="24" alt="Warning" />
-  <img width="24" height="24" alt="Inventory" />
+  <span role="img" aria-label="Warning"></span>
+  <span role="img" aria-label="Inventory"></span>
 </div>
 <script type="module">
   // To get an svg data url for an icon, use "getIconDataURL" from the components package
@@ -12,8 +12,15 @@
     getIconDataURL("warning"),
     getIconDataURL("inventory"),
   ]);
-  document.querySelectorAll("#data-urls img").forEach((image, index) => {
-    image.src = icons[index];
+  document.querySelectorAll("#data-urls span").forEach((image, index) => {
+    image.style.maskImage = 'url("' + icons[index] + '")';
   });
 </script>
+<style>
+  #data-urls span {
+    width: var(--syn-spacing-large);
+    height: var(--syn-spacing-large);
+    background-color: currentColor;
+  }
+</style>
 ```

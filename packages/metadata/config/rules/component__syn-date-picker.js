@@ -74,6 +74,7 @@ export default {
       content: [
         'The field order and separators, calendar language, and week start follow the effective lang. Values remain whitespace-separated ISO dates.',
         'The calendar currently opens in a popup at all viewport sizes. Mobile keyboard entry needs device-specific verification; a bottom sheet is not implemented.',
+        'When space is limited, the calendar popup is constrained to the available space and can be scrolled.',
       ],
       id: 'localization_and_mobile',
       name: 'Localization and Mobile',

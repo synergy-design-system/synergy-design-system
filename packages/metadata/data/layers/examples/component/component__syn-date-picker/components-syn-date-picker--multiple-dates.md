@@ -4,9 +4,10 @@ Set mode to multiple to select any number of separate days. The popup stays open
 
 ```html
 <syn-date-picker
-  label="Selected days"
-  mode="multiple"
-  value="2026-10-15 2026-10-20 2026-10-22 2026-10-27 2026-10-29 2026-11-03"
   clearable=""
+  label="Selected days"
+  lang="de"
+  mode="multiple"
+  value="2026-10-15 2026-10-20 2026-10-22 2026-10-27 2026-10-26 2026-11-03"
 ></syn-date-picker>
 ```

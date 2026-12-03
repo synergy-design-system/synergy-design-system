@@ -89,7 +89,7 @@
         {
           "description": {
             "type": "text",
-            "value": "The date picker combines a segmented date field with a calendar popup. Users can type a date or select it in the calendar. It supports a single date, a date range, or multiple separate dates. Use syn-calendar when the calendar should remain visible."
+            "value": "The date picker combines a segmented date field with a calendar popup (syn-calendar). Users can type a date directly or pick it in the calendar. It supports a single date, a date range or several separate dates. Use syn-calendar on its own when date selection is the main task and the calendar should stay visible."
           },
           "name": "default",
           "title": {
@@ -100,7 +100,7 @@
         {
           "description": {
             "type": "text",
-            "value": "Choose one date by typing its segments or selecting it in the calendar. The popup closes after a date is selected. Day and month use two digits and the year uses four digits."
+            "value": "Users select one date with a single click; the popup closes as soon as the date is complete. The field shows the date as segments in the order of the current locale, e.g. 15.10.2026 for de-DE. Users can also type the date: day, month and year are separate segments, day and month are zero-padded, the year always has four digits.\n\nUse single mode whenever one point in time is needed: appointments, deadlines, birth dates or a single reference date in a filter."
           },
           "name": "single-date",
           "title": {
@@ -111,7 +111,7 @@
         {
           "description": {
             "type": "text",
-            "value": "Use the clearable attribute to make the control clearable. The clear button appears for an enabled, editable field when a date is selected or date entry has started."
+            "value": "Add the clearable attribute to show a clear button when the field has a value or a started entry."
           },
           "name": "clearable",
           "title": {
@@ -122,7 +122,7 @@
         {
           "description": {
             "type": "text",
-            "value": "Set mode to range. Select a start and end date; the popup closes when both are selected. The field displays both complete dates. Use min-range and max-range to limit the inclusive number of days."
+            "value": "Set mode to range. The first click sets the start date, the second click the end date; the popup closes when both are set. Until the end is chosen, a preview follows the pointer or keyboard. Days in between are highlighted and fade out towards the start and end date.\n\nThe field always shows both complete dates, separated by an en dash with spaces: 15.10.2026 – 20.10.2026. Use min-range and max-range to limit the length of a range (both endpoints included)."
           },
           "name": "date-range",
           "title": {
@@ -133,7 +133,7 @@
         {
           "description": {
             "type": "text",
-            "value": "Set mode to multiple to select separate dates. The calendar remains open while selecting. Selected dates appear as removable tags. A typed date must be complete and available before another entry is offered; an unfinished date remains editable and can be removed. In the collapsed field, +N counts dates and unfinished entries that do not fit on one line. An unused blank entry is shown when it fits and is not included in the count. Expand the field to see all entries and enter another date; use the calendar button to open the calendar independently."
+            "value": "Set mode to multiple to select any number of separate days. The popup stays open while selecting. Each selected date appears as a removable tag in the field.\n\nIf not all tags fit into one row, the remaining ones are summarised in a \"+N\" tag. Clicking it expands the field: all tags wrap onto several rows, followed by an empty date group for typing another date. The field collapses again when focus leaves it."
           },
           "name": "multiple-dates",
           "title": {
@@ -144,29 +144,29 @@
         {
           "description": {
             "type": "text",
-            "value": "Today's date is marked with a dot. Today navigates to the current period without selecting a date. The day view displays six weeks, including selectable days from adjacent months."
+            "value": "Use the label attribute to give the date picker an accessible label. For labels that contain HTML, use the label slot instead."
           },
-          "name": "current-date",
+          "name": "labels",
           "title": {
             "type": "text",
-            "value": "Current Date"
+            "value": "Labels"
           }
         },
         {
           "description": {
             "type": "text",
-            "value": "Use the month and year labels in the calendar header to switch views. The arrows navigate between years or twelve-year blocks. Periods outside the allowed range cannot be selected."
+            "value": "Add descriptive help text with the help-text attribute. For help texts that contain HTML, use the help-text slot instead."
           },
-          "name": "month-and-year",
+          "name": "help-text",
           "title": {
             "type": "text",
-            "value": "Selection of Month and Year"
+            "value": "Help Text"
           }
         },
         {
           "description": {
             "type": "text",
-            "value": "Use min, max, disabled-dates, disabled-weekdays, or a custom rule to restrict dates. Unavailable dates remain visible but cannot be selected. Typed unavailable dates remain visible and invalidate the field. Explain restrictions in the help text."
+            "value": "Restrict selectable dates with min and max, disabled-dates (a list of ISO dates), disabled-weekdays (e.g. sat sun) or a custom rule. Unavailable dates stay visible in the grid but are dimmed and cannot be selected. The same rules apply to typed dates: a typed unavailable date stays in the field and makes it invalid.\n\nExplain restrictions before users run into them, e.g. in the help text: \"Weekends are not available\"."
           },
           "name": "unavailable-dates",
           "title": {
@@ -177,18 +177,62 @@
         {
           "description": {
             "type": "text",
-            "value": "The field supports focus, invalid, disabled, and readonly states. Readonly prevents opening the calendar. Validation styling appears after focus leaves the picker or validation is explicitly reported."
+            "value": "The focus ring shows that the date picker is ready for input. It stays visible while the focus is in the calendar."
           },
-          "name": "states",
+          "name": "focus",
           "title": {
             "type": "text",
-            "value": "States"
+            "value": "Focus"
           }
         },
         {
           "description": {
             "type": "text",
-            "value": "The lang attribute determines the order and separators of date segments, the calendar language, and the first day of the week. The submitted value remains ISO formatted."
+            "value": "Use the disabled attribute to disable the date picker. The calendar cannot be opened."
+          },
+          "name": "disabled",
+          "title": {
+            "type": "text",
+            "value": "Disabled"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Add the readonly attribute to show a value that cannot be changed. The calendar cannot be opened."
+          },
+          "name": "readonly",
+          "title": {
+            "type": "text",
+            "value": "Read-only"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "The invalid state warns that the date is not valid, e.g. outside the allowed range. Errors appear only after focus leaves the whole date picker. Describe what to change."
+          },
+          "name": "invalid",
+          "title": {
+            "type": "text",
+            "value": "Invalid"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Use the prefix and suffix slots to add text or icons. The calendar button always stays at the end."
+          },
+          "name": "prefix-and-suffix",
+          "title": {
+            "type": "text",
+            "value": "Prefix and Suffix"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Field order, separators and calendar language follow the lang attribute: 15.10.2026 (de-DE), 15/10/2026 (en-GB), 10/15/2026 (en-US), 2026/10/15 (ja-JP). Segment placeholders are localized as well, e.g. TT.MM.JJJJ in German. The first day of the week follows the locale, e.g. Sunday for en-US."
           },
           "name": "localization",
           "title": {
@@ -199,12 +243,23 @@
         {
           "description": {
             "type": "text",
-            "value": "Choose small, medium, or large to match the surrounding layout. Avoid mixing sizes in the same form. Calendar widths are 298, 390, and 420 pixels respectively, capped to the viewport."
+            "value": "The date picker is available in three sizes. Choose based on the surrounding layout density. Mixing sizes within the same form is not recommended."
           },
           "name": "sizes",
           "title": {
             "type": "text",
             "value": "Sizes"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Use min and max to limit the available dates, min-range and max-range to limit the length of a range, and disabled dates, weekdays, or a custom rule to make specific dates unavailable."
+          },
+          "name": "constraints",
+          "title": {
+            "type": "text",
+            "value": "Constraints"
           }
         }
       ],
@@ -285,7 +340,8 @@
         {
           "content": [
             "The field order and separators, calendar language, and week start follow the effective lang. Values remain whitespace-separated ISO dates.",
-            "The calendar currently opens in a popup at all viewport sizes. Mobile keyboard entry needs device-specific verification; a bottom sheet is not implemented."
+            "The calendar currently opens in a popup at all viewport sizes. Mobile keyboard entry needs device-specific verification; a bottom sheet is not implemented.",
+            "When space is limited, the calendar popup is constrained to the available space and can be scrolled."
           ],
           "id": "localization_and_mobile",
           "name": "Localization and Mobile"
@@ -330,19 +386,39 @@
       },
       {
         "layer": "examples",
-        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--current-date.md"
-      },
-      {
-        "layer": "examples",
-        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--selection-of-month-and-year.md"
-      },
-      {
-        "layer": "examples",
         "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--unavailable-dates.md"
       },
       {
         "layer": "examples",
-        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--interaction-states.md"
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--labels.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--help-text.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--clearable.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--focus.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--disabled.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--readonly.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--invalid.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--prefix-and-suffix.md"
       },
       {
         "layer": "examples",
@@ -354,19 +430,7 @@
       },
       {
         "layer": "examples",
-        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--clearable.md"
-      },
-      {
-        "layer": "examples",
         "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--constraints.md"
-      },
-      {
-        "layer": "examples",
-        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--cancelable-changes.md"
-      },
-      {
-        "layer": "examples",
-        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--form-reset.md"
       }
     ],
     "full": [

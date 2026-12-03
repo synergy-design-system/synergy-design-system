@@ -5,6 +5,7 @@ import type SynDatePicker from '../../../components/src/components/date-picker/d
 import '../../../components/src/components/date-picker/date-picker.js';
 import '../../../components/src/components/calendar/calendar.js';
 import '../../../components/src/translations/ja.js';
+import { FormSubmitDecorator } from '../../src/decorators/index.js';
 import {
   generateStoryDescription,
   storybookDefaults,
@@ -70,6 +71,7 @@ type Story = StoryObj;
 export const Default: Story = {
   args: {
     label: 'Appointment',
+    lang: 'de',
     value: '2026-10-15',
   },
   parameters: {
@@ -87,90 +89,251 @@ export const Default: Story = {
 
 export const SingleDate: Story = {
   parameters: {
-    docs: { description: { story: generateStoryDescription('date-picker', 'single-date') } },
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'single-date'),
+      },
+    },
   },
   render: () => html`
-    <syn-date-picker label="Appointment" value="2026-10-15" clearable></syn-date-picker>
+    <syn-date-picker
+      label="Appointment"
+      lang="de"
+      value="2026-10-15"
+    ></syn-date-picker>
   `,
 };
 
 export const DateRange: Story = {
   parameters: {
-    docs: { description: { story: generateStoryDescription('date-picker', 'date-range') } },
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'date-range'),
+      },
+    },
   },
   render: () => html`
-    <syn-date-picker label="Travel period" mode="range" value="2026-10-15 2026-10-20" clearable></syn-date-picker>
+    <syn-date-picker
+      clearable
+      label="Travel period"
+      lang="de"
+      mode="range"
+      value="2026-10-15 2026-10-20"
+    ></syn-date-picker>
   `,
 };
 
 export const MultipleDates: Story = {
   parameters: {
-    docs: { description: { story: generateStoryDescription('date-picker', 'multiple-dates') } },
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'multiple-dates'),
+      },
+    },
   },
   render: () => html`
     <syn-date-picker
-      label="Selected days"
-      mode="multiple"
-      value="2026-10-15 2026-10-20 2026-10-22 2026-10-27 2026-10-29 2026-11-03"
       clearable
+      label="Selected days"
+      lang="de"
+      mode="multiple"
+      value="2026-10-15 2026-10-20 2026-10-22 2026-10-27 2026-10-26 2026-11-03"
     ></syn-date-picker>
   `,
-};
-
-export const CurrentDate: Story = {
-  parameters: {
-    chromatic: {
-      disableSnapshot: true,
-    },
-    docs: { description: { story: generateStoryDescription('date-picker', 'current-date') } },
-  },
-  render: () => html`TODO: MOVE TO syn-calendar STORIES!<syn-calendar></syn-calendar>`,
-};
-
-export const SelectionOfMonthAndYear: Story = {
-  parameters: {
-    docs: { description: { story: generateStoryDescription('date-picker', 'month-and-year') } },
-  },
-  render: () => html`TODO: MOVE TO syn-calendar STories!<syn-calendar value="2026-10-15"></syn-calendar>`,
 };
 
 export const UnavailableDates: Story = {
   parameters: {
-    docs: { description: { story: generateStoryDescription('date-picker', 'unavailable-dates') } },
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'unavailable-dates')
+      },
+    },
   },
   render: () => html`
     <syn-date-picker
-      label="Appointment"
-      help-text="Weekends are not available."
+      disabled-dates="2026-10-14 2026-10-16"
       disabled-weekdays="sat sun"
-      disabled-dates="2026-10-15"
-      value="2026-10-14"
+      help-text="Weekends are not available."
+      label="Appointment"
+      lang="de"
+      value="2026-10-15"
     ></syn-date-picker>
   `,
 };
 
-export const InteractionStates: Story = {
+export const Labels: Story = {
   parameters: {
-    docs: { description: { story: generateStoryDescription('date-picker', 'states') } },
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'labels'),
+      },
+    },
   },
   render: () => html`
-    <div style="display: grid; gap: var(--syn-spacing-medium); max-width: 420px;">
-      <syn-date-picker label="Readonly date" readonly value="2026-10-15" clearable></syn-date-picker>
-      <syn-date-picker label="Disabled date" disabled value="2026-10-15" clearable></syn-date-picker>
-      <syn-date-picker label="Required date" value="2026-10-15" required clearable></syn-date-picker>
-    </div>
+    <syn-date-picker
+      label="Appointment"
+      lang="de"
+      value="2026-10-15"
+    ></syn-date-picker>
+  `,
+};
+
+export const HelpText: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'help-text'),
+      },
+    },
+  },
+  render: () => html`
+    <syn-date-picker
+      help-text="Bookings are possible up to 90 days in advance."
+      lang="de"
+      label="Appointment"
+      value="2026-10-15"
+    ></syn-date-picker>
+  `,
+};
+
+export const Clearable: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'clearable'),
+      },
+    },
+  },
+  render: () => html`
+    <syn-date-picker
+      clearable
+      lang="de"
+      label="Appointment"
+      value="2026-10-15"
+    ></syn-date-picker>
+  `,
+};
+
+export const Focus: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'focus'),
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const datePicker = canvasElement.querySelector('syn-date-picker');
+    if (datePicker) {
+      await customElements.whenDefined('syn-date-picker');
+      datePicker.focus();
+    }
+  },
+  render: () => html`
+    <syn-date-picker
+      lang="de"
+      label="Appointment"
+      value="2026-10-15"
+    ></syn-date-picker>
+  `,
+};
+
+export const Disabled: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'disabled'),
+      },
+    },
+  },
+  render: () => html`
+    <syn-date-picker
+      disabled
+      lang="de"
+      label="Appointment"
+      value="2026-10-15"
+    ></syn-date-picker>
+  `,
+};
+
+export const Readonly: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'readonly'),
+      },
+    },
+  },
+  render: () => html`
+    <syn-date-picker
+      lang="de"
+      label="Appointment"
+      readonly
+      value="2026-10-15"
+    ></syn-date-picker>
+  `,
+};
+
+export const Invalid: Story = {
+  decorators: [FormSubmitDecorator],
+  parameters: {
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'invalid'),
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const datePicker = canvasElement.querySelector('syn-date-picker');
+    if (datePicker) {
+      await customElements.whenDefined('syn-date-picker');
+      datePicker.closest('form')?.reportValidity();
+    }
+  },
+  render: () => html`
+    <syn-date-picker
+      lang="de"
+      label="Appointment"
+      name="start-date"
+      required
+    ></syn-date-picker>
+  `,
+};
+
+export const PrefixAndSuffix: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'prefix-and-suffix'),
+      },
+    },
+  },
+  render: () => html`
+    <syn-date-picker
+      lang="de"
+      label="Appointment"
+      value="2026-10-15"
+    >
+      <syn-icon name="wallpaper" slot="prefix"></syn-icon>
+      <syn-icon name="wallpaper" slot="suffix"></syn-icon>
+    </syn-date-picker>
   `,
 };
 
 export const Localization: Story = {
   parameters: {
-    docs: { description: { story: generateStoryDescription('date-picker', 'localization') } },
+    docs: {
+      description: {
+        story: generateStoryDescription('date-picker', 'localization'),
+      },
+    },
   },
   render: () => html`
-    <div style="display: grid; gap: var(--syn-spacing-medium); max-width: 420px;">
-      <syn-date-picker label="en-US" lang="en-US" value="2026-10-15"></syn-date-picker>
-      <syn-date-picker label="en-GB" lang="en-GB" value="2026-10-15"></syn-date-picker>
+    <div style="display: grid; gap: var(--syn-spacing-large); grid-template-columns: 1fr 1fr;">
       <syn-date-picker label="de-DE" lang="de-DE" value="2026-10-15"></syn-date-picker>
+      <syn-date-picker label="en-GB" lang="en-GB" value="2026-10-15"></syn-date-picker>
+      <syn-date-picker label="en-US" lang="en-US" value="2026-10-15"></syn-date-picker>
       <syn-date-picker label="ja-JP" lang="ja-JP" value="2026-10-15"></syn-date-picker>
     </div>
   `,
@@ -181,28 +344,23 @@ export const Sizes: Story = {
     docs: { description: { story: generateStoryDescription('date-picker', 'sizes') } },
   },
   render: () => html`
-    <div style="display: grid; gap: var(--syn-spacing-medium); max-width: 420px;">
-      <syn-date-picker label="small" size="small" value="2026-10-15" clearable></syn-date-picker>
-      <syn-date-picker label="medium" size="medium" value="2026-10-15" clearable></syn-date-picker>
-      <syn-date-picker label="large" size="large" value="2026-10-15" clearable></syn-date-picker>
+    <div style="display: grid; gap: var(--syn-spacing-large); max-width: 420px;">
+      <syn-date-picker lang="de" label="small" size="small" value="2026-10-15" clearable></syn-date-picker>
+      <syn-date-picker lang="de" label="medium" size="medium" value="2026-10-15" clearable></syn-date-picker>
+      <syn-date-picker lang="de" label="large" size="large" value="2026-10-15" clearable></syn-date-picker>
     </div>
   `,
 };
 
-export const Clearable: Story = {
-  parameters: {
-    docs: { description: { story: generateStoryDescription('date-picker', 'clearable') } },
-  },
-  render: () => html`
-    <syn-date-picker label="Appointment" clearable value="2026-10-15"></syn-date-picker>
-  `,
-};
-
 export const Constraints: Story = {
+  parameters: {
+    docs: { description: { story: generateStoryDescription('date-picker', 'constraints') } },
+  },
   render: () => html`
     <syn-date-picker
       class="date-picker-constraints"
       label="Available travel dates"
+      lang="de"
       mode="range"
       min="2026-10-01"
       max="2026-12-31"
@@ -214,42 +372,8 @@ export const Constraints: Story = {
     ></syn-date-picker>
     <script type="module">
       document.querySelectorAll('.date-picker-constraints').forEach(datePicker => {
+        // Disable Friday the 13th globally
         datePicker.isDateDisabled = date => date.getUTCDay() === 5 && date.getUTCDate() === 13;
-      });
-    </script>
-  `,
-};
-
-export const CancelableChanges: Story = {
-  render: () => html`
-    <syn-date-picker
-      class="date-picker-cancelable-changes"
-      label="Locked approval date"
-      value="2026-10-15"
-      clearable
-    ></syn-date-picker>
-    <script type="module">
-      document
-        .querySelectorAll('.date-picker-cancelable-changes')
-        .forEach(datePicker => {
-          datePicker.addEventListener('syn-before-change', event => event.preventDefault());
-        });
-    </script>
-  `,
-};
-
-export const FormReset: Story = {
-  render: () => html`
-    <form class="date-picker-form-reset">
-      <syn-date-picker label="Appointment" name="appointment" value="2026-10-15" required clearable></syn-date-picker>
-      <syn-date-picker label="Travel period" name="travel" mode="range" value="2026-10-15 2026-10-20" clearable></syn-date-picker>
-      <syn-date-picker label="Selected days" name="days" mode="multiple" value="2026-10-15 2026-10-20" clearable></syn-date-picker>
-      <button type="submit">Submit</button>
-      <button type="reset">Reset</button>
-    </form>
-    <script type="module">
-      document.querySelectorAll('.date-picker-form-reset').forEach(form => {
-        form.addEventListener('submit', event => event.preventDefault());
       });
     </script>
   `,

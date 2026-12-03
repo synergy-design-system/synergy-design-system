@@ -254,6 +254,8 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
 
   #tagObserver?: ResizeObserver;
 
+  #calendarObserver?: ResizeObserver;
+
   #customValidity = '';
 
   #pasteError = '';
@@ -261,6 +263,8 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
   @query('.popup') popup: SynPopup;
 
   @query('syn-calendar') private calendar: SynCalendar;
+
+  @query('.calendar-wrapper') private calendarWrapper: HTMLElement;
 
   @query('.value-input') private valueInput: HTMLInputElement;
 
@@ -425,6 +429,9 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
       attributeFilter: ['slot'], attributes: true, childList: true, subtree: true,
     });
     this.#updateCalendarSlots();
+    if (this.hasUpdated) {
+      this.#observeCalendar();
+    }
     if (this.hasUpdated && this.open) {
       this.#addOpenListeners();
     }
@@ -439,6 +446,8 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     this.#slotObserver?.disconnect();
     this.#tagObserver?.disconnect();
     this.#tagObserver = undefined;
+    this.#calendarObserver?.disconnect();
+    this.#calendarObserver = undefined;
     this.#removeOpenListeners();
     this.#settlePopup();
     this.#popupRevision += 1;
@@ -464,6 +473,7 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
 
   firstUpdated() {
     [this.#activeField] = this.#fields();
+    this.#observeCalendar();
     this.requestUpdate();
     if (this.open && !this.disabled && !this.readonly) {
       this.#addOpenListeners();
@@ -1142,6 +1152,36 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
     await this.calendar.updateComplete;
     if (this.open && !this.disabled && !this.readonly) {
       this.calendar.focus({ preventScroll: true });
+      this.#keepCalendarFocusVisible();
+    }
+  }
+
+  #observeCalendar() {
+    this.#calendarObserver = new ResizeObserver(() => this.#keepCalendarFocusVisible());
+    this.#calendarObserver.observe(this.calendarWrapper);
+  }
+
+  #keepCalendarFocusVisible() {
+    let focused = this.calendar.shadowRoot?.activeElement;
+    while (focused?.shadowRoot?.activeElement) {
+      focused = focused.shadowRoot.activeElement;
+    }
+    if (!(focused instanceof HTMLElement)) {
+      return;
+    }
+
+    const wrapper = this.calendarWrapper;
+    const bounds = wrapper.getBoundingClientRect();
+    const target = focused.getBoundingClientRect();
+    if (target.top < bounds.top) {
+      wrapper.scrollTop += target.top - bounds.top;
+    } else if (target.bottom > bounds.bottom) {
+      wrapper.scrollTop += target.bottom - bounds.bottom;
+    }
+    if (target.left < bounds.left) {
+      wrapper.scrollLeft += target.left - bounds.left;
+    } else if (target.right > bounds.right) {
+      wrapper.scrollLeft += target.right - bounds.right;
     }
   }
 
@@ -1734,6 +1774,8 @@ export default class SynDatePicker extends SynergyElement implements SynergyForm
 
         <div part="form-control-input" class="form-control-input">
           <syn-popup
+            auto-size="both"
+            auto-size-padding="8"
             class="popup"
             exportparts="popup"
             placement="bottom-start"

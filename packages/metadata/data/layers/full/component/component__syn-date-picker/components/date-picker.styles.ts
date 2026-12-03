@@ -219,5 +219,9 @@ export default css`
     border-radius: var(--syn-input-border-radius-medium);
     box-shadow: var(--syn-shadow-medium);
     display: block;
+    max-height: var(--auto-size-available-height);
+    max-width: var(--auto-size-available-width);
+    overflow: auto;
+    overscroll-behavior: none;
   }
 `;

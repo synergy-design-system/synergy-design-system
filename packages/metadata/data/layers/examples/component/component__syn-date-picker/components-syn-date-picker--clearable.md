@@ -1,11 +1,12 @@
 ## Clearable
 
-Use the clearable attribute to make the control clearable. The clear button appears for an enabled, editable field when a date is selected or date entry has started.
+Add the clearable attribute to show a clear button when the field has a value or a started entry.
 
 ```html
 <syn-date-picker
-  label="Appointment"
   clearable=""
+  lang="de"
+  label="Appointment"
   value="2026-10-15"
 ></syn-date-picker>
 ```

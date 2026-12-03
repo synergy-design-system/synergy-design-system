@@ -4,9 +4,10 @@ Set mode to range. The first click sets the start date, the second click the end
 
 ```html
 <syn-date-picker
+  clearable=""
   label="Travel period"
+  lang="de"
   mode="range"
   value="2026-10-15 2026-10-20"
-  clearable=""
 ></syn-date-picker>
 ```

@@ -1,12 +1,18 @@
 ## Localization
 
-The lang attribute determines the order and separators of date segments, the calendar language, and the first day of the week. The submitted value remains ISO formatted.
+Field order, separators and calendar language follow the lang attribute: 15.10.2026 (de-DE), 15/10/2026 (en-GB), 10/15/2026 (en-US), 2026/10/15 (ja-JP). Segment placeholders are localized as well, e.g. TT.MM.JJJJ in German. The first day of the week follows the locale, e.g. Sunday for en-US.
 
 ```html
-<div style="display: grid; gap: var(--syn-spacing-medium); max-width: 420px">
+<div
+  style="
+    display: grid;
+    gap: var(--syn-spacing-large);
+    grid-template-columns: 1fr 1fr;
+  "
+>
   <syn-date-picker
-    label="en-US"
-    lang="en-US"
+    label="de-DE"
+    lang="de-DE"
     value="2026-10-15"
   ></syn-date-picker>
   <syn-date-picker
@@ -15,8 +21,8 @@ The lang attribute determines the order and separators of date segments, the cal
     value="2026-10-15"
   ></syn-date-picker>
   <syn-date-picker
-    label="de-DE"
-    lang="de-DE"
+    label="en-US"
+    lang="en-US"
     value="2026-10-15"
   ></syn-date-picker>
   <syn-date-picker

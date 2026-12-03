@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-03T09:58:26.518Z",
+  "builtAt": "2026-12-03T13:03:38.550Z",
   "entities": [
     {
       "corePath": "data/core/asset/asset__sick2018-icons.json",
@@ -398,7 +398,7 @@
       "id": "component:syn-date-picker",
       "kind": "component",
       "layers": {
-        "examples": 16,
+        "examples": 18,
         "full": 7,
         "interface": 2,
         "rules": 1

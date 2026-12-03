@@ -5,7 +5,7 @@ import {
   html,
   waitUntil,
 } from '@open-wc/testing';
-import { sendKeys } from '@web/test-runner-commands';
+import { sendKeys, setViewport } from '@web/test-runner-commands';
 import sinon from 'sinon';
 import '../../../dist/synergy.js';
 import { runFormControlBaseTests } from '../../internal/test/form-control-base-tests.js';
@@ -387,6 +387,96 @@ describe('<syn-date-picker>', () => {
   });
 
   describe('calendar integration and popup lifecycle', () => {
+    it('should keep the calendar scrollable and keyboard focus visible in a constrained viewport', async () => {
+      const originalViewport = { height: window.innerHeight, width: window.innerWidth };
+      try {
+        await setViewport({ height: 340, width: 320 });
+        const picker = await fixture<SynDatePicker>(html`
+          <syn-date-picker
+            lang="en-US"
+            style="position: fixed; top: 50%; left: 0; width: 280px;"
+            value="2026-10-28"
+          ></syn-date-picker>
+        `);
+        const segment = getSegment(picker, 'month');
+        segment.focus();
+        segment.dispatchEvent(new KeyboardEvent('keydown', {
+          altKey: true, bubbles: true, cancelable: true, composed: true, key: 'ArrowDown',
+        }));
+
+        const wrapper = picker.shadowRoot!.querySelector<HTMLElement>('.calendar-wrapper')!;
+        const calendar = getCalendar(picker);
+        await waitUntil(() => picker.open && wrapper.scrollHeight > wrapper.clientHeight
+          && calendar.shadowRoot!.activeElement instanceof HTMLElement);
+        await waitUntil(() => {
+          const bounds = wrapper.getBoundingClientRect();
+          const focused = calendar.shadowRoot!.activeElement!.getBoundingClientRect();
+          return focused.top >= bounds.top - 1 && focused.bottom <= bounds.bottom + 1;
+        });
+
+        const bounds = wrapper.getBoundingClientRect();
+        expect(bounds.top).to.be.at.least(0);
+        expect(bounds.bottom).to.be.at.most(window.innerHeight);
+        expect(bounds.left).to.be.at.least(0);
+        expect(bounds.right).to.be.at.most(window.innerWidth);
+        const previousFocus = calendar.shadowRoot!.activeElement;
+        await sendKeys({ press: 'ArrowRight' });
+        await waitUntil(() => calendar.shadowRoot!.activeElement !== previousFocus);
+        const nextFocused = calendar.shadowRoot!.activeElement!.getBoundingClientRect();
+        const visibleBounds = wrapper.getBoundingClientRect();
+        expect(nextFocused.top).to.be.at.least(visibleBounds.top - 1);
+        expect(nextFocused.bottom).to.be.at.most(visibleBounds.bottom + 1);
+
+        wrapper.scrollTop = wrapper.scrollHeight;
+        expect(wrapper.scrollTop).to.be.greaterThan(0);
+        if (wrapper.scrollWidth > wrapper.clientWidth) {
+          wrapper.scrollLeft = wrapper.scrollWidth;
+          expect(wrapper.scrollLeft).to.be.greaterThan(0);
+        }
+
+        await setViewport({ height: 1200, width: 800 });
+        await waitUntil(() => wrapper.scrollHeight <= wrapper.clientHeight + 1);
+        const expandedBounds = wrapper.getBoundingClientRect();
+        expect(expandedBounds.top).to.be.at.least(0);
+        expect(expandedBounds.bottom).to.be.at.most(window.innerHeight);
+
+        picker.style.top = 'calc(100% - 60px)';
+        await waitUntil(() => picker.popup.getAttribute('data-current-placement')?.startsWith('top') ?? false);
+        expect(wrapper.scrollHeight).to.be.at.most(wrapper.clientHeight + 1);
+        picker.style.top = '10px';
+        await waitUntil(() => picker.popup.getAttribute('data-current-placement')?.startsWith('bottom') ?? false);
+        expect(wrapper.getBoundingClientRect().bottom).to.be.at.most(window.innerHeight);
+        await picker.hide();
+      } finally {
+        await setViewport(originalViewport);
+      }
+    });
+
+    it('should follow the field when its scrolling container moves', async () => {
+      const container = await fixture<HTMLDivElement>(html`
+        <div style="height: 220px; overflow: auto; width: 440px;">
+          <div style="height: 900px; padding-top: 180px;">
+            <syn-date-picker value="2026-10-28"></syn-date-picker>
+          </div>
+        </div>
+      `);
+      container.scrollTop = 100;
+      const picker = container.querySelector<SynDatePicker>('syn-date-picker')!;
+      await picker.show();
+      const anchor = picker.shadowRoot!.querySelector<HTMLElement>('[slot="anchor"]')!;
+      const wrapper = picker.shadowRoot!.querySelector<HTMLElement>('.calendar-wrapper')!;
+      await waitUntil(() => picker.popup.hasAttribute('data-current-placement'));
+
+      container.scrollTop = 140;
+      await waitUntil(() => Math.abs(wrapper.getBoundingClientRect().top - anchor.getBoundingClientRect().bottom) < 1);
+      expect(wrapper.getBoundingClientRect().bottom).to.be.greaterThan(container.getBoundingClientRect().bottom);
+      expect(document.elementFromPoint(
+        wrapper.getBoundingClientRect().left + 10,
+        container.getBoundingClientRect().bottom + 5,
+      )).to.equal(picker);
+      await picker.hide();
+    });
+
     it('should publish calendar selection once and close a single-date popup', async () => {
       const picker = await fixture<SynDatePicker>(html`
         <syn-date-picker value="2026-10-01"></syn-date-picker>

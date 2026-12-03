@@ -5,7 +5,7 @@ Users select one date with a single click; the popup closes as soon as the date 
 ```html
 <syn-date-picker
   label="Appointment"
+  lang="de"
   value="2026-10-15"
-  clearable=""
 ></syn-date-picker>
 ```

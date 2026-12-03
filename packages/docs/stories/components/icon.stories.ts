@@ -56,15 +56,13 @@ export default meta;
 type Story = StoryObj;
 
 const waitForDataUrlImages = async (canvasElement: HTMLElement) => {
-  const images = Array.from(canvasElement.querySelectorAll<HTMLImageElement>('img'));
+  const images = Array.from(canvasElement.querySelectorAll<HTMLImageElement>('span[role="img"]'));
 
   await waitFor(() => {
-    if (images.length === 0 || images.some(image => !image.hasAttribute('src'))) {
+    if (images.length === 0 || images.every(image => image.style.maskImage !== '')) {
       throw new Error('Waiting for icon data URL images to receive their src attributes.');
     }
   }, { timeout: 10000 });
-
-  await Promise.all(images.map(image => image.decode()));
 };
 
 /**

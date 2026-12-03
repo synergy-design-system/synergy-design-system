@@ -43,6 +43,7 @@ const renderProps = (
 
 const extractRenderableNodeProps = (
   node: IntentStructureNode,
+  presetProps?: Record<string, IntentPresetValue>,
 ): Record<string, IntentPresetValue> | undefined => {
   const requiredRuleProps = (node.config?.propRules ?? [])
     .filter((rule) => rule.kind === 'requiredEquals' || rule.kind === 'required')
@@ -56,6 +57,7 @@ const extractRenderableNodeProps = (
     }, {});
 
   const mergedProps = {
+    ...(presetProps ?? {}),
     ...requiredRuleProps,
     ...(node.props ?? {}),
   };
@@ -67,6 +69,7 @@ const renderStructureNode = (
   node: IntentStructureNode,
   framework: FrameworkProfile,
   fallbackContent = '',
+  presetProps?: Record<string, IntentPresetValue>,
 ): string => {
   if (node.component === 'text') {
     return node.text ?? '';
@@ -90,7 +93,7 @@ const renderStructureNode = (
 
   const children = childrenParts.join('');
 
-  return `<${component}${slotAttribute}${renderProps(extractRenderableNodeProps(node), framework)}>${children}</${component}>`;
+  return `<${component}${slotAttribute}${renderProps(extractRenderableNodeProps(node, presetProps), framework)}>${children}</${component}>`;
 };
 
 const inferPatternComponent = (pattern: IntentUsagePattern): string => {
@@ -133,7 +136,7 @@ export const renderIntentUsagePattern = (
   content: string,
 ): string => {
   if (pattern.structure) {
-    return renderStructureNode(pattern.structure, framework, content);
+    return renderStructureNode(pattern.structure, framework, content, pattern.preset?.props);
   }
 
   const component = resolveFrameworkComponentName(inferPatternComponent(pattern), framework);

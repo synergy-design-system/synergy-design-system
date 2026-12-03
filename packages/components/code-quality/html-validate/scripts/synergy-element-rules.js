@@ -9,6 +9,24 @@ const formAssociated = {
   listed: true,
 };
 
+const calendarAttributes = {
+  'disabled-weekdays': {
+    enum: [/^\s*(?:(?:mon|tue|wed|thu|fri|sat|sun)(?:\s+(?:mon|tue|wed|thu|fri|sat|sun))*)?\s*$/i],
+  },
+  'max-range': {
+    enum: [/^[+-]?(\d+(\.\d*)?|\.\d+)$/],
+  },
+  'min-range': {
+    enum: [/^[+-]?(\d+(\.\d*)?|\.\d+)$/],
+  },
+  mode: {
+    enum: ['single', 'range', 'multiple'],
+  },
+  size: {
+    enum: ['small', 'medium', 'large'],
+  },
+};
+
 /**
  * @type {import('html-validate').MetaElement}
  */
@@ -80,6 +98,16 @@ const SynButtonGroup = {
 /**
  * @type {import('html-validate').MetaElement}
  */
+const SynCalendar = {
+  attributes: calendarAttributes,
+  flow: true,
+  focusable: true,
+  interactive: true,
+};
+
+/**
+ * @type {import('html-validate').MetaElement}
+ */
 const SynCard = {
   attributes: {
     nested: {
@@ -125,6 +153,17 @@ const SynCombobox = {
   formAssociated,
   interactive: true,
   phrasing: true,
+};
+
+/**
+ * @type {import('html-validate').MetaElement}
+ */
+const SynDatePicker = {
+  attributes: calendarAttributes,
+  flow: true,
+  focusable: true,
+  formAssociated,
+  interactive: true,
 };
 
 /**
@@ -217,7 +256,7 @@ const SynIconButton = {
       // Special case: We define currentColor on this element with mixed case,
       // even using it only in CSS which supports lowercase only.
       // This should be fixed in syn-icon-button.
-      enum: ['/^currentColor$/i'],
+      enum: ['primary', 'neutral', '/^currentColor$/i'],
     },
   },
   flow: true,
@@ -518,10 +557,12 @@ export const rules = {
   SynBreadcrumbItem,
   SynButton,
   SynButtonGroup,
+  SynCalendar,
   SynCard,
   SynCheckbox,
   SynCheckboxGroup,
   SynCombobox,
+  SynDatePicker,
   SynDetails,
   SynDialog,
   SynDivider,

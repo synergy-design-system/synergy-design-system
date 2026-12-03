@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "@synergy-design-system/metadata",
-  "documentNamespace": "https://spdx.org/spdxdocs/-synergy-design-system-metadata-4.30.0-ace554e0-e8d3-48e8-8e69-a5ea63996764",
+  "documentNamespace": "https://spdx.org/spdxdocs/-synergy-design-system-metadata-4.31.0-aa879620-f33f-4da0-9ec1-9cbd4eed6d84",
   "creationInfo": {
-    "created": "2026-11-27T12:59:19Z",
+    "created": "2026-12-03T09:51:00Z",
     "creators": [
       "Tool: pnpm"
     ]
@@ -14,7 +14,7 @@
     {
       "SPDXID": "SPDXRef-RootPackage",
       "name": "@synergy-design-system/metadata",
-      "versionInfo": "4.30.0",
+      "versionInfo": "4.31.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "primaryPackagePurpose": "LIBRARY",
@@ -25,7 +25,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40synergy-design-system/metadata@4.30.0"
+          "referenceLocator": "pkg:npm/%40synergy-design-system/metadata@4.31.0"
         }
       ],
       "description": "Metadata for the Synergy Design System, usable by MCP Servers or other AI tools",

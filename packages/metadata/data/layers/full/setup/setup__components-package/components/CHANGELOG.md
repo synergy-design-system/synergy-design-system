@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.34.0
+
+### Minor Changes
+
+- [#1436](https://github.com/synergy-design-system/synergy-design-system/pull/1436) [`5977fee`](https://github.com/synergy-design-system/synergy-design-system/commit/5977fee7e9dbd8cc3b1044e2840c32a1e0a0bc8e) Thanks [@kirchsuSICKAG](https://github.com/kirchsuSICKAG)! - Released on: 2026-12-03
+  
+  feat: ✨ Add icon data URL helper `getIconDataURL` for charts ([#1372](https://github.com/synergy-design-system/synergy-design-system/issues/1372))
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @synergy-design-system/tokens@3.34.0
+
 ## 3.33.2
 
 ### Patch Changes

@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "@synergy-design-system/docs",
-  "documentNamespace": "https://spdx.org/spdxdocs/-synergy-design-system-docs-0.1.0-5bd5ec03-4335-4411-8832-0d72a2cfc427",
+  "documentNamespace": "https://spdx.org/spdxdocs/-synergy-design-system-docs-0.1.0-d96507c5-0aa7-4a11-b5be-0f8e8019b32f",
   "creationInfo": {
-    "created": "2026-11-27T12:59:19Z",
+    "created": "2026-12-03T09:51:00Z",
     "creators": [
       "Tool: pnpm"
     ]

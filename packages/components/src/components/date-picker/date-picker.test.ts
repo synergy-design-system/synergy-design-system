@@ -91,7 +91,7 @@ describe('<syn-date-picker>', () => {
 
   describe('programmatic values', () => {
     it('should sort and deduplicate multiple values without emitting user events', async () => {
-      const picker = await fixture<SynDatePicker>(html`<syn-date-picker mode="multiple"></syn-date-picker>`);
+      const picker = await fixture<SynDatePicker>(html`<syn-date-picker mode="multiple" lang="en-US"></syn-date-picker>`);
       const input = sinon.spy();
       const change = sinon.spy();
       picker.addEventListener('syn-input', input);
@@ -103,7 +103,8 @@ describe('<syn-date-picker>', () => {
       expect(picker.value).to.equal('2026-10-05 2026-10-20');
       expect(input.callCount).to.equal(0);
       expect(change.callCount).to.equal(0);
-      expect(picker.shadowRoot!.querySelectorAll('[data-segment="year"]')).to.have.length(3);
+      const tags = picker.shadowRoot!.querySelectorAll('[part="tag"]');
+      expect(Array.from(tags, tag => tag.textContent?.trim())).to.deep.equal(['10/05/2026', '10/20/2026']);
     });
 
     it('should reject the whole selection when an assigned date is malformed', async () => {
@@ -346,42 +347,36 @@ describe('<syn-date-picker>', () => {
       const picker = await fixture<SynDatePicker>(html`
         <syn-date-picker mode="multiple" lang="en-US" value="2026-10-01"></syn-date-picker>
       `);
+      picker.focus();
+      await elementUpdated(picker);
+      await enterField(picker, 'year', '2', 1);
       const change = sinon.spy();
       picker.addEventListener('syn-change', change);
-      await paste(picker, '2026-10-05 2026-02-31');
+      await paste(picker, '2026-10-05 2026-02-31', 1);
 
       expect(picker.value).to.equal('2026-10-01');
       expect(picker.checkValidity()).to.be.false;
+      expect(getSegment(picker, 'year', 1).textContent).to.equal('2');
       expect(change.callCount).to.equal(0);
 
-      await enterField(picker, 'day', '28', 1);
-      expect(picker.value).to.equal('2026-02-28 2026-10-05');
+      await paste(picker, '2026-10-05 2026-02-28', 1);
+      expect(picker.value).to.equal('2026-02-28 2026-10-01 2026-10-05');
       expect(picker.checkValidity()).to.be.true;
       expect(change.callCount).to.equal(1);
     });
 
-    it('should preserve unrelated multiple-date drafts when another group commits', async () => {
+    it('should retain a multiple-date draft when another date is removed', async () => {
       const picker = await fixture<SynDatePicker>(html`
         <syn-date-picker mode="multiple" lang="en-US" value="2026-10-01 2026-10-15"></syn-date-picker>
       `);
-      await enterField(picker, 'year', '2', 0);
-      await pressKey(picker, 'day', 'ArrowUp', 1);
-
-      expect(picker.value).to.equal('2026-10-01 2026-10-16');
-      expect(getSegment(picker, 'year', 0).textContent).to.equal('2');
-      expect(picker.checkValidity()).to.be.false;
-    });
-
-    it('should remove only the chosen multiple date while preserving an unrelated draft', async () => {
-      const picker = await fixture<SynDatePicker>(html`
-        <syn-date-picker mode="multiple" lang="en-US" value="2026-10-01 2026-10-15"></syn-date-picker>
-      `);
-      await enterField(picker, 'year', '2', 1);
+      picker.focus();
+      await elementUpdated(picker);
+      await enterField(picker, 'year', '2', 2);
       picker.shadowRoot!.querySelector<HTMLButtonElement>('[part="remove-date-button"]')!.click();
       await elementUpdated(picker);
 
       expect(picker.value).to.equal('2026-10-15');
-      expect(getSegment(picker, 'year').textContent).to.equal('2');
+      expect(getSegment(picker, 'year', 1).textContent).to.equal('2');
       expect(picker.checkValidity()).to.be.false;
     });
   });
@@ -532,8 +527,10 @@ describe('<syn-date-picker>', () => {
       const picker = await fixture<SynDatePicker>(html`
         <syn-date-picker mode="multiple" lang="en-US" value="2026-10-01"></syn-date-picker>
       `);
-      await enterField(picker, 'year', '2');
-      const draft = getSegment(picker, 'year');
+      picker.focus();
+      await elementUpdated(picker);
+      await enterField(picker, 'year', '2', 1);
+      const draft = getSegment(picker, 'year', 1);
       await picker.show();
       await selectDay(picker, '2026-10-15');
 

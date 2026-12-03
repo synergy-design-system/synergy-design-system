@@ -1,0 +1,524 @@
+{
+  "custom": {
+    "frameworks": {
+      "angular": {
+        "componentName": "SynCalendarComponent",
+        "exportPath": "packages/angular/index.ts",
+        "packageName": "@synergy-design-system/angular",
+        "selector": "syn-calendar",
+        "sourcePath": "packages/angular/components/calendar/calendar.component.ts"
+      },
+      "react": {
+        "jsx": {
+          "componentName": "SynCalendar",
+          "documentation": "https://synergy-design-system.github.io/?path=/docs/components-syn-calendar--docs",
+          "events": [
+            {
+              "name": "syn-blur",
+              "type": "SynBlurEvent"
+            },
+            {
+              "name": "syn-before-change",
+              "type": "SynBeforeChangeEvent"
+            },
+            {
+              "name": "syn-change",
+              "type": "SynChangeEvent"
+            },
+            {
+              "name": "syn-clear",
+              "type": "SynClearEvent"
+            },
+            {
+              "name": "syn-focus",
+              "type": "SynFocusEvent"
+            },
+            {
+              "name": "syn-input",
+              "type": "SynInputEvent"
+            }
+          ],
+          "packageName": "@synergy-design-system/react",
+          "since": "0.0.0",
+          "sourcePath": "packages/react/src/types/syn-jsx-elements.ts",
+          "status": "experimental",
+          "subpathExport": "./types/latest",
+          "typeName": "SynCalendarJSXElement"
+        },
+        "wrapper": {
+          "componentName": "SynCalendar",
+          "exportPath": "packages/react/src/index.ts",
+          "packageName": "@synergy-design-system/react",
+          "sourcePath": "packages/react/src/components/calendar.ts"
+        }
+      },
+      "vue": {
+        "componentName": "SynVueCalendar",
+        "exportPath": "packages/vue/src/index.ts",
+        "packageName": "@synergy-design-system/vue",
+        "sourcePath": "packages/vue/src/components/SynVueCalendar.vue"
+      }
+    },
+    "override": {
+      "stories": [
+        {
+          "description": {
+            "type": "text",
+            "value": "An inline calendar for selecting a single date, a continuous range, or multiple individual dates. Set `mode` to `single`, `range`, or `multiple`; `value` is a whitespace-separated list of ISO dates."
+          },
+          "name": "default",
+          "title": {
+            "type": "text",
+            "value": "Calendar"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Set the `lang` attribute to display calendar labels in another language. This example shows French, Japanese, Chinese, and Spanish calendars."
+          },
+          "name": "localization",
+          "title": {
+            "type": "text",
+            "value": "Localization"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "The `min` attribute sets the earliest selectable date in the calendar. Dates before this will be visible but not selectable."
+          },
+          "name": "min-date",
+          "title": {
+            "type": "text",
+            "value": "Minimum Date"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "The `max` attribute sets the latest selectable date in the calendar. Dates after this will be visible but not selectable."
+          },
+          "name": "max-date",
+          "title": {
+            "type": "text",
+            "value": "Maximum Date"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Today's date is marked with a dot beneath the day number. It stays visible regardless of the selected date, so users always know where they are in time — even when navigating to other months."
+          },
+          "name": "current-date",
+          "title": {
+            "type": "text",
+            "value": "Current Date"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Set the boolean `disabled` attribute to disable every calendar control, including day/month/year items, navigation, Today, and Clear. The calendar emits no custom events and preserves its value. The base wrapper receives `calendar--disabled` for styling. Programmatic assignments remain supported, and disabled takes precedence over readonly."
+          },
+          "name": "disabled",
+          "title": {
+            "type": "text",
+            "value": "Disabled"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Set the boolean `readonly` attribute to prevent user selection and disable Clear while keeping month/year navigation, view switching, and current-period navigation available. Day hover highlights, pointer cursors, and pointer/keyboard range previews are suppressed so dates do not appear editable; navigation feedback and keyboard focus indicators remain visible. This example displays an assigned range start without allowing completion. The calendar emits no custom events, including focus and blur, and preserves its value; programmatic assignments still work. The base wrapper receives `calendar--readonly` for styling. Native DOM events from permitted navigation are unaffected."
+          },
+          "name": "readonly",
+          "title": {
+            "type": "text",
+            "value": "Readonly"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "The `disabled-dates` attribute accepts a whitespace-separated list of ISO dates. Dates remain visible in the calendar but cannot be selected. This example disables Christmas Day 2026 while keeping December 24 selected."
+          },
+          "name": "disabled-dates",
+          "title": {
+            "type": "text",
+            "value": "Disabled dates"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Assign a synchronous function to the JavaScript-only `isDateDisabled` property. Return `true` to disable a date. This example disables every Friday that falls on the 13th, with November 2026 shown initially. The callback receives a UTC date-only `Date`, so use `getUTCDay()` and `getUTCDate()`. The rule is combined with `min`, `max`, `disabled-dates`, and `disabled-weekdays`: any matching rule disables the date. Load external data before assigning the callback; reassign it when captured data changes to refresh focus and availability. Custom-rule nearest-date and keyboard searches are limited to 366 days per direction, while header navigation remains available beyond that window."
+          },
+          "name": "custom-disabled-dates",
+          "title": {
+            "type": "text",
+            "value": "Custom Disabled Dates"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Use a date-specific slot such as `day-2026-12-24` to add custom content to a calendar day. This example adds a gift icon to December 24, 2026."
+          },
+          "name": "custom-day-content",
+          "title": {
+            "type": "text",
+            "value": "Custom Day Content"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "The `disabled-weekdays` attribute accepts a whitespace-separated list of three-letter weekday values. This example disables Saturday and Sunday while keeping October 6, 2026 selected."
+          },
+          "name": "disabled-weekdays",
+          "title": {
+            "type": "text",
+            "value": "Disabled weekdays"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Clicking the month or year label in the calendar header opens a dedicated selection overlay.\n\n- Month view displays all 12 months of the current year in a 3-column grid. Navigate between years using the chevron buttons.- Year view displays a 12-year range in a 3-column grid. Navigate between ranges using the chevron buttons. Years outside the allowed range are shown but not selectable.\n\nBoth overlays follow the same visual language as the main calendar and close as soon as a value is confirmed."
+          },
+          "name": "year-month-selection",
+          "title": {
+            "type": "text",
+            "value": "Year and Month Selection"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "A single click selects a date. The date picker closes its popup after selection, while a standalone calendar remains visible. Date fields follow the locale; day and month are zero-padded and the year has four digits."
+          },
+          "name": "single-date",
+          "title": {
+            "type": "text",
+            "value": "Single Date"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Set mode to range to select a start and end date. The selected span is highlighted across the calendar grid. The date picker displays both complete dates in the current locale."
+          },
+          "name": "date-range",
+          "title": {
+            "type": "text",
+            "value": "Date Range"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Set `mode` to `range` and provide two whitespace-separated ISO dates. Selecting a start date begins a pending range; a second click completes it. The dates are rendered as an inclusive span."
+          },
+          "name": "range-selection",
+          "title": {
+            "type": "text",
+            "value": "Range Selection"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Use `min-range` and `max-range` to constrain user-created ranges by inclusive calendar-day count. This example starts with October 7 selected and permits 3 to 14 days: October 7-9 is 3 days and October 7-20 is 14 days. Hovering or using arrow keys to October 8 expands the preview to October 9; moving to October 6 expands it backward to October 5. Hovering the anchor does not guess a direction. Moving beyond October 20 keeps the preview capped there. Clicking commits the same adjusted endpoint if it is selectable. Endpoints whose adjusted boundary is disabled, or whose length remains invalid, stay focusable and previewable but cannot complete the range; they expose `aria-disabled` and the `calendar-item-range-unavailable` part. Only positive integers apply, and conflicting limits prevent completion. The limits are ignored in single and multiple modes, do not rewrite assigned values, and count disabled interior dates as part of the span."
+          },
+          "name": "range-length-constraints",
+          "title": {
+            "type": "text",
+            "value": "Range Length Constraints"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Set `mode` to `multiple` to select or remove individual dates. The `value` attribute contains a whitespace-separated list of ISO dates."
+          },
+          "name": "multiple-selection",
+          "title": {
+            "type": "text",
+            "value": "Multiple Selection"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Multiple mode can start with an empty selection. Each date click adds that date to the selection."
+          },
+          "name": "multiple-empty",
+          "title": {
+            "type": "text",
+            "value": "Empty Multiple Selection"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "The Date Picker is available in three sizes. Choose based on the surrounding layout density. Mixing sizes within the same form is not recommended."
+          },
+          "name": "size",
+          "title": {
+            "type": "text",
+            "value": "Size"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "A mobile bottom sheet is a future concept and is not implemented. The date picker currently uses a popup at all viewport sizes. Mobile keyboard entry requires further investigation."
+          },
+          "name": "mobile",
+          "title": {
+            "type": "text",
+            "value": "Mobile behavior"
+          }
+        }
+      ],
+      "storySourcePath": "components.calendar",
+      "storyTags": [
+        "Forms"
+      ]
+    },
+    "rules": {
+      "accessibility": [
+        "Provide a clear heading or instruction explaining what users are choosing, such as \"Choose a delivery date\".",
+        "Make selected dates, today, and unavailable dates distinguishable without relying on color alone.",
+        "Ensure that users can navigate and select dates using a keyboard, with a clearly visible focus indicator.",
+        "Do not move focus into the calendar unexpectedly or interrupt users while they are navigating dates.",
+        "Keep additional date labels short and readable. Avoid placing separate buttons or links inside individual dates."
+      ],
+      "component": "syn-calendar",
+      "related": {
+        "components": [
+          "syn-date-picker"
+        ]
+      },
+      "usageGuidelines": [
+        {
+          "content": [
+            "Use a calendar when users benefit from seeing dates in relation to weekdays and surrounding dates.",
+            "Prefer syn-date-picker when users need a date field in a form or should be able to type a known date directly.",
+            "Do not use the calendar as an agenda or timetable for displaying detailed appointments and events."
+          ],
+          "id": "choosing_the_component",
+          "name": "Choosing the Component"
+        },
+        {
+          "content": [
+            "Make clear whether users should choose one date, a continuous period, or several separate dates.",
+            "For a date range, clearly distinguish the start, the end, and the days in between.",
+            "Wait until both the start and end dates are chosen before treating a date range as complete.",
+            "The Today, This month, and This year controls navigate to the current period without selecting a date.",
+            "Allow users to correct or clear their selection without restarting the surrounding task."
+          ],
+          "id": "selection_behavior",
+          "name": "Selection Behavior"
+        },
+        {
+          "content": [
+            "Explain restrictions that may not be obvious, such as booking windows, closed days, or minimum and maximum durations.",
+            "Keep enough surrounding dates visible to help users understand the available choices.",
+            "If no suitable dates are available, explain the situation and provide a next step, such as changing the search criteria."
+          ],
+          "id": "date_availability",
+          "name": "Date Availability"
+        },
+        {
+          "content": [
+            "Use month and weekday names in the language of the surrounding interface.",
+            "The first weekday follows the effective locale; adjacent-month days remain visible in the six-week day grid.",
+            "Keep date numbers easy to scan. Additional labels or symbols should support the date rather than obscure it.",
+            "Explain unfamiliar symbols near the calendar instead of relying on users to interpret them.",
+            "Provide enough space for readable labels and comfortable selection, including on smaller screens."
+          ],
+          "id": "content_and_labels",
+          "name": "Content and Labels"
+        }
+      ],
+      "useCases": [
+        "Choose a date for a delivery, appointment, or booking.",
+        "Select a continuous period for a report or date-based filter.",
+        "Choose several separate dates for recurring activities or planned visits."
+      ]
+    },
+    "sourceModulePath": "components/calendar/calendar.js",
+    "summary": "Calendars allow users to select dates from a calendar interface."
+  },
+  "id": "component:syn-calendar",
+  "kind": "component",
+  "layers": {
+    "examples": [
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/index.json"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--default.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--selection-of-month-and-year.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--localization.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--disabled.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--readonly.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--sizes.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--focus.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--min-date.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--max-date.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--disabled-week-days.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--disabled-dates.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--custom-disabled-dates.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--range-selection.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--range-length-constraints.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--multiple-selection.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--custom-day-content.md"
+      }
+    ],
+    "full": [
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-calendar/angular/calendar.component.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-calendar/components/calendar.component.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-calendar/components/calendar.styles.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-calendar/components/calendar.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-calendar/components/implementation-details.md"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-calendar/components/internal-types.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-calendar/components/types.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-calendar/react/calendar.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-calendar/vue/SynVueCalendar.vue"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-calendar/react/SynCalendarJSXElement.ts"
+      }
+    ],
+    "interface": [
+      {
+        "layer": "interface",
+        "path": "layers/interface/component/component__syn-calendar.json"
+      },
+      {
+        "layer": "interface",
+        "path": "layers/interface/component/component__syn-calendar.md"
+      }
+    ],
+    "rules": [
+      {
+        "layer": "rules",
+        "path": "layers/rules/component/component__syn-calendar.md"
+      }
+    ]
+  },
+  "name": "syn-calendar",
+  "package": "components",
+  "relations": [
+    {
+      "id": "component:syn-button",
+      "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-icon-button",
+      "type": "dependsOn"
+    }
+  ],
+  "since": "0.0.0",
+  "sources": [
+    "packages/angular/components/calendar/calendar.component.ts",
+    "packages/components/src/components/calendar/calendar.component.ts",
+    "packages/components/src/components/calendar/calendar.styles.ts",
+    "packages/components/src/components/calendar/calendar.ts",
+    "packages/components/src/components/calendar/implementation-details.md",
+    "packages/components/src/components/calendar/internal-types.ts",
+    "packages/components/src/components/calendar/types.ts",
+    "packages/react/src/components/calendar.ts",
+    "packages/vue/src/components/SynVueCalendar.vue"
+  ],
+  "status": "experimental",
+  "tags": [
+    "angular",
+    "calendar",
+    "component",
+    "react",
+    "syn-calendar",
+    "vue"
+  ]
+}

@@ -88,14 +88,20 @@ const createTextContent = (declaration) => {
   return 'default';
 };
 
-const createMetaElement = (declaration) => ({
-  ...rules[declaration.name],
-  attributes: mergeDeep(
-    createAttributes(declaration),
-    rules[declaration.name]?.attributes || {},
-  ),
-  textContent: createTextContent(declaration),
-});
+const createMetaElement = (declaration) => {
+  const overrides = rules[declaration.name]?.attributes || {};
+  const generated = createAttributes(declaration);
+  Object.entries(overrides).forEach(([name, attribute]) => {
+    if (attribute.enum && generated[name]) {
+      delete generated[name].enum;
+    }
+  });
+  return {
+    ...rules[declaration.name],
+    attributes: mergeDeep(generated, overrides),
+    textContent: createTextContent(declaration),
+  };
+};
 
 export const createMetaData = () => {
   const elements = metadata

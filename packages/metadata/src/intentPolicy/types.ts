@@ -537,7 +537,7 @@ export type IntentUsagePattern = {
    */
   phase?: IntentPhase;
   /**
-   * Optional prop-level preset guidance.
+   * Optional prop-level preset guidance. Rendered on the structure root, where node properties and required rules take precedence.
    */
   preset?: IntentPreset;
   /**

@@ -86,6 +86,37 @@ describe('intent policy renderers', () => {
     assert.ok(cancelIndex < confirmIndex);
   });
 
+  it('merges preset props into the structure root without overriding node props or required rules', async () => {
+    const { renderIntentUsagePattern } = await import(
+      path.join(metadataPackageDir, 'dist', 'intentPolicy', 'renderers', 'index.js')
+    );
+    const result = renderIntentUsagePattern({
+      intent: 'test',
+      preset: { props: { label: 'Preset', mode: 'single', size: 'small' } },
+      structure: {
+        children: [{ component: 'syn-calendar' }],
+        component: 'syn-date-picker',
+        config: {
+          propRules: [
+            {
+              code: 'MODE', kind: 'requiredEquals', message: 'Select a range', prop: 'mode', value: 'range',
+            },
+            {
+              code: 'LABEL', kind: 'requiredEquals', message: 'Label', prop: 'label', value: 'Required',
+            },
+          ],
+        },
+        props: { label: 'Explicit' },
+      },
+      target: { kind: 'component', name: 'syn-date-picker' },
+    }, 'vanilla', 'CONTENT');
+
+    assert.strictEqual(
+      result,
+      '<syn-date-picker label="Explicit" mode="range" size="small"><syn-calendar></syn-calendar></syn-date-picker>',
+    );
+  });
+
   it('auto-selects a renderable target when none is provided', async () => {
     const { renderIntentFromRegistry } = await loadRenderService();
 

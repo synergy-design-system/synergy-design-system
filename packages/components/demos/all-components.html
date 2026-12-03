@@ -401,6 +401,29 @@
 
             <syn-tab
               slot="nav"
+              id="tab-Calendar"
+              panel="Calendar"
+              role="tab"
+              aria-disabled="false"
+              aria-selected="false"
+              tabindex="-1"
+              aria-controls="syn-tab-panel-calendar"
+            >
+              Calendar
+            </syn-tab>
+            <syn-tab-panel
+              name="Calendar"
+              id="syn-tab-panel-calendar"
+              role="tabpanel"
+              aria-labelledby="tab-Calendar"
+            >
+              <div style="display: contents;" id="tab-content-Calendar">
+                <syn-calendar mode="range" value="2026-10-15 2026-10-20" disabled-weekdays="sat sun"></syn-calendar>
+              </div>
+            </syn-tab-panel>
+
+            <syn-tab
+              slot="nav"
               id="tab-Card"
               panel="Card"
               role="tab"
@@ -554,6 +577,37 @@
                     >Option 3</syn-option
                   >
                 </syn-combobox>
+              </div>
+            </syn-tab-panel>
+
+            <syn-tab
+              slot="nav"
+              id="tab-Date-picker"
+              panel="Date Picker"
+              role="tab"
+              aria-disabled="false"
+              aria-selected="false"
+              tabindex="-1"
+              aria-controls="syn-tab-panel-date-picker"
+            >
+              Date Picker
+            </syn-tab>
+            <syn-tab-panel
+              name="Date Picker"
+              id="syn-tab-panel-date-picker"
+              role="tabpanel"
+              aria-labelledby="tab-Date-picker"
+            >
+              <div style="display: contents;" id="tab-content-Date-picker">
+                <syn-date-picker
+                  label="Travel dates"
+                  mode="range"
+                  value="2026-10-15 2026-10-20"
+                  min-range="3"
+                  max-range="14"
+                  disabled-weekdays="sat sun"
+                  clearable
+                ></syn-date-picker>
               </div>
             </syn-tab-panel>
 

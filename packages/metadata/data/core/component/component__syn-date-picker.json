@@ -1,0 +1,521 @@
+{
+  "custom": {
+    "clusters": [
+      "components-by-tag/form"
+    ],
+    "frameworks": {
+      "angular": {
+        "componentName": "SynDatePickerComponent",
+        "exportPath": "packages/angular/index.ts",
+        "packageName": "@synergy-design-system/angular",
+        "selector": "syn-date-picker",
+        "sourcePath": "packages/angular/components/date-picker/date-picker.component.ts"
+      },
+      "react": {
+        "jsx": {
+          "componentName": "SynDatePicker",
+          "documentation": "https://synergy-design-system.github.io/?path=/docs/components-syn-date-picker--docs",
+          "events": [
+            {
+              "name": "syn-before-change",
+              "type": "SynBeforeChangeEvent"
+            },
+            {
+              "name": "syn-clear",
+              "type": "SynClearEvent"
+            },
+            {
+              "name": "syn-input",
+              "type": "SynInputEvent"
+            },
+            {
+              "name": "syn-change",
+              "type": "SynChangeEvent"
+            },
+            {
+              "name": "syn-focus",
+              "type": "SynFocusEvent"
+            },
+            {
+              "name": "syn-blur",
+              "type": "SynBlurEvent"
+            },
+            {
+              "name": "syn-invalid",
+              "type": "SynInvalidEvent"
+            },
+            {
+              "name": "syn-show",
+              "type": "SynShowEvent"
+            },
+            {
+              "name": "syn-after-show",
+              "type": "SynAfterShowEvent"
+            },
+            {
+              "name": "syn-hide",
+              "type": "SynHideEvent"
+            },
+            {
+              "name": "syn-after-hide",
+              "type": "SynAfterHideEvent"
+            }
+          ],
+          "packageName": "@synergy-design-system/react",
+          "since": "0.0.0",
+          "sourcePath": "packages/react/src/types/syn-jsx-elements.ts",
+          "status": "experimental",
+          "subpathExport": "./types/latest",
+          "typeName": "SynDatePickerJSXElement"
+        },
+        "wrapper": {
+          "componentName": "SynDatePicker",
+          "exportPath": "packages/react/src/index.ts",
+          "packageName": "@synergy-design-system/react",
+          "sourcePath": "packages/react/src/components/date-picker.ts"
+        }
+      },
+      "vue": {
+        "componentName": "SynVueDatePicker",
+        "exportPath": "packages/vue/src/index.ts",
+        "packageName": "@synergy-design-system/vue",
+        "sourcePath": "packages/vue/src/components/SynVueDatePicker.vue"
+      }
+    },
+    "override": {
+      "figmaComponentId": "https://www.figma.com/design/bZFqk9urD3NlghGUKrkKCR/branch/YVbQim7RsMPGR76ynD57kB/Synergy-Library?node-id=56986-54575",
+      "figmaDocsId": "https://www.figma.com/design/bZFqk9urD3NlghGUKrkKCR/branch/YVbQim7RsMPGR76ynD57kB/Synergy-Library?node-id=56999-53321",
+      "stories": [
+        {
+          "description": {
+            "type": "text",
+            "value": "The date picker combines a segmented date field with a calendar popup (syn-calendar). Users can type a date directly or pick it in the calendar. It supports a single date, a date range or several separate dates. Use syn-calendar on its own when date selection is the main task and the calendar should stay visible."
+          },
+          "name": "default",
+          "title": {
+            "type": "text",
+            "value": "Date Picker"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Users select one date with a single click; the popup closes as soon as the date is complete. The field shows the date as segments in the order of the current locale, e.g. 15.10.2026 for de-DE. Users can also type the date: day, month and year are separate segments, day and month are zero-padded, the year always has four digits.\n\nUse single mode whenever one point in time is needed: appointments, deadlines, birth dates or a single reference date in a filter."
+          },
+          "name": "single-date",
+          "title": {
+            "type": "text",
+            "value": "Single Date"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Add the clearable attribute to show a clear button when the field has a value or a started entry."
+          },
+          "name": "clearable",
+          "title": {
+            "type": "text",
+            "value": "Clearable"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Set mode to range. The first click sets the start date, the second click the end date; the popup closes when both are set. Until the end is chosen, a preview follows the pointer or keyboard. Days in between are highlighted and fade out towards the start and end date.\n\nThe field always shows both complete dates, separated by an en dash with spaces: 15.10.2026 – 20.10.2026. Use min-range and max-range to limit the length of a range (both endpoints included)."
+          },
+          "name": "date-range",
+          "title": {
+            "type": "text",
+            "value": "Date Range"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Set mode to multiple to select any number of separate days. The popup stays open while selecting. Each selected date appears as a removable tag in the field.\n\nIf not all tags fit into one row, the remaining ones are summarised in a \"+N\" tag. Clicking it expands the field: all tags wrap onto several rows, followed by an empty date group for typing another date. The field collapses again when focus leaves it."
+          },
+          "name": "multiple-dates",
+          "title": {
+            "type": "text",
+            "value": "Multiple Dates"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Use the label attribute to give the date picker an accessible label. For labels that contain HTML, use the label slot instead."
+          },
+          "name": "labels",
+          "title": {
+            "type": "text",
+            "value": "Labels"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Add descriptive help text with the help-text attribute. For help texts that contain HTML, use the help-text slot instead."
+          },
+          "name": "help-text",
+          "title": {
+            "type": "text",
+            "value": "Help Text"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Restrict selectable dates with min and max, disabled-dates (a list of ISO dates), disabled-weekdays (e.g. sat sun) or a custom rule. Unavailable dates stay visible in the grid but are dimmed and cannot be selected. The same rules apply to typed dates: a typed unavailable date stays in the field and makes it invalid.\n\nExplain restrictions before users run into them, e.g. in the help text: \"Weekends are not available\"."
+          },
+          "name": "unavailable-dates",
+          "title": {
+            "type": "text",
+            "value": "Unavailable Dates"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "The focus ring shows that the date picker is ready for input. It stays visible while the focus is in the calendar."
+          },
+          "name": "focus",
+          "title": {
+            "type": "text",
+            "value": "Focus"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Use the disabled attribute to disable the date picker. The calendar cannot be opened."
+          },
+          "name": "disabled",
+          "title": {
+            "type": "text",
+            "value": "Disabled"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Add the readonly attribute to show a value that cannot be changed. The calendar cannot be opened."
+          },
+          "name": "readonly",
+          "title": {
+            "type": "text",
+            "value": "Read-only"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "The invalid state warns that the date is not valid, e.g. outside the allowed range. Errors appear only after focus leaves the whole date picker. Describe what to change."
+          },
+          "name": "invalid",
+          "title": {
+            "type": "text",
+            "value": "Invalid"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Use the prefix and suffix slots to add text or icons. The calendar button always stays at the end."
+          },
+          "name": "prefix-and-suffix",
+          "title": {
+            "type": "text",
+            "value": "Prefix and Suffix"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Field order, separators and calendar language follow the lang attribute: 15.10.2026 (de-DE), 15/10/2026 (en-GB), 10/15/2026 (en-US), 2026/10/15 (ja-JP). Segment placeholders are localized as well, e.g. TT.MM.JJJJ in German. The first day of the week follows the locale, e.g. Sunday for en-US."
+          },
+          "name": "localization",
+          "title": {
+            "type": "text",
+            "value": "Localization"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "The date picker is available in three sizes. Choose based on the surrounding layout density. Mixing sizes within the same form is not recommended."
+          },
+          "name": "sizes",
+          "title": {
+            "type": "text",
+            "value": "Sizes"
+          }
+        },
+        {
+          "description": {
+            "type": "text",
+            "value": "Use min and max to limit the available dates, min-range and max-range to limit the length of a range, and disabled dates, weekdays, or a custom rule to make specific dates unavailable."
+          },
+          "name": "constraints",
+          "title": {
+            "type": "text",
+            "value": "Constraints"
+          }
+        }
+      ],
+      "storySourcePath": "components.date-picker",
+      "storyTags": [
+        "Forms"
+      ]
+    },
+    "rules": {
+      "accessibility": [
+        "Provide a persistent, descriptive label, such as \"Delivery date\" or \"Reporting period\". Do not rely on the empty date fields alone to explain the purpose.",
+        "Ensure that users can enter dates, open and navigate the calendar, and correct their selection using a keyboard, with a clearly visible focus indicator.",
+        "Make selected dates, unavailable dates, and errors distinguishable without relying on color alone.",
+        "Place helpful instructions and error messages near the field, and ensure they can be understood by screen reader users.",
+        "Check date entry on the devices and assistive tools your audience uses. Offer an alternative if the available entry methods do not meet their needs."
+      ],
+      "component": "syn-date-picker",
+      "related": {
+        "components": [
+          "syn-calendar",
+          "syn-validate"
+        ]
+      },
+      "usageGuidelines": [
+        {
+          "content": [
+            "Use a date picker when users need to enter a date in a form or filter without keeping a full calendar visible.",
+            "Allow users to enter a known date directly or choose a date from the calendar when surrounding dates and weekdays are helpful.",
+            "Prefer syn-calendar when date selection is the main task and the calendar should remain visible."
+          ],
+          "id": "choosing_the_component",
+          "name": "Choosing the Component"
+        },
+        {
+          "content": [
+            "Use a label that describes the purpose of the date rather than a generic label such as \"Date\".",
+            "Display dates in an order familiar to the intended audience, and keep the calendar language consistent with the surrounding interface.",
+            "Provide brief help text when the expected date, selection type, or permitted period may be unclear.",
+            "Keep labels and help text concise, allowing enough room for translated text."
+          ],
+          "id": "content_and_labels",
+          "name": "Content and Labels"
+        },
+        {
+          "content": [
+            "Make clear whether users should choose one date, a continuous period, or several separate dates.",
+            "For a date range, clearly identify the start and end dates. Do not treat the period as complete until both have been chosen.",
+            "In multiple mode, selected dates appear as removable tags. Expand the field to see all dates and enter another date; open the calendar independently with its button.",
+            "In multiple mode, finish or remove the current typed date before starting another. A new entry is offered only after the date is complete and available.",
+            "A pasted list of multiple dates is rejected as a whole if any date is invalid or unavailable; the current entry is retained for correction.",
+            "In collapsed multiple mode, selected dates and unfinished drafts that do not fit on one line are counted in +N. An unused blank entry is shown only when it fits and is not included in the count. Unfinished drafts can be removed or corrected after expanding the field.",
+            "Allow users to correct or clear their entry without restarting the surrounding task.",
+            "Avoid preselecting a date unless it is a meaningful default for the task. Do not imply that users have made a choice they have not confirmed."
+          ],
+          "id": "selection_behavior",
+          "name": "Selection Behavior"
+        },
+        {
+          "content": [
+            "Make unavailable dates recognizable in the calendar before users attempt to select them.",
+            "Explain restrictions such as booking windows, closed days, or minimum and maximum durations before users encounter an error.",
+            "Apply the same availability rules whether users enter a date directly or choose it from the calendar."
+          ],
+          "id": "date_availability",
+          "name": "Date Availability"
+        },
+        {
+          "content": [
+            "Give users time to finish entering the date before presenting an error. A partially entered date is not necessarily a mistake.",
+            "Keep incomplete or invalid entries visible so users can correct them rather than starting again.",
+            "Explain what needs to change with a specific message, such as \"Choose a date within the next 30 days\", rather than only stating \"Invalid date\".",
+            "Do not accept an incomplete date or date range as a finished answer when users submit the form.",
+            "Wrap the date picker in syn-validate for consistent inline or tooltip validation messages, including custom messages."
+          ],
+          "id": "validation_and_feedback",
+          "name": "Validation and Feedback"
+        },
+        {
+          "content": [
+            "The field order and separators, calendar language, and week start follow the effective lang. Values remain whitespace-separated ISO dates.",
+            "The calendar currently opens in a popup at all viewport sizes. Mobile keyboard entry needs device-specific verification; a bottom sheet is not implemented.",
+            "When space is limited, the calendar popup is constrained to the available space and can be scrolled."
+          ],
+          "id": "localization_and_mobile",
+          "name": "Localization and Mobile"
+        }
+      ],
+      "useCases": [
+        "Enter a delivery, appointment, or booking date as part of a form.",
+        "Choose a reporting period or narrow search results to a date range.",
+        "Select several separate dates for planned visits or activities."
+      ]
+    },
+    "sourceModulePath": "components/date-picker/date-picker.js",
+    "summary": "A date picker component for selecting dates."
+  },
+  "id": "component:syn-date-picker",
+  "kind": "component",
+  "layers": {
+    "examples": [
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/index.json"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--default.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--single-date.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--date-range.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--multiple-dates.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--unavailable-dates.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--labels.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--help-text.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--clearable.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--focus.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--disabled.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--readonly.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--invalid.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--prefix-and-suffix.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--localization.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--sizes.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--constraints.md"
+      }
+    ],
+    "full": [
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-date-picker/angular/date-picker.component.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-date-picker/components/date-picker.component.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-date-picker/components/date-picker.styles.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-date-picker/components/date-picker.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-date-picker/react/date-picker.ts"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-date-picker/vue/SynVueDatePicker.vue"
+      },
+      {
+        "layer": "full",
+        "path": "layers/full/component/component__syn-date-picker/react/SynDatePickerJSXElement.ts"
+      }
+    ],
+    "interface": [
+      {
+        "layer": "interface",
+        "path": "layers/interface/component/component__syn-date-picker.json"
+      },
+      {
+        "layer": "interface",
+        "path": "layers/interface/component/component__syn-date-picker.md"
+      }
+    ],
+    "rules": [
+      {
+        "layer": "rules",
+        "path": "layers/rules/component/component__syn-date-picker.md"
+      }
+    ]
+  },
+  "name": "syn-date-picker",
+  "package": "components",
+  "relations": [
+    {
+      "id": "component:syn-calendar",
+      "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-icon",
+      "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-popup",
+      "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-tag",
+      "type": "dependsOn"
+    }
+  ],
+  "since": "0.0.0",
+  "sources": [
+    "packages/angular/components/date-picker/date-picker.component.ts",
+    "packages/components/src/components/date-picker/date-picker.component.ts",
+    "packages/components/src/components/date-picker/date-picker.styles.ts",
+    "packages/components/src/components/date-picker/date-picker.ts",
+    "packages/react/src/components/date-picker.ts",
+    "packages/vue/src/components/SynVueDatePicker.vue"
+  ],
+  "status": "experimental",
+  "tags": [
+    "angular",
+    "component",
+    "date-picker",
+    "react",
+    "syn-date-picker",
+    "vue"
+  ]
+}

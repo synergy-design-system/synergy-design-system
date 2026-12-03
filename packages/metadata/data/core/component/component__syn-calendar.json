@@ -227,6 +227,70 @@
       {
         "layer": "examples",
         "path": "layers/examples/component/component__syn-calendar.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/index.json"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--default.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--localization.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--disabled.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--readonly.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--sizes.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--focus.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--min-date.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--max-date.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--disabled-week-days.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--disabled-dates.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--custom-disabled-dates.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--range-selection.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--range-length-constraints.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--multiple-selection.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--custom-day-content.md"
       }
     ],
     "full": [

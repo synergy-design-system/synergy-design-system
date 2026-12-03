@@ -3,14 +3,14 @@
 The date picker combines a segmented date field with a calendar popup. Users can type a date or select it in the calendar. It supports a single date, a date range, or multiple separate dates. Use syn-calendar when the calendar should remain visible.
 
 ```html
-<syn-date-picker></syn-date-picker>
+<syn-date-picker value="2026-10-15" label="Appointment"></syn-date-picker>
 ```
 
 ---
 
 ## Single Date
 
-Choose one date by typing its segments or selecting it in the calendar. The popup closes after a date is selected. Day and month use two digits and the year uses four digits.
+Users select one date with a single click; the popup closes as soon as the date is complete. The field shows the date as segments in the order of the current locale, e.g. 15.10.2026 for de-DE. Users can also type the date: day, month and year are separate segments, day and month are zero-padded, the year always has four digits.Use single mode whenever one point in time is needed: appointments, deadlines, birth dates or a single reference date in a filter.
 
 ```html
 <syn-date-picker
@@ -22,9 +22,9 @@ Choose one date by typing its segments or selecting it in the calendar. The popu
 
 ---
 
-## Range
+## Date Range
 
-Set mode to range. Select a start and end date; the popup closes when both are selected. The field displays both complete dates. Use min-range and max-range to limit the inclusive number of days.
+Set mode to range. The first click sets the start date, the second click the end date; the popup closes when both are set. Until the end is chosen, a preview follows the pointer or keyboard. Days in between are highlighted and fade out towards the start and end date.The field always shows both complete dates, separated by an en dash with spaces: 15.10.2026 – 20.10.2026. Use min-range and max-range to limit the length of a range (both endpoints included).
 
 ```html
 <syn-date-picker
@@ -37,15 +37,14 @@ Set mode to range. Select a start and end date; the popup closes when both are s
 
 ---
 
-## Multiple
+## Multiple Dates
 
-Set mode to multiple to select separate dates. The calendar remains open while selecting. Selected dates appear as removable tags. A typed date must be complete and available before another entry is offered; an unfinished date remains editable and can be removed. In the collapsed field, +N counts dates and unfinished entries hidden by the max-options-visible limit (default 3) or available width. Set max-options-visible to 0 to remove the count limit; the width limit still applies. Expand the field to see all entries and enter another date; use the calendar button to open the calendar independently.
+Set mode to multiple to select any number of separate days. The popup stays open while selecting. Each selected date appears as a removable tag in the field.If not all tags fit into one row, the remaining ones are summarised in a "+N" tag. Clicking it expands the field: all tags wrap onto several rows, followed by an empty date group for typing another date. The field collapses again when focus leaves it.
 
 ```html
 <syn-date-picker
   label="Selected days"
   mode="multiple"
-  max-options-visible="2"
   value="2026-10-15 2026-10-20 2026-10-22 2026-10-27 2026-10-29 2026-11-03"
   clearable=""
 ></syn-date-picker>
@@ -55,20 +54,22 @@ Set mode to multiple to select separate dates. The calendar remains open while s
 
 ## Current Date
 
-Today's date is marked with a dot. Today navigates to the current period without selecting a date. The day view displays six weeks, including selectable days from adjacent months.
+Today's date is marked with a dot beneath the day number. It stays visible regardless of the selected date. The Today button in the footer jumps to the current month without selecting a date; in the month and year view it reads This month and This year.The day view always shows six weeks. Days of the adjacent months fill the grid in a quieter colour and can be selected.
 
 ```html
-<syn-calendar></syn-calendar>
+TODO: MOVE TO syn-calendar STORIES!<syn-calendar></syn-calendar>
 ```
 
 ---
 
-## Month And Year
+## Selection Of Month And Year
 
-Use the month and year labels in the calendar header to switch views. The arrows navigate between years or twelve-year blocks. Periods outside the allowed range cannot be selected.
+Clicking the month label in the calendar header opens the month view; clicking the year label opens the year view with a block of twelve years, e.g. 2016–2027. Selecting a value returns to the next finer view. The arrows page through years or year blocks. Months and years outside the allowed range are shown but cannot be selected.
 
 ```html
-<syn-calendar value="2026-10-15"></syn-calendar>
+TODO: MOVE TO syn-calendar STories!<syn-calendar
+  value="2026-10-15"
+></syn-calendar>
 ```
 
 ---
@@ -109,6 +110,7 @@ The field supports focus, invalid, disabled, and readonly states. Readonly preve
   ></syn-date-picker>
   <syn-date-picker
     label="Required date"
+    value="2026-10-15"
     required=""
     clearable=""
   ></syn-date-picker>
@@ -218,20 +220,6 @@ Use the clearable attribute to make the control clearable. The clear button appe
 
 ---
 
-## Right To Left
-
-```html
-<syn-date-picker
-  label="Date"
-  lang="ar"
-  dir="rtl"
-  value="2026-10-15"
-  clearable=""
-></syn-date-picker>
-```
-
----
-
 ## Cancelable Changes
 
 ```html
@@ -269,12 +257,14 @@ Use the clearable attribute to make the control clearable. The clear button appe
     label="Travel period"
     name="travel"
     mode="range"
+    value="2026-10-15 2026-10-20"
     clearable=""
   ></syn-date-picker>
   <syn-date-picker
     label="Selected days"
     name="days"
     mode="multiple"
+    value="2026-10-15 2026-10-20"
     clearable=""
   ></syn-date-picker>
   <button type="submit">Submit</button>
@@ -283,54 +273,6 @@ Use the clearable attribute to make the control clearable. The clear button appe
 <script type="module">
   document.querySelectorAll(".date-picker-form-reset").forEach((form) => {
     form.addEventListener("submit", (event) => event.preventDefault());
-  });
-</script>
-```
-
----
-
-## Demo
-
-```html
-<form class="date-picker-demo" name="something">
-  <syn-date-picker clearable="" name="something" value="2024-06-06" required="">
-    <span slot="label">Wurstbrot</span>
-    <span slot="prefix">Prefix</span>
-    <span slot="suffix">Sufix</span>
-    <span slot="help-text">This is some help text.</span>
-  </syn-date-picker>
-
-  <syn-date-picker
-    clearable=""
-    name="something-else"
-    mode="multiple"
-    label="Multiple"
-    help-text="Please select multiple dates"
-  >
-  </syn-date-picker>
-
-  <syn-date-picker
-    clearable=""
-    name="something-even-elser"
-    mode="range"
-    label="Range"
-    help-text="Please select a date range"
-  >
-  </syn-date-picker>
-  <button type="submit">Submit</button>
-</form>
-
-<script>
-  document.querySelectorAll(".date-picker-demo").forEach((form) => {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      console.log("Form submitted");
-
-      const fd = new FormData(event.target);
-      for (const [key, value] of fd.entries()) {
-        console.log(key, value);
-      }
-    });
   });
 </script>
 ```

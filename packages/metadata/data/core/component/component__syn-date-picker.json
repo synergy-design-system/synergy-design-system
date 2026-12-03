@@ -307,6 +307,66 @@
       {
         "layer": "examples",
         "path": "layers/examples/component/component__syn-date-picker.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/index.json"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--default.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--single-date.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--date-range.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--multiple-dates.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--current-date.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--selection-of-month-and-year.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--unavailable-dates.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--interaction-states.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--localization.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--sizes.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--clearable.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--constraints.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--cancelable-changes.md"
+      },
+      {
+        "layer": "examples",
+        "path": "layers/examples/component/component__syn-date-picker/components-syn-date-picker--form-reset.md"
       }
     ],
     "full": [

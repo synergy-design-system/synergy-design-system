@@ -220,12 +220,6 @@ export const Constraints: Story = {
   `,
 };
 
-export const RightToLeft: Story = {
-  render: () => html`
-    <syn-date-picker label="Date" lang="ar" dir="rtl" value="2026-10-15" clearable></syn-date-picker>
-  `,
-};
-
 export const CancelableChanges: Story = {
   render: () => html`
     <syn-date-picker
@@ -235,9 +229,11 @@ export const CancelableChanges: Story = {
       clearable
     ></syn-date-picker>
     <script type="module">
-      document.querySelectorAll('.date-picker-cancelable-changes').forEach(datePicker => {
-        datePicker.addEventListener('syn-before-change', event => event.preventDefault());
-      });
+      document
+        .querySelectorAll('.date-picker-cancelable-changes')
+        .forEach(datePicker => {
+          datePicker.addEventListener('syn-before-change', event => event.preventDefault());
+        });
     </script>
   `,
 };
@@ -254,59 +250,6 @@ export const FormReset: Story = {
     <script type="module">
       document.querySelectorAll('.date-picker-form-reset').forEach(form => {
         form.addEventListener('submit', event => event.preventDefault());
-      });
-    </script>
-  `,
-};
-
-export const Demo: Story = {
-  render: () => html`
-    <form class="date-picker-demo" name="something">
-      <syn-date-picker
-        clearable
-        name="something"
-        value="2024-06-06"
-        required
-      >
-        <span slot="label">Wurstbrot</span>
-        <span slot="prefix">Prefix</span>
-        <span slot="suffix">Sufix</span>
-        <span slot="help-text">This is some help text.</span>
-      </syn-date-picker>
-
-      <syn-date-picker
-        clearable
-        name="something-else"
-        mode="multiple"
-        value="2026-10-15 2026-10-20"
-        label="Multiple"
-        help-text="Please select multiple dates"
-      >
-      </syn-date-picker>
-
-      <syn-date-picker
-        clearable
-        name="something-even-elser"
-        mode="range"
-        value="2026-10-15 2026-10-20"
-        label="Range"
-        help-text="Please select a date range"
-      >
-      </syn-date-picker>
-      <button type="submit">Submit</button>
-    </form>
-
-    <script>
-      document.querySelectorAll('.date-picker-demo').forEach(form => {
-        form.addEventListener('submit', event => {
-          event.preventDefault();
-          console.log('Form submitted');
-
-          const fd = new FormData(event.target);
-          for (const [key, value] of fd.entries()) {
-            console.log(key, value);
-          }
-        });
       });
     </script>
   `,

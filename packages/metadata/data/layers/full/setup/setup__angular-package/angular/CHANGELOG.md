@@ -1,5 +1,13 @@
 # @synergy-design-system/angular
 
+## 3.34.0
+
+### Patch Changes
+
+- Updated dependencies [[`5977fee`](https://github.com/synergy-design-system/synergy-design-system/commit/5977fee7e9dbd8cc3b1044e2840c32a1e0a0bc8e)]:
+  - @synergy-design-system/components@3.34.0
+  - @synergy-design-system/tokens@3.34.0
+
 ## 3.33.2
 
 ### Patch Changes

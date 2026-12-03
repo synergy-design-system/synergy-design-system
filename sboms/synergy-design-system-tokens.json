@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "@synergy-design-system/tokens",
-  "documentNamespace": "https://spdx.org/spdxdocs/-synergy-design-system-tokens-3.33.2-e6524fdf-20c2-4238-8b4b-15b6b36e8ef1",
+  "documentNamespace": "https://spdx.org/spdxdocs/-synergy-design-system-tokens-3.34.0-947e52b0-096e-4e02-a5e7-6c5e7e837199",
   "creationInfo": {
-    "created": "2026-11-27T12:59:19Z",
+    "created": "2026-12-03T09:51:00Z",
     "creators": [
       "Tool: pnpm"
     ]
@@ -14,7 +14,7 @@
     {
       "SPDXID": "SPDXRef-RootPackage",
       "name": "@synergy-design-system/tokens",
-      "versionInfo": "3.33.2",
+      "versionInfo": "3.34.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "primaryPackagePurpose": "LIBRARY",
@@ -25,7 +25,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40synergy-design-system/tokens@3.33.2"
+          "referenceLocator": "pkg:npm/%40synergy-design-system/tokens@3.34.0"
         }
       ],
       "description": "Design tokens for Synergy, the SICK Design System",

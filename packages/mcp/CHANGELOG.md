@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.31.0
+
+### Minor Changes
+
+- Released on: 2026-12-03
+  
+  chore: ✨ Update Metadata and MCP with latest metadata
+
+### Patch Changes
+
+- Updated dependencies [[`5977fee`](https://github.com/synergy-design-system/synergy-design-system/commit/5977fee7e9dbd8cc3b1044e2840c32a1e0a0bc8e)]:
+  - @synergy-design-system/metadata@4.31.0
+
 ## 4.30.0
 
 ### Minor Changes

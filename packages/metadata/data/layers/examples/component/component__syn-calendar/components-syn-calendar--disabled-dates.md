@@ -4,6 +4,7 @@ The disabled-dates attribute accepts a whitespace-separated list of ISO dates. D
 
 ```html
 <syn-calendar
+  lang="de"
   disabled-dates="2026-12-25"
   mode="single"
   value="2026-12-24"

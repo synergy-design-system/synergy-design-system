@@ -4,6 +4,7 @@ The disabled-weekdays attribute accepts a whitespace-separated list of three-let
 
 ```html
 <syn-calendar
+  lang="de"
   disabled-weekdays="sat sun"
   mode="single"
   value="2026-10-06"

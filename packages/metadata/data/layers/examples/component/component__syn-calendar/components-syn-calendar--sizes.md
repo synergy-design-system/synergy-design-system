@@ -7,12 +7,27 @@ The Date Picker is available in three sizes. Choose based on the surrounding lay
   style="
     align-items: flex-start;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     gap: var(--syn-spacing-large);
   "
 >
-  <syn-calendar size="small" mode="single" value="2026-12-24"></syn-calendar>
-  <syn-calendar size="medium" mode="single" value="2026-12-24"></syn-calendar>
-  <syn-calendar size="large" mode="single" value="2026-12-24"></syn-calendar>
+  <syn-calendar
+    lang="de"
+    size="small"
+    mode="single"
+    value="2026-12-24"
+  ></syn-calendar>
+  <syn-calendar
+    lang="de"
+    size="medium"
+    mode="single"
+    value="2026-12-24"
+  ></syn-calendar>
+  <syn-calendar
+    lang="de"
+    size="large"
+    mode="single"
+    value="2026-12-24"
+  ></syn-calendar>
 </div>
 ```

@@ -370,6 +370,10 @@
       },
       {
         "layer": "examples",
+        "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--selection-of-month-and-year.md"
+      },
+      {
+        "layer": "examples",
         "path": "layers/examples/component/component__syn-calendar/components-syn-calendar--localization.md"
       },
       {

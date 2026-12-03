@@ -42,6 +42,10 @@ export default meta;
 type Story = StoryObj;
 
 export const Default: Story = {
+  args: {
+    lang: 'de',
+    value: '2026-10-15',
+  },
   parameters: {
     controls: {
       disable: false,
@@ -53,6 +57,38 @@ export const Default: Story = {
     },
   },
   render: args => generateTemplate({ args }),
+};
+
+export const SelectionOfMonthAndYear: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: generateStoryDescription('calendar', 'selection-of-month-and-year'),
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    await customElements.whenDefined('syn-calendar');
+    const calendars = Array.from(canvasElement.querySelectorAll<SynCalendar>('syn-calendar'));
+
+    if (calendars.length !== 2) {
+      return;
+    }
+
+    const [first, last] = calendars;
+
+    await first.updateComplete;
+    await last.updateComplete;
+
+    first.visibleView = 'month';
+    last.visibleView = 'year';
+  },
+  render: () => html`
+    <div style="display: flex; gap: var(--syn-spacing-large);">
+      <syn-calendar lang="de" value="2026-10-15"></syn-calendar>
+      <syn-calendar lang="de" value="2026-10-15"></syn-calendar>
+    </div>    
+  `,
 };
 
 export const Localization: Story = {
@@ -86,6 +122,7 @@ export const Disabled: Story = {
   render: () => html`
     <syn-calendar
       disabled
+      lang="de"
       mode="range"
       value="2026-10-07 2026-10-12"
     ></syn-calendar>
@@ -102,6 +139,7 @@ export const Readonly: Story = {
   },
   render: () => html`
     <syn-calendar
+      lang="de"
       mode="range"
       readonly
       value="2026-10-07"
@@ -118,10 +156,10 @@ export const Sizes: Story = {
     },
   },
   render: () => html`
-    <div style="align-items: flex-start; display: flex; flex-direction: row; gap: var(--syn-spacing-large);">
-      <syn-calendar size="small" mode="single" value="2026-12-24"></syn-calendar>
-      <syn-calendar size="medium" mode="single" value="2026-12-24"></syn-calendar>
-      <syn-calendar size="large" mode="single" value="2026-12-24"></syn-calendar>
+    <div style="align-items: flex-start; display: flex; flex-direction: column; gap: var(--syn-spacing-large);">
+      <syn-calendar lang="de" size="small" mode="single" value="2026-12-24"></syn-calendar>
+      <syn-calendar lang="de" size="medium" mode="single" value="2026-12-24"></syn-calendar>
+      <syn-calendar lang="de" size="large" mode="single" value="2026-12-24"></syn-calendar>
     </div>
   `,
 };
@@ -137,13 +175,14 @@ export const Focus: Story = {
       },
     },
   },
-  play: ({ canvasElement }) => {
+  play: async ({ canvasElement }) => {
     const calendar = canvasElement.querySelector<SynCalendar>('syn-calendar');
     if (calendar) {
+      await calendar.updateComplete;
       calendar.focus();
     }
   },
-  render: () => html`<syn-calendar value="2026-12-24"></syn-calendar>`,
+  render: () => html`<syn-calendar lang="de" value="2026-12-24"></syn-calendar>`,
 };
 
 export const MinDate: Story = {
@@ -156,6 +195,7 @@ export const MinDate: Story = {
   },
   render: () => html`
     <syn-calendar
+      lang="de"
       mode="single"
       min="2026-12-15"
       value="2026-12-24"
@@ -173,6 +213,7 @@ export const MaxDate: Story = {
   },
   render: () => html`
     <syn-calendar
+      lang="de"
       mode="single"
       max="2026-12-31"
       value="2026-12-24"
@@ -190,6 +231,7 @@ export const DisabledWeekDays: Story = {
   },
   render: () => html`
     <syn-calendar
+      lang="de"
       disabled-weekdays="sat sun"
       mode="single"
       value="2026-10-06"
@@ -207,6 +249,7 @@ export const DisabledDates: Story = {
   },
   render: () => html`
     <syn-calendar
+      lang="de"
       disabled-dates="2026-12-25"
       mode="single"
       value="2026-12-24"
@@ -223,7 +266,7 @@ export const CustomDisabledDates: Story = {
     },
   },
   render: () => html`
-    <syn-calendar class="custom-disabled-dates" value="2026-11-12"></syn-calendar>
+    <syn-calendar lang="de" class="custom-disabled-dates" value="2026-11-12"></syn-calendar>
 
     <script type="module">
     const calendar = document.querySelector('.custom-disabled-dates');
@@ -243,6 +286,7 @@ export const RangeSelection: Story = {
   },
   render: () => html`
     <syn-calendar
+      lang="de"
       mode="range"
       value="2026-10-06 2026-10-12"
     ></syn-calendar>
@@ -259,6 +303,7 @@ export const RangeLengthConstraints: Story = {
   },
   render: () => html`
     <syn-calendar
+      lang="de"
       max-range="14"
       min-range="3"
       mode="range"
@@ -277,6 +322,7 @@ export const MultipleSelection: Story = {
   },
   render: () => html`
     <syn-calendar
+      lang="de"
       mode="multiple"
       value="2026-10-06 2026-10-12"
     ></syn-calendar>
@@ -293,6 +339,7 @@ export const CustomDayContent: Story = {
   },
   render: () => html`
     <syn-calendar
+      lang="de"
       value="2026-12-23"
     >
       <span slot="day-2026-12-24">🎁</span>

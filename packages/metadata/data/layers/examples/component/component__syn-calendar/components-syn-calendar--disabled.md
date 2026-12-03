@@ -5,6 +5,7 @@ Set the boolean disabled attribute to disable every calendar control, including 
 ```html
 <syn-calendar
   disabled=""
+  lang="de"
   mode="range"
   value="2026-10-07 2026-10-12"
 ></syn-calendar>

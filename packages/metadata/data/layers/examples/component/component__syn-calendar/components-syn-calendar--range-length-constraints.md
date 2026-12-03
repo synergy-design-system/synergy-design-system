@@ -4,6 +4,7 @@ Use min-range and max-range to constrain user-created ranges by inclusive calend
 
 ```html
 <syn-calendar
+  lang="de"
   max-range="14"
   min-range="3"
   mode="range"

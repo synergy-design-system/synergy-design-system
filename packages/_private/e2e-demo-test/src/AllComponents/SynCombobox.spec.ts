@@ -31,6 +31,7 @@ test.describe('<SynCombobox />', () => {
         await expect(AllComponents.getLocator('comboboxContent')).toBeVisible();
 
         const combobox = await AllComponents.getLocator('combobox632');
+        const listbox = combobox.locator('[part="listbox"]');
 
         await expect(combobox).toBeVisible();
 
@@ -42,33 +43,21 @@ test.describe('<SynCombobox />', () => {
         await page.keyboard.press('Enter');
 
         // Check that the displayed value is the text content of the option
-        const domData = await combobox.evaluate((ele: SynCombobox) => ({
-          label: ele.displayLabel,
-          value: ele.value,
-        }));
-
-        expect(domData.label).toEqual('dolor');
-        expect(domData.value).toEqual('option-3');
+        await expect(combobox).toHaveJSProperty('displayLabel', 'dolor');
+        await expect(combobox).toHaveJSProperty('value', 'option-3');
+        await expect(listbox).toBeHidden();
 
         // Clear the combobox, check values again.
-        await Promise.allSettled(
-          'dolor'
-            .split('')
-            .map(async () => page.keyboard.press('Backspace')),
-        );
+        await page.keyboard.press('ControlOrMeta+A');
+        await page.keyboard.press('Backspace');
 
         await page.keyboard.down('ArrowDown');
         await page.keyboard.down('ArrowDown');
         await page.keyboard.press('Enter');
 
         // Check that the displayed value is the text content of the option
-        const domData2 = await combobox.evaluate((ele: SynCombobox) => ({
-          label: ele.displayLabel,
-          value: ele.value,
-        }));
-
-        expect(domData2.label).toEqual('ipsum');
-        expect(domData2.value).toEqual('option-2');
+        await expect(combobox).toHaveJSProperty('displayLabel', 'ipsum');
+        await expect(combobox).toHaveJSProperty('value', 'option-2');
       });
     }); // regression#632
 

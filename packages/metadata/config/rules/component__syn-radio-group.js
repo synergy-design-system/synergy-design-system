@@ -11,9 +11,7 @@ export default {
     components: [
       'syn-radio',
       'syn-radio-button',
-    ],
-    templates: [
-      'Forms',
+      'syn-validate',
     ],
   },
   usageGuidelines: [

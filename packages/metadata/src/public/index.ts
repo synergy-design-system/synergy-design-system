@@ -27,6 +27,10 @@ export {
 } from './domains/components.js';
 export { getFontMetadata, listFonts } from './domains/fonts.js';
 export { getExample, listExamples } from './domains/examples.js';
+export { readLinksForEntity } from './links.js';
+export type {
+  ComponentRules, RelatedReference, StyleRules, TemplateRules,
+} from '../config/types.js';
 export { getMigrations } from './domains/migrations.js';
 export { getDataForSetup } from './domains/setup.js';
 export { getDataForStyle, getStyleMetadata, listStyles } from './domains/styles.js';
@@ -139,6 +143,8 @@ export type {
   MetadataIndex,
   MetadataIndexEntry,
   MetadataLayerRef,
+  MetadataLink,
+  MetadataLinks,
   MetadataQuery,
   MetadataRelationRef,
   MetadataStore,
@@ -169,6 +175,7 @@ export type {
   PublicResponseMeta,
   StyleCustom,
   StyleEntity,
+  TemplateCustom,
   TokenCustom,
   TokenEntity,
   Verbosity,

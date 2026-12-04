@@ -37,11 +37,16 @@ Selects allow you to choose items from a menu of predefined options.
 - If multiple options can be selected, clearly announce this capability to screenreader users and offer a way to view all chosen items.
 - Be aware that group labels in select components will be neglected by most assistive devices.
 
-## Related Components
+## Used in templates
 
-- syn-option
-- syn-optgroup
+### Dialog
 
-## Related Templates
+- Form Dialogs
 
-- Forms
+### Forms
+
+- Contact Form
+
+## Related components
+
+`syn-fieldset`, `syn-optgroup`, `syn-option`, `syn-pagination`, `syn-validate`

@@ -2,6 +2,14 @@
 
 Example demonstrating responsive dialog behavior. The dialog is designed to adapt to different screen sizes and orientations, ensuring a consistent and user-friendly experience across devices. On smaller screens, the dialog may take up the full width of the viewport, while on larger screens, it may be centered with a fixed width. This responsiveness helps maintain usability and accessibility for all users.
 
+### Directly used components
+
+`syn-accordion`, `syn-alert`, `syn-button`, `syn-details`, `syn-dialog`, `syn-fieldset`, `syn-header`, `syn-icon`, `syn-switch`, `syn-tooltip`
+
+### Directly used styles
+
+`syn-link`, `syn-table`
+
 ```html
 <syn-header label="Complex Cookie Banner"></syn-header>
 <main class="cookie-banner-template">

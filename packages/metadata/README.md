@@ -81,6 +81,119 @@ if (component.data) {
 
 Use this flow when you need real file content (for example framework wrappers, styles, or examples), not only layer file paths.
 
+### Related components, templates, styles and examples
+
+Component, template and style data helpers optionally return compact relationship references:
+
+```ts
+import {
+  createMetadataStore,
+  getDataForComponent,
+  getDataForTemplate,
+  getTemplateMetadata,
+  readLinksForEntity,
+} from "@synergy-design-system/metadata";
+
+const component = await getDataForComponent("syn-header", {
+  includeLinks: true,
+  layer: "interface",
+});
+const template = await getDataForTemplate("appshell", {
+  includeLinks: true,
+  layer: "examples",
+});
+console.log(component.data?.links?.templates, template.data?.links?.components);
+
+const metadata = await getTemplateMetadata("appshell");
+if (metadata.data) {
+  const links = await readLinksForEntity(
+    createMetadataStore(),
+    metadata.data,
+    "templates-appshell--side-navigation",
+  );
+  console.log(links.components);
+}
+```
+
+`includeLinks` defaults to `false`. When enabled, `data.links` contains `components`,
+`templates` and `styles` arrays. Each reference has a canonical entity `id`, a display
+`title`, and a Storybook `url`; `exampleId` identifies a specific target example.
+The `type` field distinguishes `uses` (template to directly used component/style),
+`usedIn` (the reverse discovery link), and `relates` (general related guidance).
+`sourceExampleId` identifies the source example to which a relationship applies.
+The standalone reader can scope links to one exact source example, retaining
+entity-wide relationships.
+
+Links do not load related source code or example markup. Structured relationship
+payloads remain optional. Generated component and style rules Markdown also includes
+URL-free `Used in templates` sections, grouped by template name with the exact
+story titles, plus `Related components` and `Related styles` when explicitly
+related. Distinct stories sharing a title include their example IDs for
+disambiguation. These lists do not include transitive dependencies or infer relationships
+between components merely used together.
+Template examples include `Directly used components` and `Directly used styles`
+as level-three headings beneath each level-two story heading, before its code.
+The generator uses exact source-example relationships, not whole-template
+references, and updates both individual examples and their combined Markdown.
+Empty sections are omitted. Component and style template usage stays in the entity's
+rules layer, not beneath unrelated component/style-story headings.
+Template guidance is also available through
+`getDataForTemplate(name, { layer: "rules" })` when that layer exists.
+
+Style guidance is available through `getDataForStyle(name, { layer: "rules" })`
+in `data.rules`, separately from `data.examples`. The default remains `"examples"`.
+A rules request returns `LAYER_NOT_AVAILABLE` when a style has no rules layer;
+it does not return full source or examples disguised as rules. The five authored
+style guides cover native element semantics, supported CSS modifiers, loading,
+accessibility and layout limitations verified against the styles and stories.
+
+Component and style `related.templates` declarations describe verified direct
+usage, not recommendations. The linker builds `usedIn` relationships and
+automatically derives the inverse template `uses` relationships before writing
+outputs. Template composition therefore needs no template rules file or duplicate
+declarations. Template-side component/style declarations remain supported;
+matching declarations from either side are deduplicated. Template rules can
+contain guidance independently of composition mappings.
+References without `exampleId` describe whole-template usage, not usage in every
+example. The linker does not traverse transitive dependencies.
+The authored mappings cover all 10 template docs pages using exact example IDs,
+including script-created elements. Generic template-name strings are retained
+as a compatible configuration format, but are not used by these mappings.
+Docs-hidden viewport duplicates are not separate metadata examples.
+For identical entity/example endpoints, verified `uses` or `usedIn` relationships
+replace generic `relates` recommendations rather than duplicating them.
+
+Existing dependency relationships are preserved
+but are not included in these related-reference arrays. Example IDs are validated
+against the existing example indexes; story renames require updating references.
+Missing core component/style entities fail generation explicitly in every build.
+Full scraping builds also require every referenced template and example to exist.
+
+Use `links.styles` for CSS utilities such as `syn-link` and `syn-link-list`, not
+`links.components`. Style helpers also support `includeLinks: true` to discover
+templates using those utilities. Template-specific layout classes are documented
+in guidance rather than represented as nonexistent style entities.
+
+### Build modes
+
+From the repository root:
+
+```sh
+pnpm --filter @synergy-design-system/metadata run build
+pnpm --filter @synergy-design-system/metadata run build:all
+```
+
+The normal build does not scrape Storybook. It can start with an empty `data/`
+directory, generates core metadata and rules, and retains relationships backed
+by available Storybook artifacts. Unavailable template/example references are
+omitted with a warning, not downgraded to broader entity-wide usage.
+
+`build:all` sets `RUN_STORYBOOK_SCRAPER=true`, regenerates examples from the built
+Storybook site and strictly validates all relationship references. Build the docs
+package first when Storybook inputs have changed. Invalid rule schemas, unknown
+core components/styles, malformed indexes and unreadable existing artifacts
+remain build errors even when scraping is disabled.
+
 ### Individual examples
 
 List examples without loading their markup, then retrieve an exact ID for a component, template, or style:

@@ -1,5 +1,13 @@
 ## Contact Form
 
+### Directly used components
+
+`syn-button`, `syn-checkbox-group`, `syn-checkbox`, `syn-combobox`, `syn-fieldset`, `syn-input`, `syn-option`, `syn-select`, `syn-textarea`
+
+### Directly used styles
+
+`syn-heading`
+
 ```html
 <style>
   .synergy-form-demo {

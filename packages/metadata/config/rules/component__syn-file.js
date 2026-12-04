@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -13,7 +15,8 @@ export default {
       'syn-validate',
     ],
     templates: [
-      'Forms',
+      templateExamples.uploadFormExample,
+      templateExamples.localizationExample,
     ],
   },
   usageGuidelines: [

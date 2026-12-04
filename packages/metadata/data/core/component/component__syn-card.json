@@ -133,7 +133,12 @@
       "component": "syn-card",
       "related": {
         "components": [],
-        "templates": []
+        "templates": [
+          {
+            "exampleId": "templates-localization--dynamically-set-localizations",
+            "id": "template:localization"
+          }
+        ]
       },
       "usageGuidelines": [
         {
@@ -263,7 +268,13 @@
   },
   "name": "syn-card",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "exampleId": "templates-localization--dynamically-set-localizations",
+      "id": "template:localization",
+      "type": "usedIn"
+    }
+  ],
   "since": "1.25.0",
   "sources": [
     "packages/angular/components/card/card.component.ts",

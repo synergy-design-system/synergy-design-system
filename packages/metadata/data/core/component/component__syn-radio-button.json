@@ -164,9 +164,6 @@
         "components": [
           "syn-radio",
           "syn-radio-group"
-        ],
-        "templates": [
-          "Forms"
         ]
       },
       "usageGuidelines": [
@@ -325,7 +322,16 @@
   },
   "name": "syn-radio-button",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-radio-group",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-radio",
+      "type": "relates"
+    }
+  ],
   "since": "3.17.0",
   "sources": [
     "packages/angular/components/radio-button/radio-button.component.ts",

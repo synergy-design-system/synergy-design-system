@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -14,7 +16,12 @@ export default {
       'syn-nav-item',
     ],
     templates: [
-      'AppShell',
+      ...templateExamples.appShellExamples,
+      ...templateExamples.breadcrumbExamples,
+      ...templateExamples.dialogExamples,
+      templateExamples.footerWithinAppShellExample,
+      templateExamples.localizationExample,
+      templateExamples.tooltipExample,
     ],
   },
   usageGuidelines: [

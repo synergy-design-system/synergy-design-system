@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -11,8 +13,7 @@ export default {
   related: {
     components: [
     ],
-    templates: [
-    ],
+    templates: [templateExamples.localizationExample],
   },
   usageGuidelines: [
     {

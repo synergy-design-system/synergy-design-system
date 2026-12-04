@@ -166,16 +166,30 @@
       "component": "syn-validate",
       "related": {
         "components": [
+          "syn-checkbox",
+          "syn-combobox",
+          "syn-file",
           "syn-input",
+          "syn-radio-group",
           "syn-select",
-          "syn-textarea",
-          "syn-file"
+          "syn-switch",
+          "syn-textarea"
         ],
         "templates": [
-          "Forms"
+          {
+            "exampleId": "templates-dialog--form-dialogs",
+            "id": "template:dialog"
+          }
         ]
       },
       "usageGuidelines": [
+        {
+          "content": [
+            "For required form fields, keep required on the form control and wrap that control directly in its own syn-validate with variant=\"inline\" or variant=\"tooltip\" for Synergy validation feedback. The wrapper does not make the field required and validates only its first slotted element; its default variant=\"native\" keeps browser feedback."
+          ],
+          "id": "required_fields",
+          "name": "Required Field Composition"
+        },
         {
           "content": [
             "Write actionable messages that tell users what to fix and how.",
@@ -327,6 +341,47 @@
     {
       "id": "component:syn-tooltip",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-alert",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-checkbox",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-combobox",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-file",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-input",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-radio-group",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-select",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-switch",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-textarea",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-dialog--form-dialogs",
+      "id": "template:dialog",
+      "type": "usedIn"
     }
   ],
   "since": "2.12.0",

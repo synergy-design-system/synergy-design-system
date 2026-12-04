@@ -44,7 +44,6 @@ export type DocsIndexSection = {
   id: string;
   name: string;
   rootPath: string;
-  showIntentBadge?: boolean;
   slot?: 'footer';
 };
 
@@ -142,7 +141,6 @@ export const buildDocsIndex = async (): Promise<DocsIndexSection[]> => {
       id: 'intent-policies',
       name: 'Intent Policies',
       rootPath: '/intent-policy',
-      showIntentBadge: true,
     });
   }
 

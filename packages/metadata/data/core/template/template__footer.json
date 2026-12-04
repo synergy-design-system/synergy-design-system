@@ -24,7 +24,68 @@
   },
   "name": "Footer",
   "package": "docs",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-dropdown",
+      "sourceExampleId": "templates-footer--footer-within-appshell",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-footer--footer-within-appshell",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon-button",
+      "sourceExampleId": "templates-footer--footer-within-appshell",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-footer--footer-within-appshell",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu-item",
+      "sourceExampleId": "templates-footer--footer-within-appshell",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu",
+      "sourceExampleId": "templates-footer--footer-within-appshell",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-nav-item",
+      "sourceExampleId": "templates-footer--footer-within-appshell",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-side-nav",
+      "sourceExampleId": "templates-footer--footer-within-appshell",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-link-list",
+      "sourceExampleId": "templates-footer--footer-within-appshell",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-link-list",
+      "sourceExampleId": "templates-footer--footer",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-link",
+      "sourceExampleId": "templates-footer--footer-within-appshell",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-link",
+      "sourceExampleId": "templates-footer--footer",
+      "type": "uses"
+    }
+  ],
   "since": "1.0.0",
   "sources": [],
   "status": "stable",

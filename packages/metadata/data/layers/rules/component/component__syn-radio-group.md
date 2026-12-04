@@ -44,11 +44,6 @@ Radio groups are used to group multiple [radios](/components/radio) or [radio bu
 - Ensure that the group label is short and concise as it may be read out when users enter the group.
 - Ensure radios are easily tappable on touch devices.
 
-## Related Components
+## Related components
 
-- syn-radio
-- syn-radio-button
-
-## Related Templates
-
-- Forms
+`syn-fieldset`, `syn-radio-button`, `syn-radio`, `syn-validate`

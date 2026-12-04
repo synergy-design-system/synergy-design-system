@@ -2,6 +2,14 @@
 
 Use this pattern to confirm a user action. Confirmation dialogs are used to ensure that users do not accidentally perform an action that may have significant consequences, such as deleting important data or making irreversible changes. The confirmation dialog typically presents the user with a clear message about the action they are about to take, along with options to either proceed or cancel. This helps prevent mistakes and provides an opportunity for users to reconsider their decision before committing to it.
 
+### Directly used components
+
+`syn-alert`, `syn-button`, `syn-dialog`, `syn-header`, `syn-icon`
+
+### Directly used styles
+
+`syn-table`
+
 ```html
 <div data-dialog-instance="confirmation-dialogs">
   <syn-header>
@@ -500,6 +508,14 @@ Use this pattern to confirm a user action. Confirmation dialogs are used to ensu
 ## Form Dialogs
 
 Form-focused dialog pattern for create and edit flows. Structure the dialog around required inputs and gate the primary submit action by form validity so incomplete data cannot be submitted. Keep a clear secondary Cancel action so users can always exit without saving. In this example, Add and Edit are enabled, while destructive delete is intentionally separated and disabled.
+
+### Directly used components
+
+`syn-alert`, `syn-button`, `syn-dialog`, `syn-fieldset`, `syn-header`, `syn-icon`, `syn-input`, `syn-option`, `syn-select`, `syn-textarea`, `syn-tooltip`, `syn-validate`
+
+### Directly used styles
+
+`syn-table`
 
 ```html
 <div data-dialog-instance="form-dialogs">
@@ -1041,6 +1057,14 @@ Form-focused dialog pattern for create and edit flows. Structure the dialog arou
 ## Responsive Dialog
 
 Example demonstrating responsive dialog behavior. The dialog is designed to adapt to different screen sizes and orientations, ensuring a consistent and user-friendly experience across devices. On smaller screens, the dialog may take up the full width of the viewport, while on larger screens, it may be centered with a fixed width. This responsiveness helps maintain usability and accessibility for all users.
+
+### Directly used components
+
+`syn-accordion`, `syn-alert`, `syn-button`, `syn-details`, `syn-dialog`, `syn-fieldset`, `syn-header`, `syn-icon`, `syn-switch`, `syn-tooltip`
+
+### Directly used styles
+
+`syn-link`, `syn-table`
 
 ```html
 <syn-header label="Complex Cookie Banner"></syn-header>

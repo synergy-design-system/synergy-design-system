@@ -1,6 +1,79 @@
 {
   "custom": {
-    "moduleName": "tables"
+    "moduleName": "tables",
+    "rules": {
+      "accessibility": [
+        "Use native table, thead, tbody, tr, th and td elements. Provide a caption where needed and appropriate scope attributes on headers; styling does not create table semantics or header associations."
+      ],
+      "related": {
+        "templates": [
+          {
+            "exampleId": "templates-dialog--confirmation-dialogs",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-dialog--form-dialogs",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-dialog--responsive-dialog",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-table--table-with-header",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-with-alternating-rows",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-with-borders",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-shadow-left-column",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-shadow-right-column",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-shadow-top-row",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-product",
+            "id": "template:table"
+          }
+        ]
+      },
+      "style": "syn-table",
+      "usageGuidelines": [
+        {
+          "content": [
+            "Load @synergy-design-system/styles and its design tokens, or load tables.css so both table and cell styling are available.",
+            "For simple tables, apply syn-table--default, syn-table--alternating or syn-table--border to the table. These classes also style descendant td and th elements through the table-cell module.",
+            "For atomic styling, use syn-table on the table, syn-table-cell on data cells and syn-table-cell--header on header cells. The base syn-table class alone does not apply cell typography or padding."
+          ],
+          "id": "composition",
+          "name": "Automatic and Atomic Styling"
+        },
+        {
+          "content": [
+            "syn-table--alternating colors td elements in even rows; th elements retain header styling. syn-table--border adds internal data-cell separators, not a complete outer border or header-cell borders.",
+            "Use explicit table-cell modifiers for advanced combinations rather than assuming automatic classes implement every complex table layout.",
+            "The table classes reset table styling with all: unset and restore display: table and collapsed borders. Set required sizing, scrolling and sticky positioning in application or template CSS."
+          ],
+          "id": "layout",
+          "name": "Variants and Layout Limits"
+        }
+      ],
+      "useCases": [
+        "Present tabular data with automatic default, alternating or bordered styling, or compose individual cell styles for advanced layouts."
+      ]
+    }
   },
   "id": "style:syn-table",
   "kind": "style",
@@ -40,11 +113,68 @@
         "layer": "full",
         "path": "layers/full/styles/tables/table.css"
       }
+    ],
+    "rules": [
+      {
+        "layer": "rules",
+        "path": "layers/rules/style/style__syn-table.md"
+      }
     ]
   },
   "name": "syn-table",
   "package": "styles",
-  "relations": [],
+  "relations": [
+    {
+      "exampleId": "templates-dialog--confirmation-dialogs",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-dialog--form-dialogs",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-dialog--responsive-dialog",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-product",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-shadow-left-column",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-shadow-right-column",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-shadow-top-row",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-with-alternating-rows",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-with-borders",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-with-header",
+      "id": "template:table",
+      "type": "usedIn"
+    }
+  ],
   "since": "2.2.5",
   "sources": [
     "packages/styles/src/tables/table.css"

@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -26,7 +28,9 @@ export default {
       'syn-textarea',
     ],
     templates: [
-      'Forms',
+      templateExamples.contactFormExample,
+      templateExamples.formDialogExample,
+      templateExamples.responsiveDialogExample,
     ],
   },
   usageGuidelines: [

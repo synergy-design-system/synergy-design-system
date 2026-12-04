@@ -150,6 +150,20 @@
       "related": {
         "components": [
           "syn-accordion"
+        ],
+        "templates": [
+          {
+            "exampleId": "templates-dialog--responsive-dialog",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-tag-group--tag-group",
+            "id": "template:tag-group"
+          },
+          {
+            "exampleId": "templates-tag-group--tag-group-tablet",
+            "id": "template:tag-group"
+          }
         ]
       },
       "usageGuidelines": [
@@ -281,6 +295,25 @@
     {
       "id": "component:syn-icon",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-accordion",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-dialog--responsive-dialog",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-tag-group--tag-group-tablet",
+      "id": "template:tag-group",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-tag-group--tag-group",
+      "id": "template:tag-group",
+      "type": "usedIn"
     }
   ],
   "since": "2.3.0",

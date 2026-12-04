@@ -1,6 +1,84 @@
 {
   "custom": {
-    "moduleName": "link"
+    "moduleName": "link",
+    "rules": {
+      "accessibility": [
+        "Use a native anchor with a real href for navigation and descriptive link text. Storybook javascript placeholders are demonstration destinations, not application routes.",
+        "Keep the provided focus-visible outline. If a link is unavailable, communicate why rather than relying on reduced opacity alone."
+      ],
+      "related": {
+        "templates": [
+          {
+            "exampleId": "templates-appshell--side-navigation",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--side-navigation-shrinking-content",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--rail-navigation-desktop",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--rail-navigation-mobile",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--sticky-navigation-desktop",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--sticky-navigation-mobile",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--top-navigation",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--alternative-background",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-dialog--responsive-dialog",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-footer--footer",
+            "id": "template:footer"
+          },
+          {
+            "exampleId": "templates-footer--footer-within-appshell",
+            "id": "template:footer"
+          }
+        ]
+      },
+      "style": "syn-link",
+      "usageGuidelines": [
+        {
+          "content": [
+            "Load @synergy-design-system/styles and its design tokens, or load the link.css module.",
+            "Apply syn-link to an anchor. Combine the base class with syn-link--small, syn-link--medium or syn-link--large for explicit sizes, and optionally syn-link--quiet for quieter colors.",
+            "The base syn-link uses a font size of 1em; it does not imply the explicit medium size. Choose one size modifier rather than combining conflicting sizes.",
+            "For custom sizing, set --syn-link-icon-size, --syn-link-icon-gap or --syn-link-font-size on the link rather than inventing size modifiers."
+          ],
+          "id": "composition",
+          "name": "Loading and Modifiers"
+        },
+        {
+          "content": [
+            "A syn-icon inside the link enables inline-flex layout with token-based icon size and gap. Load the icon component and provide meaningful link text; the CSS does not register components.",
+            "syn-link--disabled does not prevent navigation when href is present. Remove href for an unavailable anchor; disabled opacity and cursor styling apply to anchors without href."
+          ],
+          "id": "interaction",
+          "name": "Icons and Disabled Links"
+        }
+      ],
+      "useCases": [
+        "Style inline text links and navigation links, including links with prefix or suffix icons."
+      ]
+    }
   },
   "id": "style:syn-link",
   "kind": "style",
@@ -48,11 +126,73 @@
         "layer": "full",
         "path": "layers/full/styles/link/index.css"
       }
+    ],
+    "rules": [
+      {
+        "layer": "rules",
+        "path": "layers/rules/style/style__syn-link.md"
+      }
     ]
   },
   "name": "syn-link",
   "package": "styles",
-  "relations": [],
+  "relations": [
+    {
+      "exampleId": "templates-appshell--alternative-background",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--rail-navigation-desktop",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--rail-navigation-mobile",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--side-navigation-shrinking-content",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--side-navigation",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--sticky-navigation-desktop",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--sticky-navigation-mobile",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--top-navigation",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-dialog--responsive-dialog",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-footer--footer-within-appshell",
+      "id": "template:footer",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-footer--footer",
+      "id": "template:footer",
+      "type": "usedIn"
+    }
+  ],
   "since": "2.2.5",
   "sources": [
     "packages/styles/src/link/index.css"

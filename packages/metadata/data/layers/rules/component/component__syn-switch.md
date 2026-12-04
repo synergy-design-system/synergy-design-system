@@ -35,10 +35,12 @@ Switches allow the user to toggle an option on or off.
 - Consider alternatives to switches, as many users may find them confusing.
 - If the switch triggers dynamic changes (e.g., loading new content), provide a corresponding announcement.
 
-## Related Components
+## Used in templates
 
-- syn-checkbox
+### Dialog
 
-## Related Templates
+- Responsive Dialog
 
-- Forms
+## Related components
+
+`syn-checkbox`, `syn-fieldset`, `syn-validate`

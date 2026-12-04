@@ -33,10 +33,14 @@ Breadcrumbs provide a group of links so users can easily navigate a website's hi
 - Dynamically update breadcrumbs and announce changes with aria-live for screen readers.
 - Provide clear labels for breadcrumb items to ensure screen readers convey the navigation path effectively.
 
-## Related Components
+## Used in templates
 
-- syn-breadcrumb-item
+### Breadcrumb
 
-## Related Templates
+- Breadcrumb Responsive
+- Breadcrumb Short
+- Breadcrumb Truncated
 
-- Breadcrumb
+## Related components
+
+`syn-breadcrumb-item`

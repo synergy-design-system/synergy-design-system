@@ -78,6 +78,14 @@ Alerts are used to display important messages inline or as toast notifications.
 - Include action items or next steps when appropriate (e.g., "Your session ended. Please login again").
 - Avoid redundant information — don't repeat the title in the body text.
 
-## Related Components
+## Used in templates
 
-- syn-validate
+### Dialog
+
+- Confirmation Dialogs
+- Form Dialogs
+- Responsive Dialog
+
+## Related components
+
+`syn-validate`

@@ -14,6 +14,10 @@ and showing the validation message in a consistent, user defined way.
 
 ## Usage Guidelines
 
+### Required Field Composition
+
+- For required form fields, keep required on the form control and wrap that control directly in its own syn-validate with variant="inline" or variant="tooltip" for Synergy validation feedback. The wrapper does not make the field required and validates only its first slotted element; its default variant="native" keeps browser feedback.
+
 ### Validation Messages
 
 - Write actionable messages that tell users what to fix and how.
@@ -38,13 +42,12 @@ and showing the validation message in a consistent, user defined way.
 - Use live validation thoughtfully to avoid excessive announcement noise for screen readers.
 - Provide specific corrective guidance instead of generic error statements.
 
-## Related Components
+## Used in templates
 
-- syn-input
-- syn-select
-- syn-textarea
-- syn-file
+### Dialog
 
-## Related Templates
+- Form Dialogs
 
-- Forms
+## Related components
+
+`syn-alert`, `syn-checkbox`, `syn-combobox`, `syn-file`, `syn-input`, `syn-radio-group`, `syn-select`, `syn-switch`, `syn-textarea`

@@ -44,6 +44,22 @@ export const UsageGuidelineSchema = z
 
 export type UsageGuideline = z.infer<typeof UsageGuidelineSchema>;
 
+export const RelatedReferenceSchema = z.union([
+  z.string().min(1),
+  z.object({
+    exampleId: z.string().min(1).optional(),
+    id: z.string().min(1),
+  }).strict(),
+]);
+
+export const RelatedEntitiesSchema = z.object({
+  components: z.array(RelatedReferenceSchema).optional(),
+  styles: z.array(RelatedReferenceSchema).optional(),
+  templates: z.array(RelatedReferenceSchema).optional(),
+}).strict();
+
+export type RelatedReference = z.infer<typeof RelatedReferenceSchema>;
+
 /**
  * Component rules schema — authored design guidance per component.
  */
@@ -59,18 +75,29 @@ export const ComponentRulesSchema = z
         }),
       )
       .optional(),
-    related: z
-      .object({
-        components: z.array(z.string()).optional(),
-        templates: z.array(z.string()).optional(),
-      })
-      .optional(),
+    related: RelatedEntitiesSchema.optional(),
     usageGuidelines: z.array(UsageGuidelineSchema).optional(),
     useCases: z.array(z.string()).optional(),
   })
   .strict();
 
 export type ComponentRules = z.infer<typeof ComponentRulesSchema>;
+
+export const TemplateRulesSchema = ComponentRulesSchema.omit({ component: true }).extend({
+  examples: z.record(z.string().min(1), z.object({
+    related: RelatedEntitiesSchema,
+  }).strict()).optional(),
+  template: z.string().min(1),
+}).strict();
+
+export type TemplateRules = z.infer<typeof TemplateRulesSchema>;
+
+export const StyleRulesSchema = ComponentRulesSchema.omit({ component: true }).extend({
+  style: z.string().min(1),
+}).strict();
+
+export type StyleRules = z.infer<typeof StyleRulesSchema>;
+export type EntityRules = ComponentRules | TemplateRules | StyleRules;
 
 /**
  * Clustering schema
@@ -94,7 +121,7 @@ export interface ConfigContext {
   };
   clustering: Map<string, Cluster>;
   overrides: Map<string, ComponentOverride>;
-  rules: Map<string, ComponentRules>;
+  rules: Map<string, EntityRules>;
 }
 
 /**

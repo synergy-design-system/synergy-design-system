@@ -43,11 +43,12 @@ allowing users to either select from predefined options or enter custom values (
 - A visible label may be omitted for search input fields within a combobox if an associated button-complete with a clear search icon and an appropriate accessible name (e.g., aria-label="Search")-is provided.
 - Be aware that group labels will be neglected by most assistive devices.
 
-## Related Components
+## Used in templates
 
-- syn-option
-- syn-optgroup
+### Forms
 
-## Related Templates
+- Contact Form
 
-- Forms
+## Related components
+
+`syn-fieldset`, `syn-optgroup`, `syn-option`, `syn-validate`

@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -7,6 +9,9 @@ export default {
     'Use to provide clear separation between sections, helping users understand content flow. Screen readers announce dividers, offering context about transitions between sections.',
   ],
   component: 'syn-divider',
+  related: {
+    templates: [templateExamples.uploadFormExample],
+  },
   usageGuidelines: [
     {
       content: [

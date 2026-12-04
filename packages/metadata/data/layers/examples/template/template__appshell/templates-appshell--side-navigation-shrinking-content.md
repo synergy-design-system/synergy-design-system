@@ -2,6 +2,14 @@
 
 The side navigation opens when the user clicks on the burger menu. As the side navigation opens, the content area shrinks. To close the navigation, the user must click on the close icon.
 
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-side-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
+
 ```html
 <!-- .synergy-demo-application -->
 <div class="synergy-demo-application" id="appshell-shrink">

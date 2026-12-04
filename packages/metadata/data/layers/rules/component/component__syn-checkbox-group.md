@@ -42,10 +42,12 @@ Checkbox groups are used to group multiple checkboxes together.
 - Provide a clear label for every checkbox option and avoid ambiguous wording.
 - Ensure checkbox options are easily tappable on touch devices and that disabled states remain understandable in context.
 
-## Related Components
+## Used in templates
 
-- syn-checkbox
+### Forms
 
-## Related Templates
+- Contact Form
 
-- Forms
+## Related components
+
+`syn-checkbox`, `syn-fieldset`

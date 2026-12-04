@@ -44,7 +44,51 @@ Icons are symbols that can be used to represent various options within an applic
 - Use decorative icons without labels so assistive tech can ignore them.
 - Do not rely on icon color alone to communicate state.
 
-## Related Components
+## Used in templates
 
-- syn-icon-button
-- syn-button
+### Appshell
+
+- Rail Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--rail-navigation-mobile`)
+- Side Navigation Shrinking Content
+- Side Navigation
+- Sticky Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--sticky-navigation-mobile`)
+
+### Breadcrumb
+
+- Breadcrumb Responsive
+- Breadcrumb Short
+
+### Dialog
+
+- Confirmation Dialogs
+- Form Dialogs
+- Responsive Dialog
+
+### Footer
+
+- Footer Within Appshell
+
+### Table
+
+- Table Product
+- Table Shadow Left Column
+- Table Shadow Right Column
+- Table Shadow Top Row
+- Table With Alternating Rows
+- Table With Borders
+- Table With Header
+
+### Tag Group
+
+- ↳ Tablet
+- Tag Group
+
+### Tooltip
+
+- Single Instance
+
+## Related components
+
+`syn-button`, `syn-icon-button`

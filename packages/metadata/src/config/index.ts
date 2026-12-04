@@ -3,6 +3,10 @@ export type {
   Cluster,
   ComponentOverride,
   ComponentRules,
+  EntityRules,
+  RelatedReference,
+  StyleRules,
+  TemplateRules,
   ConfigContext,
   EnrichedOverride,
   StorybookArtifact,
@@ -12,6 +16,10 @@ export {
   ClusterSchema,
   ComponentOverrideSchema,
   ComponentRulesSchema,
+  RelatedEntitiesSchema,
+  RelatedReferenceSchema,
+  StyleRulesSchema,
+  TemplateRulesSchema,
   StorybookArtifactSchema,
 } from './types.js';
 

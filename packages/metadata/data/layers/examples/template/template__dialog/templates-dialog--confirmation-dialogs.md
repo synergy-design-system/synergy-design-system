@@ -2,6 +2,14 @@
 
 Use this pattern to confirm a user action. Confirmation dialogs are used to ensure that users do not accidentally perform an action that may have significant consequences, such as deleting important data or making irreversible changes. The confirmation dialog typically presents the user with a clear message about the action they are about to take, along with options to either proceed or cancel. This helps prevent mistakes and provides an opportunity for users to reconsider their decision before committing to it.
 
+### Directly used components
+
+`syn-alert`, `syn-button`, `syn-dialog`, `syn-header`, `syn-icon`
+
+### Directly used styles
+
+`syn-table`
+
 ```html
 <div data-dialog-instance="confirmation-dialogs">
   <syn-header>

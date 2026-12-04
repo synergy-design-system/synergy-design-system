@@ -7,11 +7,6 @@ export default {
     'Make sure that the close button is always visible to ensure users are able to close the drawer.',
   ],
   component: 'syn-drawer',
-  related: {
-    templates: [
-      'AppShell',
-    ],
-  },
   usageGuidelines: [
     {
       content: [

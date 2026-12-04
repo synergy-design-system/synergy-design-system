@@ -101,7 +101,14 @@
           "syn-tag-group"
         ],
         "templates": [
-          "Tag Group"
+          {
+            "exampleId": "templates-tag-group--tag-group",
+            "id": "template:tag-group"
+          },
+          {
+            "exampleId": "templates-tag-group--tag-group-tablet",
+            "id": "template:tag-group"
+          }
         ]
       },
       "usageGuidelines": [
@@ -218,6 +225,20 @@
     {
       "id": "component:syn-icon-button",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-tag-group",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-tag-group--tag-group-tablet",
+      "id": "template:tag-group",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-tag-group--tag-group",
+      "id": "template:tag-group",
+      "type": "usedIn"
     }
   ],
   "since": "1.2.0",

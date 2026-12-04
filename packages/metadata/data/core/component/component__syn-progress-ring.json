@@ -246,7 +246,16 @@
   },
   "name": "syn-progress-ring",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-progress-bar",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-spinner",
+      "type": "relates"
+    }
+  ],
   "since": "1.18.0",
   "sources": [
     "packages/angular/components/progress-ring/progress-ring.component.ts",

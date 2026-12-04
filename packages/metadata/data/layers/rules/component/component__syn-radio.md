@@ -43,10 +43,6 @@ Radios allow the user to select a single option from a group.
 - Ensure each radio has a clear, unique visible label; avoid ambiguous labels such as "Option 1" without context.
 - Use disabled or readonly states only when users can still understand why an option is unavailable.
 
-## Related Components
+## Related components
 
-- syn-radio-group
-
-## Related Templates
-
-- Forms
+`syn-fieldset`, `syn-radio-button`, `syn-radio-group`

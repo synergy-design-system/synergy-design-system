@@ -1,5 +1,13 @@
 ## Footer Within Appshell
 
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-side-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
+
 ```html
 <!-- .synergy-demo-application -->
 <div class="synergy-demo-application" id="appshell-side-navigation">

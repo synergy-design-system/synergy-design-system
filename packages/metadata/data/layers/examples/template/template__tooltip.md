@@ -2,6 +2,10 @@
 
 This example demonstrates the usage of a single instance of the <syn-tooltip> component. Tooltips are shared across multiple elements, allowing for more efficient management and consistent behavior.
 
+### Directly used components
+
+`syn-button-group`, `syn-button`, `syn-header`, `syn-icon`, `syn-tooltip`
+
 ```html
 <div id="tooltip-single-instance-story">
   <syn-header label="Single Instance Tooltips"></syn-header>

@@ -24,3 +24,13 @@ Dividers are used to visually separate or group elements.
 
 - Verify that dividers are visible and distinct in high contrast mode settings, which are often used by users with visual impairments.
 - Use to provide clear separation between sections, helping users understand content flow. Screen readers announce dividers, offering context about transitions between sections.
+
+## Used in templates
+
+### Forms
+
+- Multiple Files Upload Form
+
+## Related components
+
+`syn-menu-label`

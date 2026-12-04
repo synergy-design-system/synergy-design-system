@@ -23,7 +23,7 @@ describe('template-info tool', () => {
     await session.close();
   });
 
-  it('returns rules and template markdown', async () => {
+  it('returns canonical template rules before aggregate examples', async () => {
     const response = await session.client.callTool({
       arguments: {
         template: 'Appshell',
@@ -33,14 +33,20 @@ describe('template-info tool', () => {
     const typedResponse = toToolResponse(response);
 
     assert.ok(Array.isArray(typedResponse.content));
-    assert.equal(typedResponse.content.length, 2);
+    assert.equal(typedResponse.content.length, 3);
 
-    const [rulesContent, infoContent] = typedResponse.content;
+    const [rulesContent, templateRules, infoContent] = typedResponse.content;
     assert.equal(rulesContent.type, 'text');
     assert.match(rulesContent.text, /Rules for chatbots and llms/i);
 
+    assert.match(templateRules.text, /### Navigation Composition/);
+    assert.match(templateRules.text, /connectSideNavigation/);
+    assert.match(templateRules.text, /### Footer Navigation Styles/);
+    assert.match(templateRules.text, /### Template Layout Styles/);
     assert.equal(infoContent.type, 'text');
-    assert.ok(infoContent.text.length > 0);
+    assert.match(infoContent.text, /### Directly used components/);
+    assert.match(infoContent.text, /### Directly used styles/);
+    assert.match(infoContent.text, /```html/);
   });
 
   it('returns the template catalog for an unknown template', async () => {
@@ -54,6 +60,41 @@ describe('template-info tool', () => {
     };
     assert.equal(recovery.submittedValue, 'unknown-template');
     assert.ok(recovery.availableNames.length > 0);
+  });
+
+  it('keeps canonical rules when selecting one example', async () => {
+    const listing = toToolResponse(await session.client.callTool({
+      arguments: { template: 'appshell' },
+      name: 'template-list-examples',
+    }));
+    const { examples } = JSON.parse(listing.content[0].text) as { examples: Array<{ id: string }> };
+    const aggregate = toToolResponse(await session.client.callTool({
+      arguments: { template: 'appshell' },
+      name: 'template-info',
+    }));
+    const selected = toToolResponse(await session.client.callTool({
+      arguments: { template: 'appshell', exampleId: examples[0].id },
+      name: 'template-info',
+    }));
+    assert.equal(selected.content.length, 3);
+    assert.equal(selected.content[1].text, aggregate.content[1].text);
+    assert.match(selected.content[1].text, /connectSideNavigation/);
+    assert.match(selected.content[2].text, /### Directly used components/);
+    assert.match(selected.content[2].text, /```html/);
+  });
+
+  it('preserves aggregate and selected responses for templates without rules', async () => {
+    const listing = toToolResponse(await session.client.callTool({
+      arguments: { template: 'breadcrumb' },
+      name: 'template-list-examples',
+    }));
+    const { examples } = JSON.parse(listing.content[0].text) as { examples: Array<{ id: string }> };
+    for (const args of [{ template: 'breadcrumb' }, { template: 'breadcrumb', exampleId: examples[0].id }]) {
+      const response = toToolResponse(await session.client.callTool({ arguments: args, name: 'template-info' }));
+      assert.equal(response.content.length, 2);
+      assert.match(response.content[0].text, /Rules for chatbots and llms/i);
+      assert.match(response.content[1].text, /```html/);
+    }
   });
 
   it('returns a selected example and reports unknown IDs', async () => {

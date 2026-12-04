@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -13,6 +15,9 @@ export default {
       description: 'The spinner component may experience animation issues in Safari, causing it to appear wobbly.',
     },
   ],
+  related: {
+    templates: [templateExamples.uploadFormExample],
+  },
   usageGuidelines: [
     {
       content: [

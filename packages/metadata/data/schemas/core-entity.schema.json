@@ -67,7 +67,15 @@
       "items": {
         "additionalProperties": false,
         "properties": {
+          "exampleId": {
+            "minLength": 1,
+            "type": "string"
+          },
           "id": {
+            "type": "string"
+          },
+          "sourceExampleId": {
+            "minLength": 1,
             "type": "string"
           },
           "type": {
@@ -75,7 +83,9 @@
               "dependsOn",
               "usedBy",
               "partOf",
-              "relates"
+              "relates",
+              "uses",
+              "usedIn"
             ],
             "type": "string"
           }

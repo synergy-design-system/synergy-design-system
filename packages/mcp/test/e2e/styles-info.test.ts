@@ -48,12 +48,30 @@ describe('styles-info tool', () => {
       arguments: { style: 'unknown-style' },
       name: 'styles-info',
     });
+
     const recovery = JSON.parse(toToolResponse(response).content[0]?.text ?? '{}') as {
       availableNames: string[];
       submittedValue: string;
     };
     assert.equal(recovery.submittedValue, 'unknown-style');
     assert.ok(recovery.availableNames.includes('syn-body'));
+  });
+
+  it('includes canonical style guidance before aggregate and selected examples', async () => {
+    const listing = toToolResponse(await session.client.callTool({
+      arguments: { style: 'syn-heading' },
+      name: 'styles-list-examples',
+    }));
+    const { examples } = JSON.parse(listing.content[0].text) as { examples: Array<{ id: string }> };
+    for (const args of [{ style: 'syn-heading' }, { style: 'syn-heading', exampleId: examples[0].id }]) {
+      const response = toToolResponse(await session.client.callTool({ arguments: args, name: 'styles-info' }));
+      assert.equal(response.content.length, 3);
+      assert.match(response.content[1].text, /## Usage Guidelines/);
+      assert.match(response.content[1].text, /## Accessibility/);
+      assert.match(response.content[1].text, /## Used in templates\n\n### Forms/);
+      assert.doesNotMatch(response.content[1].text, /https?:\/\//);
+      assert.match(response.content[2].text, /```html/);
+    }
   });
 
   it('returns a selected example and reports unknown IDs', async () => {

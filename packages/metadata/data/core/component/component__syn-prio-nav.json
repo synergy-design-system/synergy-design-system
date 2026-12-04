@@ -82,6 +82,16 @@
           "syn-menu",
           "syn-menu-item",
           "syn-header"
+        ],
+        "templates": [
+          {
+            "exampleId": "templates-appshell--top-navigation",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--alternative-background",
+            "id": "template:appshell"
+          }
         ]
       },
       "usageGuidelines": [
@@ -212,6 +222,32 @@
     {
       "id": "component:syn-nav-item",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-header",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-menu-item",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-menu",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-nav-item",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-appshell--alternative-background",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--top-navigation",
+      "id": "template:appshell",
+      "type": "usedIn"
     }
   ],
   "since": "1.15.0",

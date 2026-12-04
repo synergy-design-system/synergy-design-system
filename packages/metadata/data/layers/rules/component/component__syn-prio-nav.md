@@ -39,9 +39,13 @@ priority menu.
 - Use clear labels that reflect destination and not internal naming.
 - Communicate current location with proper active state semantics.
 
-## Related Components
+## Used in templates
 
-- syn-nav-item
-- syn-menu
-- syn-menu-item
-- syn-header
+### Appshell
+
+- Alternative Background
+- Top Navigation
+
+## Related components
+
+`syn-header`, `syn-menu-item`, `syn-menu`, `syn-nav-item`

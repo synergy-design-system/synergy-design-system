@@ -36,7 +36,6 @@ Progress rings are used to show the progress of a determinate operation in a cir
 - Use determinate values for measurable tasks and avoid ambiguous visual states.
 - Ensure color choices meet contrast requirements against the background.
 
-## Related Components
+## Related components
 
-- syn-progress-bar
-- syn-spinner
+`syn-progress-bar`, `syn-spinner`

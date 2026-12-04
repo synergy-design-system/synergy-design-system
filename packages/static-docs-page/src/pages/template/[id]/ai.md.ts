@@ -35,7 +35,7 @@ export const GET = async ({ params, props }: {
 	}
 
 	const [templateMetadata, templateData] = await Promise.all([
-		getTemplateMetadata(templateId, {}, metadataStoreOptions),
+		getTemplateMetadata(templateId, { includeLayerRefs: true }, metadataStoreOptions),
 		getDataForTemplate(templateId, {}, metadataStoreOptions),
 	]);
 
@@ -49,15 +49,23 @@ export const GET = async ({ params, props }: {
 	}
 
 	const template = templateMetadata.data;
+	const rulesData = template.layers?.rules?.length
+		? await getDataForTemplate(templateId, { layer: 'rules' }, metadataStoreOptions)
+		: null;
+	if (rulesData && !rulesData.data?.rules) {
+		throw new Error(`Unable to load rules for ${templateId}: ${rulesData.errors?.map(error => error.message).join('; ') ?? 'Missing rules content.'}`);
+	}
+	const rules = rulesData?.data?.rules?.map(entry => entry.content.trimEnd()).join('\n\n') ?? '';
 	const htmlUrl = toAppHref(`/template/${routeId}`);
 	const examples = templateData.data?.examples?.map(example => example.content.trimEnd()).join('\n\n') ?? '';
 
 	const lines = [
 		`# ${template.name}`,
 		'',
-		'This page forwards the template examples markdown from the metadata package.',
+		'This page forwards the available template rules and examples markdown from the metadata package.',
 		`Human-facing HTML page: ${htmlUrl}`,
 		'',
+		...(rules ? ['## Rules', rules] : []),
 		'## Examples',
 		examples || '- No examples available.',
 	].join('\n\n');

@@ -20,7 +20,33 @@
   },
   "name": "Tooltip",
   "package": "docs",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-button-group",
+      "sourceExampleId": "templates-tooltip--single-instance",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-tooltip--single-instance",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-tooltip--single-instance",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-tooltip--single-instance",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-tooltip",
+      "sourceExampleId": "templates-tooltip--single-instance",
+      "type": "uses"
+    }
+  ],
   "since": "1.0.0",
   "sources": [],
   "status": "stable",

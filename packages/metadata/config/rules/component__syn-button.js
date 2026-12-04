@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -12,7 +14,11 @@ export default {
   component: 'syn-button',
   related: {
     templates: [
-      'Forms',
+      ...templateExamples.dialogExamples,
+      ...templateExamples.formExamples,
+      ...templateExamples.tableExamples,
+      ...templateExamples.tagGroupExamples,
+      templateExamples.tooltipExample,
     ],
   },
   usageGuidelines: [

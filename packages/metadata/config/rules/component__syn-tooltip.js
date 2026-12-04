@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -11,7 +13,10 @@ export default {
   component: 'syn-tooltip',
   related: {
     templates: [
-      'tooltip',
+      templateExamples.formDialogExample,
+      templateExamples.responsiveDialogExample,
+      templateExamples.localizationExample,
+      templateExamples.tooltipExample,
     ],
   },
   usageGuidelines: [

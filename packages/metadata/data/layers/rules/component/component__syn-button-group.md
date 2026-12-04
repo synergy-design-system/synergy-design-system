@@ -50,6 +50,12 @@ Button groups can be used to group related buttons into sections.
 - Use clear, descriptive labels that help users understand the grouped buttons' relationship.
 - Labels are not displayed visually but are announced by assistive technologies.
 
-## Related Components
+## Used in templates
 
-- syn-button
+### Tooltip
+
+- Single Instance
+
+## Related components
+
+`syn-button`

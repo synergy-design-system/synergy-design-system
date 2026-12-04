@@ -103,6 +103,14 @@
           "description": "The spinner component may experience animation issues in Safari, causing it to appear wobbly."
         }
       ],
+      "related": {
+        "templates": [
+          {
+            "exampleId": "templates-forms--multiple-files-upload-form",
+            "id": "template:forms"
+          }
+        ]
+      },
       "usageGuidelines": [
         {
           "content": [
@@ -221,7 +229,21 @@
   },
   "name": "syn-spinner",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-progress-bar",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-progress-ring",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-forms--multiple-files-upload-form",
+      "id": "template:forms",
+      "type": "usedIn"
+    }
+  ],
   "since": "1.22.0",
   "sources": [
     "packages/angular/components/spinner/spinner.component.ts",

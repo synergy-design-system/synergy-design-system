@@ -36,8 +36,6 @@ Menu labels are used to describe a group of menu items.
 - Keep label text short so assistive technologies announce groups efficiently.
 - Do not use menu labels as interactive menu items.
 
-## Related Components
+## Related components
 
-- syn-menu
-- syn-menu-item
-- syn-divider
+`syn-divider`, `syn-menu-item`, `syn-menu`

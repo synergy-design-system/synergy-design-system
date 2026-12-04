@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-03T09:50:47.485Z",
+  "builtAt": "2026-12-04T13:28:19.469Z",
   "entities": [
     {
       "corePath": "data/core/asset/asset__sick2018-icons.json",
@@ -1448,7 +1448,8 @@
       "kind": "style",
       "layers": {
         "examples": 4,
-        "full": 1
+        "full": 1,
+        "rules": 1
       },
       "name": "syn-heading",
       "search": [
@@ -1468,7 +1469,8 @@
       "kind": "style",
       "layers": {
         "examples": 9,
-        "full": 1
+        "full": 1,
+        "rules": 1
       },
       "name": "syn-link",
       "search": [
@@ -1488,7 +1490,8 @@
       "kind": "style",
       "layers": {
         "examples": 6,
-        "full": 1
+        "full": 1,
+        "rules": 1
       },
       "name": "syn-link-list",
       "search": [
@@ -1508,7 +1511,8 @@
       "kind": "style",
       "layers": {
         "examples": 7,
-        "full": 1
+        "full": 1,
+        "rules": 1
       },
       "name": "syn-table",
       "search": [
@@ -1528,7 +1532,8 @@
       "kind": "style",
       "layers": {
         "examples": 7,
-        "full": 1
+        "full": 1,
+        "rules": 1
       },
       "name": "syn-table-cell",
       "search": [
@@ -1567,7 +1572,8 @@
       "id": "template:appshell",
       "kind": "template",
       "layers": {
-        "examples": 10
+        "examples": 10,
+        "rules": 1
       },
       "name": "Appshell",
       "search": [

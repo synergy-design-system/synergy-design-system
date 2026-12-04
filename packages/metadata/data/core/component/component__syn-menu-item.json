@@ -137,7 +137,62 @@
           "syn-menu"
         ],
         "templates": [
-          "AppShell"
+          {
+            "exampleId": "templates-appshell--side-navigation",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--side-navigation-shrinking-content",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--rail-navigation-desktop",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--rail-navigation-mobile",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--sticky-navigation-desktop",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--sticky-navigation-mobile",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--top-navigation",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-appshell--alternative-background",
+            "id": "template:appshell"
+          },
+          {
+            "exampleId": "templates-breadcrumb--breadcrumb-responsive",
+            "id": "template:breadcrumb"
+          },
+          {
+            "exampleId": "templates-breadcrumb--breadcrumb-truncated",
+            "id": "template:breadcrumb"
+          },
+          {
+            "exampleId": "templates-footer--footer-within-appshell",
+            "id": "template:footer"
+          },
+          {
+            "exampleId": "templates-localization--dynamically-set-localizations",
+            "id": "template:localization"
+          },
+          {
+            "exampleId": "templates-tag-group--tag-group",
+            "id": "template:tag-group"
+          },
+          {
+            "exampleId": "templates-tag-group--tag-group-tablet",
+            "id": "template:tag-group"
+          }
         ]
       },
       "usageGuidelines": [
@@ -285,6 +340,88 @@
     {
       "id": "component:syn-spinner",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-menu-label",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-menu",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-prio-nav",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-appshell--alternative-background",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--rail-navigation-desktop",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--rail-navigation-mobile",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--side-navigation-shrinking-content",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--side-navigation",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--sticky-navigation-desktop",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--sticky-navigation-mobile",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-appshell--top-navigation",
+      "id": "template:appshell",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "id": "template:breadcrumb",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "id": "template:breadcrumb",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-footer--footer-within-appshell",
+      "id": "template:footer",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-localization--dynamically-set-localizations",
+      "id": "template:localization",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-tag-group--tag-group-tablet",
+      "id": "template:tag-group",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-tag-group--tag-group",
+      "id": "template:tag-group",
+      "type": "usedIn"
     }
   ],
   "since": "1.12.0",

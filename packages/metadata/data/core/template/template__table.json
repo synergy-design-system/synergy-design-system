@@ -44,7 +44,133 @@
   },
   "name": "Table",
   "package": "docs",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-table--table-product",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-table--table-shadow-left-column",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-table--table-shadow-right-column",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-table--table-shadow-top-row",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-table--table-with-alternating-rows",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-table--table-with-borders",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-table--table-with-header",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-table--table-product",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-table--table-shadow-left-column",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-table--table-shadow-right-column",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-table--table-shadow-top-row",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-table--table-with-alternating-rows",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-table--table-with-borders",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-table--table-with-header",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table-cell",
+      "sourceExampleId": "templates-table--table-product",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table-cell",
+      "sourceExampleId": "templates-table--table-shadow-left-column",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table-cell",
+      "sourceExampleId": "templates-table--table-shadow-right-column",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table-cell",
+      "sourceExampleId": "templates-table--table-shadow-top-row",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table",
+      "sourceExampleId": "templates-table--table-product",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table",
+      "sourceExampleId": "templates-table--table-shadow-left-column",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table",
+      "sourceExampleId": "templates-table--table-shadow-right-column",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table",
+      "sourceExampleId": "templates-table--table-shadow-top-row",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table",
+      "sourceExampleId": "templates-table--table-with-alternating-rows",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table",
+      "sourceExampleId": "templates-table--table-with-borders",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table",
+      "sourceExampleId": "templates-table--table-with-header",
+      "type": "uses"
+    }
+  ],
   "since": "1.0.0",
   "sources": [],
   "status": "stable",

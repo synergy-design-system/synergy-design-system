@@ -42,6 +42,21 @@ Tooltips display additional information based on a specific action.
 - On touch devices, tooltips open when tapping on the trigger element and close by tapping on the trigger element again.
 - For keyboard navigation, tooltips should open by focusing (Tab) on the trigger element and close by pressing Escape or by moving focus away.
 
-## Related Templates
+## Used in templates
 
-- tooltip
+### Dialog
+
+- Form Dialogs
+- Responsive Dialog
+
+### Localization
+
+- Dynamically Set Localizations
+
+### Tooltip
+
+- Single Instance
+
+## Related components
+
+`syn-icon-button`, `syn-popup`

@@ -178,7 +178,16 @@
   },
   "name": "syn-tab-panel",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-tab-group",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-tab",
+      "type": "relates"
+    }
+  ],
   "since": "2.1.0",
   "sources": [
     "packages/angular/components/tab-panel/tab-panel.component.ts",

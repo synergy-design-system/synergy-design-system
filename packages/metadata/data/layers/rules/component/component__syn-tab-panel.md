@@ -38,7 +38,6 @@ Tab panels are used inside [tab groups](/components/tab-group) to display tabbed
 - Avoid placing essential instructions only in inactive panels when users must complete tasks in sequence.
 - When panel content updates dynamically, preserve user context and avoid unexpected focus jumps.
 
-## Related Components
+## Related components
 
-- syn-tab
-- syn-tab-group
+`syn-tab-group`, `syn-tab`

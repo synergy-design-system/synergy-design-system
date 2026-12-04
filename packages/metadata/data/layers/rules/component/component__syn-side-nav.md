@@ -13,6 +13,11 @@ It can be used to group multiple navigation items (<syn-nav-item />s) together.
 
 ## Usage Guidelines
 
+### Nested Navigation
+
+- Build nested sections using the children slot of each parent syn-nav-item, not a children slot or href on syn-side-nav. Keep the parent as an expandable section without href; syn-nav-item ignores href when its children slot is populated.
+- For a section that also needs a destination, provide an Overview child item linked to the application section/index route. Preserve the child slots and automatic indentation rather than flattening the menu or inventing spacing; consult the syn-nav-item rules for the detailed composition contract.
+
 ### Navigation Structure
 
 - Use side navigation for secondary or section level navigation.
@@ -37,11 +42,21 @@ It can be used to group multiple navigation items (<syn-nav-item />s) together.
 - Ensure current location is communicated for active items and sections.
 - Keep rail and collapsed states keyboard operable and understandable.
 
-## Related Components
+## Used in templates
 
-- syn-nav-item
-- syn-header
+### Appshell
 
-## Related Templates
+- Rail Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--rail-navigation-mobile`)
+- Side Navigation Shrinking Content
+- Side Navigation
+- Sticky Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--sticky-navigation-mobile`)
 
-- AppShell
+### Footer
+
+- Footer Within Appshell
+
+## Related components
+
+`syn-header`, `syn-nav-item`

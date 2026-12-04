@@ -1,33 +1,19 @@
 import { createMetadataStore } from '../store.js';
-import { parseExampleIndex } from '../../internal/core/example-index.js';
 import type { ExampleEntry } from '../../internal/core/example-index.js';
 import type {
-  MetadataEntity, MetadataLayerRef, MetadataStore, MetadataStoreOptions, PublicResponse,
+  MetadataEntity, MetadataStoreOptions, PublicResponse,
 } from '../types.js';
 import { getComponentMetadata } from './components.js';
 import { getStyleMetadata } from './styles.js';
 import { getTemplateMetadata } from './templates.js';
-import { getAggregateExampleRef } from '../utils.js';
+import { getAggregateExampleRef, readExampleIndex } from '../utils.js';
 
 export type ExampleKind = 'component' | 'style' | 'template';
 
 export type { ExampleEntry };
 export type ExampleContent = ExampleEntry & { content: string };
 
-export const readExampleIndex = async (
-  store: MetadataStore,
-  aggregate: MetadataLayerRef,
-): Promise<ExampleEntry[] | undefined> => {
-  const directory = aggregate.path.replaceAll('\\', '/').slice(0, -3);
-  let raw: string;
-  try {
-    raw = await store.readLayerFile({ layer: 'examples', path: `${directory}/index.json` });
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
-    throw error;
-  }
-  return parseExampleIndex(raw, directory);
-};
+export { readExampleIndex } from '../utils.js';
 
 /**
  * List the examples belonging to an entity without reading their content.

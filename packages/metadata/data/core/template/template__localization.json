@@ -20,7 +20,53 @@
   },
   "name": "Localization",
   "package": "docs",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-card",
+      "sourceExampleId": "templates-localization--dynamically-set-localizations",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-dropdown",
+      "sourceExampleId": "templates-localization--dynamically-set-localizations",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-file",
+      "sourceExampleId": "templates-localization--dynamically-set-localizations",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-localization--dynamically-set-localizations",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon-button",
+      "sourceExampleId": "templates-localization--dynamically-set-localizations",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu-item",
+      "sourceExampleId": "templates-localization--dynamically-set-localizations",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu",
+      "sourceExampleId": "templates-localization--dynamically-set-localizations",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-tooltip",
+      "sourceExampleId": "templates-localization--dynamically-set-localizations",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-heading",
+      "sourceExampleId": "templates-localization--dynamically-set-localizations",
+      "type": "uses"
+    }
+  ],
   "since": "1.0.0",
   "sources": [],
   "status": "stable",

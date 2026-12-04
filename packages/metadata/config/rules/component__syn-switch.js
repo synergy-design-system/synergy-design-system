@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -10,10 +12,9 @@ export default {
   related: {
     components: [
       'syn-checkbox',
+      'syn-validate',
     ],
-    templates: [
-      'Forms',
-    ],
+    templates: [templateExamples.responsiveDialogExample],
   },
   usageGuidelines: [
     {

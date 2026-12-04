@@ -51,11 +51,6 @@ Radios buttons allow the user to select a single option from a group using a but
 - Communicate the group's function—such as filtering or view switching—through clear context or labels.
 - Ensure each button option has a unique, non-ambiguous label to help assistive technology users understand their choices.
 
-## Related Components
+## Related components
 
-- syn-radio
-- syn-radio-group
-
-## Related Templates
-
-- Forms
+`syn-radio-group`, `syn-radio`

@@ -133,6 +133,12 @@
       "related": {
         "components": [
           "syn-button"
+        ],
+        "templates": [
+          {
+            "exampleId": "templates-tooltip--single-instance",
+            "id": "template:tooltip"
+          }
         ]
       },
       "usageGuidelines": [
@@ -279,7 +285,17 @@
   },
   "name": "syn-button-group",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-button",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-tooltip--single-instance",
+      "id": "template:tooltip",
+      "type": "usedIn"
+    }
+  ],
   "since": "3.1.0",
   "sources": [
     "packages/angular/components/button-group/button-group.component.ts",

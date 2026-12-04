@@ -1,10 +1,13 @@
 import { createMetadataStore } from '../store.js';
+import { readLinksForEntity } from '../links.js';
 import {
   type LayerName,
   type MetadataEntity,
+  type MetadataLinks,
   type MetadataStoreOptions,
   type PublicRequestOptions,
   type PublicResponse,
+  type TemplateCustom,
 } from '../types.js';
 import {
   layerExistsForEntity,
@@ -23,10 +26,11 @@ export type TemplateQueryOptions = PublicRequestOptions & {
 };
 
 /** Supported template data layer selector. */
-export type TemplateDataLayer = 'examples';
+export type TemplateDataLayer = 'examples' | 'rules';
 
 /** Options for retrieving template data payloads. */
 export type TemplateDataQueryOptions = {
+  includeLinks?: boolean;
   layer?: TemplateDataLayer;
 };
 
@@ -40,6 +44,8 @@ export type TemplateTextLayerContent = {
 export type TemplateDataPayload = {
   examples?: TemplateTextLayerContent[];
   layer: LayerName;
+  links?: MetadataLinks;
+  rules?: TemplateTextLayerContent[];
   template: string;
   warnings?: string[];
 };
@@ -60,7 +66,7 @@ const matchesNameOrId = (
 export const listTemplates = async (
   options: TemplateQueryOptions = {},
   storeOptions: MetadataStoreOptions = {},
-): Promise<PublicResponse<MetadataEntity[]>> => {
+): Promise<PublicResponse<MetadataEntity<TemplateCustom>[]>> => {
   const store = createMetadataStore(storeOptions);
   const index = await store.getIndex();
 
@@ -128,7 +134,7 @@ export const getTemplateMetadata = async (
   nameOrId: string,
   options: TemplateQueryOptions = {},
   storeOptions: MetadataStoreOptions = {},
-): Promise<PublicResponse<MetadataEntity | null>> => {
+): Promise<PublicResponse<MetadataEntity<TemplateCustom> | null>> => {
   const store = createMetadataStore(storeOptions);
   const index = await store.getIndex();
 
@@ -249,13 +255,16 @@ export const getDataForTemplate = async (
 
   const basePayload: TemplateDataPayload = {
     layer: metadata.meta.resolvedLayer,
+    ...(options.includeLinks ? { links: await readLinksForEntity(store, metadata.data) } : {}),
     template: metadata.data.id,
     warnings: metadata.meta.warnings,
   };
 
   const data = {
     ...basePayload,
-    examples: textLayerContent,
+    ...(metadata.meta.resolvedLayer === 'rules'
+      ? { rules: textLayerContent }
+      : { examples: textLayerContent }),
   };
 
   return {

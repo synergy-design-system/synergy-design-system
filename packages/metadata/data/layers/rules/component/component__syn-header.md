@@ -38,11 +38,43 @@ that can be used to add applications name, toolbar and primary navigation.
 - Provide a unique ID on the header container for skip links, ensuring keyboard users can quickly bypass navigation if desired.
 - When placing a logo in the header, the alt text should describe its target (e.g., 'Start Page') rather than the image itself (e.g., 'SICK Logo'), and it should either match the visual label or at least start with the same words.
 
-## Related Components
+## Used in templates
 
-- syn-prio-nav
-- syn-nav-item
+### Appshell
 
-## Related Templates
+- Alternative Background
+- Rail Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--rail-navigation-mobile`)
+- Side Navigation Shrinking Content
+- Side Navigation
+- Sticky Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--sticky-navigation-mobile`)
+- Top Navigation
 
-- AppShell
+### Breadcrumb
+
+- Breadcrumb Responsive
+- Breadcrumb Short
+- Breadcrumb Truncated
+
+### Dialog
+
+- Confirmation Dialogs
+- Form Dialogs
+- Responsive Dialog
+
+### Footer
+
+- Footer Within Appshell
+
+### Localization
+
+- Dynamically Set Localizations
+
+### Tooltip
+
+- Single Instance
+
+## Related components
+
+`syn-nav-item`, `syn-prio-nav`, `syn-side-nav`

@@ -164,10 +164,14 @@
       "component": "syn-switch",
       "related": {
         "components": [
-          "syn-checkbox"
+          "syn-checkbox",
+          "syn-validate"
         ],
         "templates": [
-          "Forms"
+          {
+            "exampleId": "templates-dialog--responsive-dialog",
+            "id": "template:dialog"
+          }
         ]
       },
       "usageGuidelines": [
@@ -302,7 +306,25 @@
   },
   "name": "syn-switch",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-checkbox",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-fieldset",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-validate",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-dialog--responsive-dialog",
+      "id": "template:dialog",
+      "type": "usedIn"
+    }
+  ],
   "since": "1.0.0",
   "sources": [
     "packages/angular/components/switch/switch.component.ts",

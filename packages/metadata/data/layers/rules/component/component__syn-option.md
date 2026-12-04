@@ -23,12 +23,16 @@ Options define the selectable items within various form controls such as [select
 - Ensure that the beginning of each option is unique to avoid confusion, especially for screen reader users.
 - Don't include headings or interactive elements like links, buttons, or checkboxes within dropdown options.
 
-## Related Components
+## Used in templates
 
-- syn-select
-- syn-combobox
-- syn-optgroup
+### Dialog
 
-## Related Templates
+- Form Dialogs
 
-- Forms
+### Forms
+
+- Contact Form
+
+## Related components
+
+`syn-combobox`, `syn-optgroup`, `syn-select`

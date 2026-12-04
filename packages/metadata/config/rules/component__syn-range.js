@@ -11,9 +11,6 @@ export default {
     components: [
       'syn-range-tick',
     ],
-    templates: [
-      'Forms',
-    ],
   },
   usageGuidelines: [
     {

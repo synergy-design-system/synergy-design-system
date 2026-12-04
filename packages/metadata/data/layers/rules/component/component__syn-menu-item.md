@@ -38,10 +38,37 @@ Menu items provide options for the user to pick from in a menu.
 - For type="checkbox" items, ensure checked states communicate meaningful toggles and can be understood without visual cues alone.
 - Use disabled state only when necessary and provide context when an action is unavailable.
 
-## Related Components
+## Used in templates
 
-- syn-menu
+### Appshell
 
-## Related Templates
+- Alternative Background
+- Rail Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--rail-navigation-mobile`)
+- Side Navigation Shrinking Content
+- Side Navigation
+- Sticky Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--sticky-navigation-mobile`)
+- Top Navigation
 
-- AppShell
+### Breadcrumb
+
+- Breadcrumb Responsive
+- Breadcrumb Truncated
+
+### Footer
+
+- Footer Within Appshell
+
+### Localization
+
+- Dynamically Set Localizations
+
+### Tag Group
+
+- ↳ Tablet
+- Tag Group
+
+## Related components
+
+`syn-menu-label`, `syn-menu`, `syn-prio-nav`

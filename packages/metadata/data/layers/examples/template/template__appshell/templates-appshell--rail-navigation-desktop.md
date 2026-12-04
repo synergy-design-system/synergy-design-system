@@ -2,6 +2,14 @@
 
 The navigation opens when the user hovers over it. As the navigation opens, it overlaps the content area. To close the navigation, the user simply hovers outside of it.
 
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-side-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
+
 ```html
 <!-- .synergy-demo-application -->
 <div class="synergy-demo-application" id="appshell-rail-desktop">

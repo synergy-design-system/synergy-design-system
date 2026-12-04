@@ -2,6 +2,14 @@
 
 General BehaviourThe navigation maintains its compact width until the user clicks the “show sidebar” icon at the bottom. When the navigation expands, it shifts the content area. To reduce the navigation's width, the user simply clicks “Hide sidebar” again.
 
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-side-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
+
 ```html
 <!-- .synergy-demo-application -->
 <div class="synergy-demo-application" id="appshell-sticky-desktop">

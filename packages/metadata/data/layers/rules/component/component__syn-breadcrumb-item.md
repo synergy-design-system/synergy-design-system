@@ -19,10 +19,14 @@ Breadcrumb Items are used inside [breadcrumbs](/components/breadcrumb) to repres
 - Dynamically update breadcrumbs and announce changes with aria-live for screen readers.
 - Provide clear labels for breadcrumb items to ensure screen readers convey the navigation path effectively.
 
-## Related Components
+## Used in templates
 
-- syn-breadcrumb
+### Breadcrumb
 
-## Related Templates
+- Breadcrumb Responsive
+- Breadcrumb Short
+- Breadcrumb Truncated
 
-- Breadcrumb
+## Related components
+
+`syn-breadcrumb`

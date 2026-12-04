@@ -36,7 +36,6 @@
 - Ensure keyboard users can reach and operate next, previous, and direct page input.
 - Announce page changes and invalid page input clearly.
 
-## Related Components
+## Related components
 
-- syn-select
-- syn-input
+`syn-input`, `syn-select`

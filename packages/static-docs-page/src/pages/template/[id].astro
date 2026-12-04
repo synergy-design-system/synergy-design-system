@@ -1,14 +1,18 @@
 ---
 import { Code } from 'astro-expressive-code/components';
 import {
-	getDataForTemplate,
+	createMetadataStore,
+	getExample,
 	getTemplateMetadata,
+	listExamples,
 	listTemplates,
+	readLinksForEntity,
 } from '@synergy-design-system/metadata';
 import Layout from '../../layouts/Layout.astro';
 import ContentFooter from '../../components/ContentFooter.astro';
 import ContentHeader from '../../components/ContentHeader.astro';
 import { metadataStoreOptions } from '../../utils/metadataStoreOptions';
+import { withBasePath } from '../../utils/basePath';
 
 export async function getStaticPaths() {
 	const result = await listTemplates({}, metadataStoreOptions);
@@ -31,31 +35,41 @@ if (!templateId) {
 }
 
 const { data: template, meta: templateMeta } = await getTemplateMetadata(templateId, {}, metadataStoreOptions);
-const { data: templateData } = await getDataForTemplate(templateId, {}, metadataStoreOptions);
+const exampleList = template ? await listExamples('template', templateId, metadataStoreOptions) : null;
+if (template && !exampleList?.data) {
+	throw new Error(`Unable to list examples for ${templateId}: ${exampleList?.errors?.map(error => error.message).join('; ')}`);
+}
+const links = template
+	? await readLinksForEntity(createMetadataStore(metadataStoreOptions), template)
+	: null;
+const toAppHref = (path: string) => withBasePath(path, import.meta.env.BASE_URL);
 
 type TemplateCodeSample = {
 	code: string;
 	language: string;
 	sourcePath: string;
+	styles: string[];
 	title: string;
 };
 
 const parseTemplateCodeSamples = (
 	content: string,
 	sourcePath: string,
+	styles: string[],
+	sampleOffset: number,
 ): TemplateCodeSample[] => {
 	const samples: TemplateCodeSample[] = [];
 	const lines = content.split('\n');
 
 	let sectionTitle = 'Example';
-	let sampleCount = 0;
+	let sampleCount = sampleOffset;
 	let inCodeBlock = false;
 	let codeLanguage = 'text';
 	let codeLines: string[] = [];
 
 	for (const line of lines) {
 		if (!inCodeBlock) {
-			const headingMatch = line.match(/^#{2,6}\s+(.+)$/);
+			const headingMatch = line.match(/^##\s+(.+)$/);
 			if (headingMatch) {
 				sectionTitle = headingMatch[1].trim();
 				continue;
@@ -77,6 +91,7 @@ const parseTemplateCodeSamples = (
 				code: codeLines.join('\n').trimEnd(),
 				language: codeLanguage,
 				sourcePath,
+				styles,
 				title: sampleCount === 1 ? sectionTitle : `${sectionTitle} (${sampleCount})`,
 			});
 			continue;
@@ -88,8 +103,20 @@ const parseTemplateCodeSamples = (
 	return samples;
 };
 
-const examples = templateData?.examples ?? [];
-const codeSamples = examples.flatMap((entry) => parseTemplateCodeSamples(entry.content, entry.path));
+const examples = await Promise.all((exampleList?.data ?? []).map(async entry => {
+	const result = await getExample('template', templateId, entry.id, metadataStoreOptions);
+	if (!result.data) {
+		throw new Error(`Unable to load example ${entry.id}: ${result.errors?.map(error => error.message).join('; ')}`);
+	}
+	return result.data;
+}));
+const codeSamples: TemplateCodeSample[] = [];
+for (const example of examples) {
+	const styles = [...new Set((links?.styles ?? [])
+		.filter(link => link.type === 'uses' && link.sourceExampleId === example.id)
+		.map(link => link.id.replace(/^style:/, '')))];
+	codeSamples.push(...parseTemplateCodeSamples(example.content, example.path, styles, codeSamples.length));
+}
 ---
 
 <Layout>
@@ -120,6 +147,18 @@ const codeSamples = examples.flatMap((entry) => parseTemplateCodeSamples(entry.c
 							<syn-details summary={`${sample.title} [${sample.language}]`}>
 								<article>
 									<p><strong>Source:</strong> {sample.sourcePath}</p>
+									{sample.styles.length > 0 && (
+										<section>
+											<h3 class="syn-heading--large">Directly used styles</h3>
+											<ul>
+												{sample.styles.map(style => (
+													<li>
+														<a class="syn-link" href={toAppHref(`/style/${style}`)}>{style}</a>
+													</li>
+												))}
+											</ul>
+										</section>
+									)}
 									<Code code={sample.code} lang={sample.language || 'html'} />
 								</article>
 							</syn-details>

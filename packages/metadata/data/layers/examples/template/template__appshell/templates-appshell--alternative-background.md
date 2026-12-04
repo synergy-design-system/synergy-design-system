@@ -2,6 +2,14 @@
 
 Additionally the top navigation can be combined with an alternative background.
 
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-prio-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
+
 ```html
 <!-- .synergy-demo-application -->
 <div class="synergy-demo-application" id="appshell-white-background">

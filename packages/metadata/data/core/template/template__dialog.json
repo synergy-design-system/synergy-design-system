@@ -28,7 +28,163 @@
   },
   "name": "Dialog",
   "package": "docs",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-accordion",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-alert",
+      "sourceExampleId": "templates-dialog--confirmation-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-alert",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-alert",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-dialog--confirmation-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-details",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-dialog",
+      "sourceExampleId": "templates-dialog--confirmation-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-dialog",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-dialog",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-fieldset",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-fieldset",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-dialog--confirmation-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-dialog--confirmation-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-input",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-option",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-select",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-switch",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-textarea",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-tooltip",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-tooltip",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-validate",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-link",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table",
+      "sourceExampleId": "templates-dialog--confirmation-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table",
+      "sourceExampleId": "templates-dialog--form-dialogs",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-table",
+      "sourceExampleId": "templates-dialog--responsive-dialog",
+      "type": "uses"
+    }
+  ],
   "since": "1.0.0",
   "sources": [],
   "status": "stable",

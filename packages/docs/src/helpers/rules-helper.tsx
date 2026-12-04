@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Markdown } from '@storybook/addon-docs/blocks';
+import type { ComponentRules } from '../../../metadata/src/config/types.js';
 import {
   type Component as ComponentHelperType,
   generateStoryDescription,
@@ -11,23 +12,6 @@ import '../../../components/src/components/divider/divider.js';
 import '../../../components/src/components/icon-button/icon-button.js';
 import '../../../components/src/components/spinner/spinner.js';
 import '../../../components/src/components/tooltip/tooltip.js';
-
-type UsageGuideline = {
-  content: string[];
-  id: string;
-  name: string;
-};
-
-type ComponentRules = {
-  accessibility?: string[];
-  component: string;
-  related?: {
-    components?: string[];
-    templates?: string[];
-  };
-  usageGuidelines?: UsageGuideline[];
-  useCases?: string[];
-};
 
 type RuleModule = { default?: ComponentRules };
 type RuleModuleLoader = () => Promise<RuleModule>;
@@ -232,6 +216,10 @@ export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) =
   const component = content.component.toLowerCase();
   const subPath = component === 'syn-chart' ? 'charts' : 'components';
   const storybookPath = `/?path=/docs/${subPath}-${component}--docs`;
+  const relatedComponents = [...new Set((content.related?.components ?? [])
+    .map(reference => (typeof reference === 'string' ? reference : reference.id).replace(/^component:/, '')))];
+  const relatedTemplates = [...new Set((content.related?.templates ?? [])
+    .map(reference => (typeof reference === 'string' ? reference : reference.id).replace(/^template:/, '')))];
 
   // Final output
   return (
@@ -304,11 +292,11 @@ export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) =
             </>
           )}
 
-          {content?.related?.components && content?.related?.components.length > 0 && (
+          {relatedComponents.length > 0 && (
             <>
               <Markdown>## Related components</Markdown>
               <ul>
-                {content.related.components.map((comp) => (
+                {relatedComponents.map((comp) => (
                   <li key={comp}>
                     <a className="syn-link" href={`/?path=/docs/components-${comp.toLowerCase()}-overview--docs`}>{comp}</a>
                   </li>
@@ -317,13 +305,13 @@ export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) =
             </>
           )}
 
-          {content?.related?.templates && content?.related?.templates.length > 0 && (
+          {relatedTemplates.length > 0 && (
             <>
               <Markdown>## Related templates</Markdown>
               <ul>
-                {content.related.templates.map((template) => (
+                {relatedTemplates.map((template) => (
                   <li key={template}>
-                    <a className="syn-link" href={`/?path=/docs/templates-${template.toLowerCase()}--docs`}>{template}</a>
+                    <a className="syn-link" href={`/?path=/docs/templates-${template.toLowerCase().replace(/\s+/g, '-')}--docs`}>{template}</a>
                   </li>
                 ))}
               </ul>

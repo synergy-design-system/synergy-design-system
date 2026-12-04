@@ -1,7 +1,9 @@
 import { createMetadataStore } from '../store.js';
+import { readLinksForEntity } from '../links.js';
 import {
   type LayerName,
   type MetadataEntity,
+  type MetadataLinks,
   type MetadataStoreOptions,
   type PublicRequestOptions,
   type PublicResponse,
@@ -24,10 +26,11 @@ export type StyleQueryOptions = PublicRequestOptions & {
 };
 
 /** Supported style data layer selector. */
-export type StyleDataLayer = 'examples';
+export type StyleDataLayer = 'examples' | 'rules';
 
 /** Options for retrieving style data payloads. */
 export type StyleDataQueryOptions = {
+  includeLinks?: boolean;
   layer?: StyleDataLayer;
 };
 
@@ -41,6 +44,8 @@ export type StyleTextLayerContent = {
 export type StyleDataPayload = {
   examples?: StyleTextLayerContent[];
   layer: LayerName;
+  links?: MetadataLinks;
+  rules?: StyleTextLayerContent[];
   style: string;
   warnings?: string[];
 };
@@ -226,6 +231,7 @@ export const getDataForStyle = async (
     includeLayerRefs: true,
     includeSources: false,
     layer: requestedLayer,
+    strictLayer: requestedLayer === 'rules',
   }, storeOptions);
 
   if (!metadata.data) {
@@ -249,8 +255,9 @@ export const getDataForStyle = async (
     .toSorted((a, b) => a.path.localeCompare(b.path));
 
   const data: StyleDataPayload = {
-    examples: textLayerContent,
+    ...(metadata.meta.resolvedLayer === 'rules' ? { rules: textLayerContent } : { examples: textLayerContent }),
     layer: metadata.meta.resolvedLayer,
+    ...(options.includeLinks ? { links: await readLinksForEntity(store, metadata.data) } : {}),
     style: metadata.data.id,
     warnings: metadata.meta.warnings,
   };

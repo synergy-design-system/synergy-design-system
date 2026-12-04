@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -14,7 +16,11 @@ export default {
       'syn-menu',
     ],
     templates: [
-      'AppShell',
+      ...templateExamples.appShellExamples,
+      ...templateExamples.breadcrumbMenuExamples,
+      templateExamples.footerWithinAppShellExample,
+      templateExamples.localizationExample,
+      ...templateExamples.tagGroupExamples,
     ],
   },
   usageGuidelines: [

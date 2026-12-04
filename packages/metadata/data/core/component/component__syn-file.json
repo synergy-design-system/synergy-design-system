@@ -212,7 +212,14 @@
           "syn-validate"
         ],
         "templates": [
-          "Forms"
+          {
+            "exampleId": "templates-forms--multiple-files-upload-form",
+            "id": "template:forms"
+          },
+          {
+            "exampleId": "templates-localization--dynamically-set-localizations",
+            "id": "template:localization"
+          }
         ]
       },
       "usageGuidelines": [
@@ -371,6 +378,24 @@
     {
       "id": "component:syn-icon",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-fieldset",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-validate",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-forms--multiple-files-upload-form",
+      "id": "template:forms",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-localization--dynamically-set-localizations",
+      "id": "template:localization",
+      "type": "usedIn"
     }
   ],
   "since": "2.5.0",

@@ -1,5 +1,13 @@
 ## Table With Alternating Rows
 
+### Directly used components
+
+`syn-button`, `syn-icon`
+
+### Directly used styles
+
+`syn-table`
+
 ```html
 <table class="syn-table--alternating">
   <thead>

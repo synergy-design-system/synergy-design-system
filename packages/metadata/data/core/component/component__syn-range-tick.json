@@ -103,9 +103,6 @@
       "related": {
         "components": [
           "syn-range"
-        ],
-        "templates": [
-          "Forms"
         ]
       },
       "usageGuidelines": [
@@ -225,7 +222,12 @@
   },
   "name": "syn-range-tick",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-range",
+      "type": "relates"
+    }
+  ],
   "since": "2.6.0",
   "sources": [
     "packages/angular/components/range-tick/range-tick.component.ts",

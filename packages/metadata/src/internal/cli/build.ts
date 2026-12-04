@@ -9,6 +9,7 @@
  * 5. Validate entities
  * 6. Enrich with configuration
  * 7. Run storybook scraper (generates examples files)
+ * 7b. Discover/enrich templates and link all entities
  * 8. Process and write layer assets (before core entities)
  * 9. Write core entities with layer data
  * 10. Write supporting artifacts (index, manifest)
@@ -33,6 +34,7 @@ import {
   aggregateEntities,
   buildIndex,
   enrichEntitiesWithConfig,
+  linkEntities,
   runSourcePipeline,
   validateEntities,
   validateManifestData,
@@ -76,18 +78,12 @@ async function main() {
 
     // Step 2: Load configuration (overrides, clustering, artifacts)
     ctx.logger?.info('Step 2: Loading configuration');
-    try {
-      ctx.config = await loadConfig(configDir);
-      ctx.logger?.info('Configuration loaded', {
-        artifactsCount: Object.keys(ctx.config.artifacts).length,
-        clusteringCount: ctx.config.clustering.size,
-        overridesCount: ctx.config.overrides.size,
-      });
-    } catch (configErr) {
-      ctx.logger?.warn('Failed to load configuration, proceeding without it', {
-        error: String(configErr),
-      });
-    }
+    ctx.config = await loadConfig(configDir);
+    ctx.logger?.info('Configuration loaded', {
+      artifactsCount: Object.keys(ctx.config.artifacts).length,
+      clusteringCount: ctx.config.clustering.size,
+      overridesCount: ctx.config.overrides.size,
+    });
 
     // Step 3: Run all source pipelines (collectors) in parallel
     ctx.logger?.info('Step 3: Running source pipelines');
@@ -227,16 +223,22 @@ async function main() {
       );
     }
 
+    ctx.logger?.info('Step 7b: Discovering templates and linking entities');
+    const templateEntities = enrichEntitiesWithConfig(await createTemplateEntities(outputDir), ctx);
+    const linked = await linkEntities([...enriched, ...templateEntities], outputDir, ctx, {
+      strictStorybook: runStorybookScraper,
+    });
+
     // Step 8: Process and write layer assets (before core entities)
     ctx.logger?.info('Step 8: Processing layer assets');
-    const layersResult = await writeLayerAssets(enriched, outputDir, repoRoot, ctx);
+    const layersResult = await writeLayerAssets(linked.entities, outputDir, repoRoot, ctx, linked.links);
     if (!layersResult.ok) {
       ctx.logger?.error('Writing layers failed', layersResult.error);
       process.exit(1);
     }
 
     // Merge layer data back into entities (using enriched entities to preserve override/cluster data)
-    const entitiesWithLayers: CoreEntity[] = enriched.map((entity) => {
+    const entitiesWithLayers: CoreEntity[] = linked.entities.map((entity) => {
       const layerData = layersResult.value[entity.id];
       if (!layerData) {
         return entity;
@@ -247,14 +249,6 @@ async function main() {
         layers: layerData,
       };
     });
-
-    // Generate template entities from discovered layer data
-    ctx.logger?.info('Step 8b: Generating template metadata');
-    const templateEntities = await createTemplateEntities(outputDir);
-    if (templateEntities.length > 0) {
-      ctx.logger?.info(`Generated ${templateEntities.length} template entities from layer data`);
-      entitiesWithLayers.push(...templateEntities);
-    }
 
     // Keep generated-only data in layers; do not persist it in core JSON.
     const entitiesForWrite: CoreEntity[] = entitiesWithLayers.map((entity) => {
@@ -370,8 +364,7 @@ async function main() {
     }
 
     // Step 10.5: Cleanup orphaned files
-    // Merge layer refs from template entities (created in Step 8b, after writeLayerAssets)
-    // into the layers map so cleanup doesn't treat their files as orphaned.
+    // Preserve existing layer references for entities without newly written assets.
     const allEntityLayers: EntityLayers = { ...layersResult.value };
     for (const entity of entitiesWithLayers) {
       if (entity.layers && !allEntityLayers[entity.id]) {

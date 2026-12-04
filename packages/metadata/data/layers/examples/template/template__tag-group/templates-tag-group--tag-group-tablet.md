@@ -1,5 +1,13 @@
 ## ↳ Tablet
 
+### Directly used components
+
+`syn-button`, `syn-details`, `syn-dropdown`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-tag-group`, `syn-tag`
+
+### Directly used styles
+
+`syn-heading`
+
 ```html
 <div>
   <form class="filter-form">

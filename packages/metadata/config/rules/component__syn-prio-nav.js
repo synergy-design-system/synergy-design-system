@@ -1,5 +1,7 @@
 // @ts-check
 
+import { appShellTopNavigationExamples } from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -15,6 +17,7 @@ export default {
       'syn-menu-item',
       'syn-header',
     ],
+    templates: appShellTopNavigationExamples,
   },
   usageGuidelines: [
     {

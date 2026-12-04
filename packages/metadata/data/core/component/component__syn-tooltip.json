@@ -162,7 +162,22 @@
       "component": "syn-tooltip",
       "related": {
         "templates": [
-          "tooltip"
+          {
+            "exampleId": "templates-dialog--form-dialogs",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-dialog--responsive-dialog",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-localization--dynamically-set-localizations",
+            "id": "template:localization"
+          },
+          {
+            "exampleId": "templates-tooltip--single-instance",
+            "id": "template:tooltip"
+          }
         ]
       },
       "usageGuidelines": [
@@ -305,6 +320,34 @@
     {
       "id": "component:syn-popup",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-icon-button",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-popup",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-dialog--form-dialogs",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-dialog--responsive-dialog",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-localization--dynamically-set-localizations",
+      "id": "template:localization",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-tooltip--single-instance",
+      "id": "template:tooltip",
+      "type": "usedIn"
     }
   ],
   "since": "1.21.0",

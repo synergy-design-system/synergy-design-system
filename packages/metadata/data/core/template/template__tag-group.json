@@ -24,7 +24,98 @@
   },
   "name": "Tag Group",
   "package": "docs",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-tag-group--tag-group-tablet",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-tag-group--tag-group",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-details",
+      "sourceExampleId": "templates-tag-group--tag-group-tablet",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-details",
+      "sourceExampleId": "templates-tag-group--tag-group",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-dropdown",
+      "sourceExampleId": "templates-tag-group--tag-group-tablet",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-dropdown",
+      "sourceExampleId": "templates-tag-group--tag-group",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-tag-group--tag-group-tablet",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-tag-group--tag-group",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu-item",
+      "sourceExampleId": "templates-tag-group--tag-group-tablet",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu-item",
+      "sourceExampleId": "templates-tag-group--tag-group",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu",
+      "sourceExampleId": "templates-tag-group--tag-group-tablet",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu",
+      "sourceExampleId": "templates-tag-group--tag-group",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-tag-group",
+      "sourceExampleId": "templates-tag-group--tag-group-tablet",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-tag-group",
+      "sourceExampleId": "templates-tag-group--tag-group",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-tag",
+      "sourceExampleId": "templates-tag-group--tag-group-tablet",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-tag",
+      "sourceExampleId": "templates-tag-group--tag-group",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-heading",
+      "sourceExampleId": "templates-tag-group--tag-group-tablet",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-heading",
+      "sourceExampleId": "templates-tag-group--tag-group",
+      "type": "uses"
+    }
+  ],
   "since": "1.0.0",
   "sources": [],
   "status": "stable",

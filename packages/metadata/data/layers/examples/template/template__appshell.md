@@ -2,6 +2,14 @@
 
 The side navigation opens when the user clicks on the burger menu. As the side navigation opens, a transparent mask fades in and the navigation overlaps the content area. To close the navigation, the user must either click on the close icon or anywhere on the content area to the right of the side navigation.
 
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-side-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
+
 ```html
 <!-- .synergy-demo-application -->
 <div class="synergy-demo-application" id="appshell-side-navigation">
@@ -287,6 +295,14 @@ The side navigation opens when the user clicks on the burger menu. As the side n
 ## Side Navigation Shrinking Content
 
 The side navigation opens when the user clicks on the burger menu. As the side navigation opens, the content area shrinks. To close the navigation, the user must click on the close icon.
+
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-side-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
 
 ```html
 <!-- .synergy-demo-application -->
@@ -625,6 +641,14 @@ The side navigation opens when the user clicks on the burger menu. As the side n
 
 The navigation opens when the user hovers over it. As the navigation opens, it overlaps the content area. To close the navigation, the user simply hovers outside of it.
 
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-side-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
+
 ```html
 <!-- .synergy-demo-application -->
 <div class="synergy-demo-application" id="appshell-rail-desktop">
@@ -924,6 +948,14 @@ The navigation opens when the user hovers over it. As the navigation opens, it o
 ## ↳ Tablet
 
 The navigation opens when the user touches it. As the side navigation opens, a transparent mask fades in and the navigation overlaps the content area. To close the navigation, the user must touch anywhere on the content area to the right of the side navigation.
+
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-side-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
 
 ```html
 <!-- .synergy-demo-application -->
@@ -1225,6 +1257,14 @@ The navigation opens when the user touches it. As the side navigation opens, a t
 
 General BehaviourThe navigation maintains its compact width until the user clicks the “show sidebar” icon at the bottom. When the navigation expands, it shifts the content area. To reduce the navigation's width, the user simply clicks “Hide sidebar” again.
 
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-side-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
+
 ```html
 <!-- .synergy-demo-application -->
 <div class="synergy-demo-application" id="appshell-sticky-desktop">
@@ -1515,6 +1555,14 @@ General BehaviourThe navigation maintains its compact width until the user click
 ## ↳ Tablet
 
 General BehaviourThe navigation maintains its compact width until the user clicks the “show sidebar” icon at the bottom. When the navigation expands, it shifts the content area. To reduce the navigation's width, the user simply clicks “Hide sidebar” again.
+
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-side-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
 
 ```html
 <!-- .synergy-demo-application -->
@@ -1807,6 +1855,14 @@ General BehaviourThe navigation maintains its compact width until the user click
 
 The top navigation can be combined with a light grey background.This variant is suitable, for example, in combination with cards to achieve a dashboard look and feel.
 
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-prio-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
+
 ```html
 <!-- .synergy-demo-application -->
 <div class="synergy-demo-application" id="appshell-top-navigation">
@@ -2067,6 +2123,14 @@ The top navigation can be combined with a light grey background.This variant is 
 ## Alternative Background
 
 Additionally the top navigation can be combined with an alternative background.
+
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-prio-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
 
 ```html
 <!-- .synergy-demo-application -->

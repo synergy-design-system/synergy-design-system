@@ -38,7 +38,6 @@ Tabs are used inside [tab groups](/components/tab-group) to represent and activa
 - Use disabled tabs only when users are informed why content is unavailable, and avoid disabling tabs that are required to complete core tasks.
 - When tabs are closable, ensure closing a tab moves focus predictably to the next logical tab and keeps users oriented in the updated set.
 
-## Related Components
+## Related components
 
-- syn-tab-group
-- syn-tab-panel
+`syn-tab-group`, `syn-tab-panel`

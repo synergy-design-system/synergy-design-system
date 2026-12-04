@@ -21,24 +21,42 @@ Flexible button / link component that can be used to quickly build navigations.
 - Don't use icons alone unless they are universally understood.
 - Use icons and labels together to enhance comprehension.
 
-### Spacing
-
-- Use indented for nested navigation items in vertical desktop or mobile viewports and in horizontal mobile menus.
-
 ### Text Styles and Descriptions
 
 - Be consistent in the use of descriptions: Include them for all items at the same level and keep them similar in length.
+
+### Nested Navigation and Overview Routes
+
+- Do not combine href with a populated children slot on the same syn-nav-item. Children take precedence: the item uses accordion behavior and ignores href. Keep the parent as an expandable section without href.
+- If the section also needs a landing page, add a child syn-nav-item labelled Overview with href pointing to the application section/index route, and omit href on the parent. The application must provide that route; navigation components do not create it.
+- Preserve hierarchy by assigning child syn-nav-item elements to slot="children", directly or inside a nav element assigned to that slot. Do not flatten nested navigation to work around the parent-link restriction.
+
+### Spacing
+
+- Nested children receive automatic --indentation values, capped at 2. Preserve this behavior instead of inventing margins or flattening the hierarchy. The spacing hook is --indentation-stepping, whose default uses --syn-spacing-x-large; there is no indented attribute.
 
 ## Accessibility
 
 - Provide a logical tab order that follows the visual sequence of navigation items and their different levels.
 - Use aria-current="page" or aria-current="location" on the active navigation item to communicate the user's current location.
 
-## Related Components
+## Used in templates
 
-- syn-side-nav
-- syn-prio-nav
+### Appshell
 
-## Related Templates
+- Alternative Background
+- Rail Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--rail-navigation-mobile`)
+- Side Navigation Shrinking Content
+- Side Navigation
+- Sticky Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--sticky-navigation-mobile`)
+- Top Navigation
 
-- AppShell
+### Footer
+
+- Footer Within Appshell
+
+## Related components
+
+`syn-header`, `syn-prio-nav`, `syn-side-nav`

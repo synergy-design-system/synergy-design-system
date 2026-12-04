@@ -24,7 +24,88 @@
   },
   "name": "Forms",
   "package": "docs",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-forms--contact-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-button",
+      "sourceExampleId": "templates-forms--multiple-files-upload-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-checkbox-group",
+      "sourceExampleId": "templates-forms--contact-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-checkbox",
+      "sourceExampleId": "templates-forms--contact-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-combobox",
+      "sourceExampleId": "templates-forms--contact-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-divider",
+      "sourceExampleId": "templates-forms--multiple-files-upload-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-fieldset",
+      "sourceExampleId": "templates-forms--contact-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-file",
+      "sourceExampleId": "templates-forms--multiple-files-upload-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon-button",
+      "sourceExampleId": "templates-forms--multiple-files-upload-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-input",
+      "sourceExampleId": "templates-forms--contact-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-option",
+      "sourceExampleId": "templates-forms--contact-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-select",
+      "sourceExampleId": "templates-forms--contact-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-spinner",
+      "sourceExampleId": "templates-forms--multiple-files-upload-form",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-textarea",
+      "sourceExampleId": "templates-forms--contact-form",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-heading",
+      "sourceExampleId": "templates-forms--contact-form",
+      "type": "uses"
+    },
+    {
+      "id": "style:syn-heading",
+      "sourceExampleId": "templates-forms--multiple-files-upload-form",
+      "type": "uses"
+    }
+  ],
   "since": "1.0.0",
   "sources": [],
   "status": "stable",

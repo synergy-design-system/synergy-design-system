@@ -34,8 +34,36 @@ Icons buttons are simple, icon-only buttons that can be used for actions and in 
 - Ensure focus styles remain visible in all variants and states.
 - Avoid using icon buttons for destructive actions without clear context or confirmation.
 
-## Related Components
+## Used in templates
 
-- syn-icon
-- syn-button
-- syn-tooltip
+### Appshell
+
+- Alternative Background
+- Rail Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--rail-navigation-mobile`)
+- Side Navigation Shrinking Content
+- Side Navigation
+- Sticky Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--sticky-navigation-mobile`)
+- Top Navigation
+
+### Breadcrumb
+
+- Breadcrumb Responsive
+- Breadcrumb Truncated
+
+### Footer
+
+- Footer Within Appshell
+
+### Forms
+
+- Multiple Files Upload Form
+
+### Localization
+
+- Dynamically Set Localizations
+
+## Related components
+
+`syn-button`, `syn-icon`, `syn-tooltip`

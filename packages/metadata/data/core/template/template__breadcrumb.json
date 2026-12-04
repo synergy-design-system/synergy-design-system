@@ -28,7 +28,103 @@
   },
   "name": "Breadcrumb",
   "package": "docs",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-breadcrumb-item",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-breadcrumb-item",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-short",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-breadcrumb-item",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-breadcrumb",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-breadcrumb",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-short",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-breadcrumb",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-dropdown",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-dropdown",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-short",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon-button",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon-button",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-short",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu-item",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu-item",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    }
+  ],
   "since": "1.0.0",
   "sources": [],
   "status": "stable",

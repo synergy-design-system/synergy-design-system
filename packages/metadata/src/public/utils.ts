@@ -1,4 +1,5 @@
 import { encodeEntityIdForPath } from '../internal/core/entity-paths.js';
+import { type ExampleEntry, parseExampleIndex } from '../internal/core/example-index.js';
 import type {
   LayerName,
   MetadataEntity,
@@ -11,6 +12,21 @@ import type {
 export type LayerFileContent = {
   content: string;
   ref: MetadataLayerRef;
+};
+
+export const readExampleIndex = async (
+  store: MetadataStore,
+  aggregate: MetadataLayerRef,
+): Promise<ExampleEntry[] | undefined> => {
+  const directory = aggregate.path.replaceAll('\\', '/').slice(0, -3);
+  let raw: string;
+  try {
+    raw = await store.readLayerFile({ layer: 'examples', path: `${directory}/index.json` });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
+    throw error;
+  }
+  return parseExampleIndex(raw, directory);
 };
 
 /** Matching configuration for user-input-to-entity lookup helpers. */

@@ -186,6 +186,14 @@
     {
       "id": "component:syn-icon-button",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-tab-group",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-tab-panel",
+      "type": "relates"
     }
   ],
   "since": "2.1.0",

@@ -117,7 +117,18 @@
           "syn-textarea"
         ],
         "templates": [
-          "Forms"
+          {
+            "exampleId": "templates-forms--contact-form",
+            "id": "template:forms"
+          },
+          {
+            "exampleId": "templates-dialog--form-dialogs",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-dialog--responsive-dialog",
+            "id": "template:dialog"
+          }
         ]
       },
       "usageGuidelines": [
@@ -254,7 +265,75 @@
   },
   "name": "syn-fieldset",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-button",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-checkbox-group",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-checkbox",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-combobox",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-dropdown",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-file",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-input",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-radio-group",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-radio",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-range",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-select",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-switch",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-textarea",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-dialog--form-dialogs",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-dialog--responsive-dialog",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-forms--contact-form",
+      "id": "template:forms",
+      "type": "usedIn"
+    }
+  ],
   "since": "3.18.0",
   "sources": [
     "packages/angular/components/fieldset/fieldset.component.ts",

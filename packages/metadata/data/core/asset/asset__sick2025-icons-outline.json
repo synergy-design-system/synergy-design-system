@@ -152184,6 +152184,17 @@
         ]
       }
     },
+    "recommendations": [
+      {
+        "description": "Indicates that an item will be deleted.",
+        "icon": "delete",
+        "reason": "Provisional recommendation; expert review is pending.",
+        "terms": [
+          "delete",
+          "remove"
+        ]
+      }
+    ],
     "theme": "sick2025",
     "variant": "outline"
   },

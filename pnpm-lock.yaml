@@ -1084,6 +1084,9 @@ importers:
 
   packages/metadata:
     devDependencies:
+      '@synergy-design-system/assets':
+        specifier: workspace:*
+        version: link:../assets
       '@synergy-design-system/components':
         specifier: workspace:*
         version: link:../components
@@ -1091,7 +1094,7 @@ importers:
         specifier: workspace:*
         version: link:../docs
       '@synergy-design-system/eslint-config-syn':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../_private/eslint-config-syn
       '@synergy-design-system/fonts':
         specifier: workspace:*
@@ -1100,7 +1103,7 @@ importers:
         specifier: workspace:*
         version: link:../styles
       '@synergy-design-system/tokens':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../tokens
       '@types/node':
         specifier: ^26.6.6

@@ -701,11 +701,16 @@ If `component-info`, `intent-component-guide`, or `intent-component-validate` re
 
 **Description:** Find Synergy icons by icon set and optional name or tag filters. Returns matching icons grouped by category; use `asset-list` to discover icon set IDs.
 
+Set `includeRecommendations: true` to receive a separate content entry containing recommendations matching exact, case-insensitive filter phrases, including alternative terms.
+Each recommendation includes its intent description, icon, search terms and optional reason. Without a filter the entry includes all 2025 recommendations.
+Recommendations are independent of `limit`; legacy icon sets return an empty list. Reasons may identify provisional recommendations.
+
 **Example prompts:**
 
 - "Show me icons with add in the name"
 - "Find icons for close and cancel"
 - "List 10 icons from the current icon set"
+- "Which icon does Synergy recommend for delete actions?"
 
 ### 6. `token-info`
 

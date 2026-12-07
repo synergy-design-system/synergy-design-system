@@ -234,6 +234,14 @@ export type SetupCustom = {
 // Asset custom types
 // ---------------------------------------------------------------------------
 
+/** A curated icon recommendation for an intent and its search terms. */
+export type IconRecommendation = {
+  description: string;
+  icon: string;
+  reason?: string;
+  terms: string[];
+};
+
 /** Metadata for one icon inside an icon-set asset. */
 export type AssetIconData = {
   categories?: string[];
@@ -245,6 +253,7 @@ export type AssetIconSetCustom = {
   exportName: string;
   iconCount: number;
   icons: Record<string, AssetIconData>;
+  recommendations?: IconRecommendation[];
   theme: string;
   variant: string;
 };
@@ -274,6 +283,7 @@ export type AssetCustom = {
   files?: string[];
   iconCount?: number;
   icons?: Record<string, AssetIconData>;
+  recommendations?: IconRecommendation[];
   theme?: string;
   variant?: string;
 };

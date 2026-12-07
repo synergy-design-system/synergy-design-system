@@ -174,6 +174,19 @@ Use `links.styles` for CSS utilities such as `syn-link` and `syn-link-list`, not
 templates using those utilities. Template-specific layout classes are documented
 in guidance rather than represented as nonexistent style entities.
 
+### Icon handling
+
+The SICK 2025 icon-set entities expose curated recommendations in
+`custom.recommendations`. Use `getAssetMetadata` to read them; the public
+`IconRecommendation` type describes their shape. Each entry contains an intent
+description, an icon, search terms and an optional reason. Use
+`createIconRecommendationLookup` to index the entries by exact search term.
+The authored recommendations are type-checked against the assets package's 2025
+outline icon keys and validated during the metadata build.
+Filled and outline entities include only recommendations available in that variant.
+Recommendations marked provisional are awaiting expert review.
+
+
 ### Build modes
 
 From the repository root:

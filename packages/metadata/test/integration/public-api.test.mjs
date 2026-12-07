@@ -623,6 +623,17 @@ describe('public metadata api', () => {
     assert.strictEqual(byUppercaseShortIdResponse.errors, undefined);
     assert.strictEqual(byUppercaseShortIdResponse.data?.id, 'asset:sick2025-icons-fill');
 
+    const { default: recommendations } = await import('../../config/icon-recommendations.js');
+    const outline = await getAssetMetadata('sick2025-icons-outline');
+    const filled = await getAssetMetadata('sick2025-icons-fill');
+    const legacy = await getAssetMetadata('sick2018-icons');
+    assert.deepStrictEqual(outline.data.custom.recommendations, recommendations);
+    assert.deepStrictEqual(
+      filled.data.custom.recommendations,
+      recommendations.filter(value => value.icon in filled.data.custom.icons),
+    );
+    assert.strictEqual(legacy.data.custom.recommendations, undefined);
+
     // Not found
     const notFoundResponse = await getAssetMetadata('this-does-not-exist');
     assert.strictEqual(notFoundResponse.data, null);

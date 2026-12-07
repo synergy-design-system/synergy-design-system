@@ -9,6 +9,10 @@
 
 import { access, readFile, readdir } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { z } from 'zod';
+import { createIconRecommendationLookup } from '../../../public/icon-recommendations.js';
+import { type IconRecommendation } from '../../../public/types.js';
 import { type Context } from '../../core/context.js';
 import { type CollectError, createCollectError } from '../../core/errors.js';
 import { type Result, ok } from '../../core/result.js';
@@ -35,6 +39,7 @@ export interface AssetsRaw {
   materialMetadataSourcePath?: string;
   packageName: string;
   packageVersion: string;
+  recommendations: IconRecommendation[];
   setupSources: string[];
   sick2018IconNames: string[];
   sick2018JsSourcePath: string;
@@ -163,6 +168,23 @@ export const collect = async (
     const sick2025FillIconNames = sick2025FillIconFiles.map(stripFillSuffix);
     const sick2025OutlineIconNames = sick2025OutlineIconFiles.map(stripSvgExtension);
 
+    const recommendationsPath = join(ctx.workspaceRoot, 'config', 'icon-recommendations.js');
+    const recommendationsModule: unknown = await import(pathToFileURL(recommendationsPath).href);
+    const { default: rawRecommendations } = z.object({
+      default: z.array(z.object({
+        description: z.string().trim().min(1),
+        icon: z.string().min(1),
+        reason: z.string().trim().min(1).optional(),
+        terms: z.array(z.string()).min(1),
+      }).strict()),
+    }).parse(recommendationsModule);
+    createIconRecommendationLookup(rawRecommendations);
+    for (const recommendation of rawRecommendations) {
+      if (!sick2025OutlineIconNames.includes(recommendation.icon)) {
+        throw new Error(`Recommended icon "${recommendation.icon}" for "${recommendation.terms[0]}" is not a 2025 outline icon.`);
+      }
+    }
+
     const sick2018JsSourcePath = relative(repoRoot, join(srcRoot, 'sick2018', 'js', 'index.ts'));
     const sick2025FillJsSourcePath = relative(repoRoot, join(srcRoot, 'sick2025', 'js', 'filled.ts'));
     const sick2025OutlineJsSourcePath = relative(repoRoot, join(srcRoot, 'sick2025', 'js', 'outline.ts'));
@@ -181,6 +203,7 @@ export const collect = async (
       materialMetadataSourcePath,
       packageName: packageJson.name ?? '@synergy-design-system/assets',
       packageVersion: packageJson.version ?? 'unknown',
+      recommendations: rawRecommendations,
       setupSources,
       sick2018IconNames,
       sick2018JsSourcePath,

@@ -2,6 +2,8 @@
 
 This directory contains configuration files that augment the generated metadata with custom groupings, overrides, and external data sources.
 
+`icon-recommendations.js` lists curated intents with descriptions, SICK 2025 outline icon names, optional reasons, and one or more search terms. Terms must be lowercase, trimmed, nonempty and unique across recommendations; the first term labels the entry. The metadata build validates these terms and icon availability, then includes recommendations for each available 2025 variant. Storybook reads the same configuration. Mark recommendations awaiting expert review as provisional.
+
 ## Structure
 
 ```

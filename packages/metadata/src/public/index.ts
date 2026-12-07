@@ -15,6 +15,7 @@ import {
 export { clearMetadataStoreCache, createMetadataStore, getMetadataInfo } from './store.js';
 export { generateSkillBundle } from './skills/index.js';
 export { getSynergyLogo } from './branding.js';
+export { createIconRecommendationLookup } from './icon-recommendations.js';
 export type { SkillBundleOptions, SkillName } from './skills/index.js';
 export { getAssetMetadata, listAssets, searchIcons } from './domains/assets.js';
 export { getIntentPolicyDocument, getIntentPolicyDocuments } from './domains/intent-policy-document.js';
@@ -136,6 +137,7 @@ export type {
   FontEntity,
   FrameworkProfile,
   IconFilterMode,
+  IconRecommendation,
   IconSearchQuery,
   IconSearchResult,
   LayerName,

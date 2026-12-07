@@ -1,6 +1,7 @@
 // @ts-check
 
 import * as templateExamples from '../template-examples.js';
+import { creatingApplicationShells } from '../application-shell-guideline.js';
 
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
@@ -21,6 +22,7 @@ export default {
     ],
   },
   usageGuidelines: [
+    creatingApplicationShells,
     {
       content: [
         'Build nested sections using the children slot of each parent syn-nav-item, not a children slot or href on syn-side-nav. Keep the parent as an expandable section without href; syn-nav-item ignores href when its children slot is populated.',

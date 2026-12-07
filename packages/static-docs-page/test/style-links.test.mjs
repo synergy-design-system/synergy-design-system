@@ -106,6 +106,15 @@ describe('HTML style discovery', () => {
           assert.match(componentHTML, /Nested Navigation/);
           assert.match(componentHTML, /Overview/);
         }
+        for (const component of ['syn-header', 'syn-side-nav', 'syn-prio-nav', 'syn-nav-item']) {
+          const componentRules = await readFile(path.join(metadataDir, `layers/rules/component/component__${component}.md`), 'utf8');
+          const componentAI = await readFile(path.join(outputDir, 'component', component, 'ai.md'), 'utf8');
+          assert.ok(componentAI.includes(componentRules.trimEnd()));
+          const componentHTML = await readFile(path.join(outputDir, 'component', component, 'index.html'), 'utf8');
+          assert.match(componentHTML, /Creating Application Shells/);
+          assert.match(componentAI, /consult the AppShell templates before assembling individual components/);
+          assert.match(componentAI, /template-list, template-list-examples and template-info/);
+        }
         for (const style of ['syn-heading', 'syn-link', 'syn-link-list', 'syn-table', 'syn-table-cell']) {
           const styleRules = await readFile(path.join(metadataDir, `layers/rules/style/style__${style}.md`), 'utf8');
           const styleAI = await readFile(path.join(outputDir, 'style', style, 'ai.md'), 'utf8');

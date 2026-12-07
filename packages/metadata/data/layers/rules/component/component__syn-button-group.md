@@ -43,6 +43,12 @@ Button groups can be used to group related buttons into sections.
 - Button states (focus, hover, active) are automatically managed by the component.
 - The component handles size and variant propagation to all child buttons.
 
+### Grouping buttons in table cells
+
+- Avoid using syn-button-group solely for aligning buttons within table cells.
+- Use separate syn-button elements with appropriate variants and sizes for independent row actions.
+- Ensure each button has an accessible name, especially for icon-only buttons.
+
 ## Accessibility
 
 - Always provide a label property for accessibility and screen readers.

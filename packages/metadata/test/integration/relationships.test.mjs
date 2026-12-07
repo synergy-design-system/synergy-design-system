@@ -526,6 +526,26 @@ describe('form validation composition', () => {
 });
 
 describe('navigation composition guidance', () => {
+  it('exposes shared template-first shell guidance with resolvable AppShell examples', async () => {
+    const sections = [];
+    for (const component of ['syn-header', 'syn-side-nav', 'syn-prio-nav', 'syn-nav-item']) {
+      const response = await getDataForComponent(component, { includeLinks: true, layer: 'rules' });
+      assert.equal(response.errors, undefined, component);
+      const content = response.data.rules.map(entry => entry.content).join('\n');
+      const section = content.match(/### Creating Application Shells\n([\s\S]*?)(?=\n### |\n## |$)/)?.[1];
+      assert.ok(section, component);
+      assert.match(section, /consult the AppShell templates before assembling individual components/);
+      assert.match(section, /template-list, template-list-examples and template-info/);
+      assert.match(section, /returned template name and example ID/);
+      assert.match(section, /wrapper structure, layout CSS, header\/navigation slot placements and connector handling/);
+      assert.match(section, /connectSideNavigation/);
+      assert.match(section, /application-owned routing/);
+      assert.ok(response.data.links.templates.some(link => link.id === 'template:appshell' && link.exampleId), component);
+      sections.push(section);
+    }
+    assert.equal(new Set(sections).size, 1);
+  });
+
   it('exposes parent-link precedence, an Overview alternative and supported indentation', async () => {
     const item = await getDataForComponent('syn-nav-item', { layer: 'rules' });
     const navigation = await getDataForComponent('syn-side-nav', { layer: 'rules' });

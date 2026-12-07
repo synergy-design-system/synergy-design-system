@@ -131,3 +131,13 @@ it('groups inverse template usage and excludes overview pages from scraping', as
   assert.equal(await page.getByRole('heading', { name: /Usage guidelines$/, level: 2 }).count(), 1);
   assert.equal(await page.locator('h3 a[href="/?path=/docs/templates-forms-overview--docs"]').count(), 1);
 });
+
+it('renders shared application-shell guidance on each participating component overview', async () => {
+  const { creatingApplicationShells } = await import('../../config/application-shell-guideline.js');
+  for (const component of ['syn-header', 'syn-side-nav', 'syn-prio-nav', 'syn-nav-item']) {
+    await openOverview(`components-${component}-overview--docs`);
+    assert.equal(await page.getByRole('heading', { name: /Creating Application Shells$/, level: 3 }).count(), 1);
+    const content = await page.locator('.rules-helper-content').innerText();
+    for (const text of creatingApplicationShells.content) assert.ok(content.includes(text), component);
+  }
+});

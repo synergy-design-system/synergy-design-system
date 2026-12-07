@@ -78,6 +78,25 @@ describe('component-info tool', () => {
     }
   });
 
+  it('directs shell components to AppShell examples and retains composition requirements', async () => {
+    const sections = await Promise.all(['syn-header', 'syn-side-nav', 'syn-prio-nav', 'syn-nav-item'].map(async (component) => {
+      const response = toToolResponse(await session.client.callTool({
+        arguments: { component, layer: 'rules' },
+        name: 'component-info',
+      }));
+      const content = response.content.map(entry => entry.text).join('\n');
+      const section = content.match(/### Creating Application Shells\n([\s\S]*?)(?=\n### |\n## |$)/)?.[1];
+      assert.ok(section, component);
+      assert.match(section, /template-list, template-list-examples and template-info/);
+      assert.match(section, /composition baseline, not just visual inspiration/);
+      assert.match(section, /wrapper structure, layout CSS/);
+      assert.match(section, /connectSideNavigation/);
+      assert.match(section, /burger-menu handling when no side navigation is present/);
+      return section;
+    }));
+    assert.equal(new Set(sections).size, 1);
+  });
+
   it('returns framework-specific rules when framework is provided', async () => {
     const response = await session.client.callTool({
       arguments: {

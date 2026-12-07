@@ -1,6 +1,7 @@
 // @ts-check
 
 import { appShellTopNavigationExamples } from '../template-examples.js';
+import { creatingApplicationShells } from '../application-shell-guideline.js';
 
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
@@ -20,6 +21,7 @@ export default {
     templates: appShellTopNavigationExamples,
   },
   usageGuidelines: [
+    creatingApplicationShells,
     {
       content: [
         'Place the most important destinations first so they stay visible longer.',

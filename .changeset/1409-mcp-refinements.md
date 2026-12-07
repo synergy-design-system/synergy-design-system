@@ -18,3 +18,5 @@ Allow clean metadata builds without scraping: retain available Storybook relatio
 Document loading-screen startup placement in the initial HTML document, independent of framework rendering, and the application-owned handoff once the initial UI is ready. Forward this guidance through the existing template rules consumers.
 
 Add initial usage, accessibility and integration guidance for all remaining templates: breadcrumbs, dialogs, footers, forms, localization, tables, tag groups and singleton tooltips. Distinguish example behavior from application-owned routing, persistence, uploads and filtering, and document standalone table actions and the singleton tooltip's hover-only limitation.
+
+Share Creating Application Shells guidance across header, side-nav, prio-nav and nav-item rules. Direct consumers to documented AppShell variants before assembling layouts and preserve template wrappers, CSS, slot composition and header/navigation connector behavior.

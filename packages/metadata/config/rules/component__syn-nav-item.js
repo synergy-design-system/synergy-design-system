@@ -1,6 +1,7 @@
 // @ts-check
 
 import * as templateExamples from '../template-examples.js';
+import { creatingApplicationShells } from '../application-shell-guideline.js';
 
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
@@ -20,6 +21,7 @@ export default {
     ],
   },
   usageGuidelines: [
+    creatingApplicationShells,
     {
       content: [
         'Use with background options of white, neutral-100, and primary-100.',

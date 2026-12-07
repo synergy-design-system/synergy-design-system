@@ -87,6 +87,14 @@ Naming convention:
 
 ### Direct template usage and precise relationships
 
+Shared application-shell guidance is authored once in
+`application-shell-guideline.js` and included in the header, side-nav, prio-nav
+and nav-item rule files. It directs consumers to the AppShell examples before
+assembling a layout and explains which wrappers, CSS and connector behavior to
+preserve. Keep shared guideline modules outside `rules/`, where every JavaScript
+file must declare a complete entity rule. Component-specific guidance and direct
+usage relationships remain in the entity rule files.
+
 Component and style rules declare the templates that directly use them through
 `related.templates`. These entries mean verified `usedIn`, not recommendations.
 The linker automatically generates the inverse `uses` relationships on templates,

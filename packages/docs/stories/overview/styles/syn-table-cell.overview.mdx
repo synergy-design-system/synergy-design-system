@@ -1,0 +1,9 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { RulesHelper } from '../../../src/helpers/rules-helper.tsx';
+import * as Stories from '../../styles/table-cell.stories.ts';
+
+<Meta title="Styles/syn-table-cell/Overview" tags={['Rules', 'A11y']} />
+
+<RulesHelper forItem="style:syn-table-cell" description={Stories.default.parameters.docs.description.component}>
+  <Canvas of={Stories.Default} />
+</RulesHelper>

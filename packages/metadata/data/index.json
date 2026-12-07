@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-04T13:28:19.469Z",
+  "builtAt": "2026-12-07T07:28:38.709Z",
   "entities": [
     {
       "corePath": "data/core/asset/asset__sick2018-icons.json",
@@ -1587,7 +1587,8 @@
       "id": "template:breadcrumb",
       "kind": "template",
       "layers": {
-        "examples": 5
+        "examples": 5,
+        "rules": 1
       },
       "name": "Breadcrumb",
       "search": [
@@ -1601,7 +1602,8 @@
       "id": "template:dialog",
       "kind": "template",
       "layers": {
-        "examples": 5
+        "examples": 5,
+        "rules": 1
       },
       "name": "Dialog",
       "search": [
@@ -1615,7 +1617,8 @@
       "id": "template:footer",
       "kind": "template",
       "layers": {
-        "examples": 4
+        "examples": 4,
+        "rules": 1
       },
       "name": "Footer",
       "search": [
@@ -1629,7 +1632,8 @@
       "id": "template:forms",
       "kind": "template",
       "layers": {
-        "examples": 4
+        "examples": 4,
+        "rules": 1
       },
       "name": "Forms",
       "search": [
@@ -1643,7 +1647,8 @@
       "id": "template:loading-screen",
       "kind": "template",
       "layers": {
-        "examples": 4
+        "examples": 4,
+        "rules": 1
       },
       "name": "Loading Screen",
       "search": [
@@ -1657,7 +1662,8 @@
       "id": "template:localization",
       "kind": "template",
       "layers": {
-        "examples": 3
+        "examples": 3,
+        "rules": 1
       },
       "name": "Localization",
       "search": [
@@ -1671,7 +1677,8 @@
       "id": "template:table",
       "kind": "template",
       "layers": {
-        "examples": 9
+        "examples": 9,
+        "rules": 1
       },
       "name": "Table",
       "search": [
@@ -1685,7 +1692,8 @@
       "id": "template:tag-group",
       "kind": "template",
       "layers": {
-        "examples": 4
+        "examples": 4,
+        "rules": 1
       },
       "name": "Tag Group",
       "search": [
@@ -1699,7 +1707,8 @@
       "id": "template:tooltip",
       "kind": "template",
       "layers": {
-        "examples": 3
+        "examples": 3,
+        "rules": 1
       },
       "name": "Tooltip",
       "search": [

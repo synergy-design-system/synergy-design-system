@@ -138,6 +138,15 @@ export default {
 };
 ```
 
+All currently documented templates have initial authored guidance. Keep it
+grounded in the canonical stories and shared helpers: distinguish demonstrated
+composition from application-owned routing, persistence, uploads, filtering and
+initialization. Document limitations such as the singleton tooltip's hover-only
+interaction instead of assuming the template implements every component feature.
+Template `related.components` and `related.styles` declare direct use, not
+suggested additions; do not add a recommended control there unless the template
+actually uses it. Explain optional composition changes in usage guidelines.
+
 Legacy related-component/template strings remain supported for compatibility,
 including display names such as `"Forms"` or `"Tag Group"`. They identify an
 entire entity, not a particular example. The repository's template usage mappings

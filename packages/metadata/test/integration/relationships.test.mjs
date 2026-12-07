@@ -549,6 +549,38 @@ describe('navigation composition guidance', () => {
 });
 
 describe('documented template composition', () => {
+  it('exposes starter integration constraints without inventing direct-use dependencies', async () => {
+    const guidance = {
+      breadcrumb: /container-type: inline-size wrapper/,
+      dialog: /does not persist changes to a server/,
+      footer: /not a syn-footer custom element/,
+      forms: /syn-checkbox-group does not provide a required attribute/,
+      localization: /Listing a locale in a menu does not load its translations/,
+      table: /Do not wrap them in syn-button-group/,
+      'tag-group': /does not filter a result set automatically/,
+      tooltip: /only handles pointer hover/,
+    };
+    for (const [name, expected] of Object.entries(guidance)) {
+      const response = await getDataForTemplate(name, { layer: 'rules' });
+      assert.equal(response.errors, undefined, name);
+      const content = response.data.rules.map(entry => entry.content).join('\n');
+      assert.match(content, expected, name);
+      assert.match(content, /## Accessibility/, name);
+    }
+  });
+
+  it('exposes initial HTML startup guidance for the loading-screen template', async () => {
+    const response = await getDataForTemplate('loading-screen', { layer: 'rules' });
+    assert.equal(response.errors, undefined);
+    const rules = response.data.rules.map(entry => entry.content).join('\n');
+    assert.match(rules, /### Initial HTML Startup Screen/);
+    assert.match(rules, /starting HTML document.*before the framework application boots/);
+    assert.match(rules, /Do not require framework rendering, JavaScript bundle execution or Synergy custom-element registration/);
+    assert.match(rules, /framework component may be too late/);
+    assert.match(rules, /application must perform this handoff/);
+    assert.match(rules, /later data fetching or route transitions/);
+  });
+
   it('scopes form fields and script-created upload controls to their actual examples', async () => {
     const store = createMetadataStore();
     const template = await store.getEntity('template:forms');

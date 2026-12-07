@@ -14,3 +14,7 @@ Link required-capable form controls to `syn-validate` and centralize required-fi
 Clarify nested navigation in nav-item and side-nav rules: children override a parent href, so use an expandable parent and an application-owned Overview child route when a section also needs a destination. Preserve real child slots and automatic indentation; replace nonexistent `indented` attribute guidance with the supported CSS hooks.
 
 Allow clean metadata builds without scraping: retain available Storybook relationships and warn when unavailable template/example references are omitted. Keep core references strict in every build and require all Storybook references during full scraping builds.
+
+Document loading-screen startup placement in the initial HTML document, independent of framework rendering, and the application-owned handoff once the initial UI is ready. Forward this guidance through the existing template rules consumers.
+
+Add initial usage, accessibility and integration guidance for all remaining templates: breadcrumbs, dialogs, footers, forms, localization, tables, tag groups and singleton tooltips. Distinguish example behavior from application-owned routing, persistence, uploads and filtering, and document standalone table actions and the singleton tooltip's hover-only limitation.

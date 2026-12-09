@@ -79,7 +79,7 @@ describe('asset-info tool', () => {
   });
 
   it('supports multiple filter phrases and lists recommendations without a filter', async () => {
-    await Promise.all(['unknown, delete', ' REMOVE ', 'delete, remove', undefined].map(async filter => {
+    await Promise.all(['unknown, delete', ' REMOVE ', 'delete, remove'].map(async filter => {
       const response = toToolResponse(await session.client.callTool({
         arguments: {
           filter,
@@ -94,5 +94,37 @@ describe('asset-info tool', () => {
       assert.equal(recommendations[0].icon, 'delete');
       assert.deepEqual(recommendations[0].terms, ['delete', 'remove']);
     }));
+  });
+
+  it('lists all recommendations without a filter', async () => {
+    const response = toToolResponse(await session.client.callTool({
+      arguments: { iconset: 'current', includeRecommendations: true },
+      name: 'asset-info',
+    }));
+    const recommendations = parseJsonContent<Array<{ icon: string; terms: string[] }>>(response, 2);
+    assert.ok(recommendations.some(entry => entry.icon === 'delete' && entry.terms.includes('remove')));
+    assert.ok(recommendations.some(entry => entry.icon === 'edit' && entry.terms.includes('modify')));
+  });
+
+  it('finds the edit recommendation by an alternative term', async () => {
+    const response = toToolResponse(await session.client.callTool({
+      arguments: { filter: 'modify', iconset: 'current', includeRecommendations: true },
+      name: 'asset-info',
+    }));
+    const recommendations = parseJsonContent<Array<{ icon: string; terms: string[] }>>(response, 2);
+    assert.equal(recommendations.length, 1);
+    assert.equal(recommendations[0].icon, 'edit');
+    assert.ok(recommendations[0].terms.includes('modify'));
+  });
+
+  it('finds the add recommendation when searching for new', async () => {
+    const response = toToolResponse(await session.client.callTool({
+      arguments: { filter: ' NEW ', iconset: 'current', includeRecommendations: true },
+      name: 'asset-info',
+    }));
+    const recommendations = parseJsonContent<Array<{ icon: string; terms: string[] }>>(response, 2);
+    assert.equal(recommendations.length, 1);
+    assert.equal(recommendations[0].icon, 'add');
+    assert.ok(recommendations[0].terms.includes('new'));
   });
 });

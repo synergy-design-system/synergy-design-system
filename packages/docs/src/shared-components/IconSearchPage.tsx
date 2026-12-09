@@ -255,16 +255,14 @@ export const RecommendedIconsPage: FC<{ searchTerm: string }> = ({ searchTerm })
             // eslint-disable-next-line @typescript-eslint/no-misused-promises
             onClick={copyToClipboard}
           >
-            <span style={{ fontSize: 'var(--syn-font-size-small)' }}>{recommendation.terms.join(', ')}</span>
-            {recommendation.terms[0] !== recommendation.icon && (
-              <span style={{ fontSize: 'var(--syn-font-size-x-small)' }}>{recommendation.icon}</span>
-            )}
+            <span style={{ fontSize: 'var(--syn-font-size-x-small)' }}>Icon: {recommendation.icon}</span>
             <syn-icon
               aria-hidden="true"
               name={recommendation.icon}
               library="sick2025-outline"
               style={{ fontSize: 'var(--syn-font-size-2x-large)' }}
             ></syn-icon>
+            <span style={{ fontSize: 'var(--syn-font-size-small)' }}>{recommendation.terms.join(', ')}</span>
           </button>
           <p style={{ fontSize: 'var(--syn-font-size-small)', marginBottom: 0 }}>{recommendation.description}</p>
           {recommendation.reason && (

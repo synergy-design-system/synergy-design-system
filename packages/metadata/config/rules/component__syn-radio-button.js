@@ -14,9 +14,6 @@ export default {
       'syn-radio',
       'syn-radio-group',
     ],
-    templates: [
-      'Forms',
-    ],
   },
   usageGuidelines: [
     {

@@ -1,5 +1,9 @@
 ## Breadcrumb Responsive
 
+### Directly used components
+
+`syn-breadcrumb-item`, `syn-breadcrumb`, `syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`
+
 ```html
 <div id="breadcrumb-responsive" class="synergy-demo-application">
   <syn-header label="Synergy"></syn-header>
@@ -121,6 +125,10 @@
 
 ## Breadcrumb Truncated
 
+### Directly used components
+
+`syn-breadcrumb-item`, `syn-breadcrumb`, `syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-menu-item`, `syn-menu`
+
 ```html
 <div id="breadcrumb-truncated" class="synergy-demo-application">
   <syn-header label="Synergy"></syn-header>
@@ -183,6 +191,10 @@
 ---
 
 ## Breadcrumb Short
+
+### Directly used components
+
+`syn-breadcrumb-item`, `syn-breadcrumb`, `syn-header`, `syn-icon`
 
 ```html
 <div id="breadcrumb-short" class="synergy-demo-application">

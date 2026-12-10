@@ -42,10 +42,6 @@ Ranges allow the user to select values within a given range using one or two thu
 - Always provide a label for the range so that screenreaders correctly announce the component.
 - Provide alternative input methods like numeric input fields or a stepper, allowing users who struggle with dragging to manually set values.
 
-## Related Components
+## Related components
 
-- syn-range-tick
-
-## Related Templates
-
-- Forms
+`syn-fieldset`, `syn-range-tick`

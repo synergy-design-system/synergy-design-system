@@ -35,3 +35,9 @@ Cards can be used to group related subjects in a container.
 - Ensure card content has a logical heading and text order so screen readers can parse it correctly.
 - Do not use cards as the only way to access critical information or actions.
 - Keep interactive elements inside cards keyboard reachable with clear focus indicators.
+
+## Used in templates
+
+### Localization
+
+- Dynamically Set Localizations

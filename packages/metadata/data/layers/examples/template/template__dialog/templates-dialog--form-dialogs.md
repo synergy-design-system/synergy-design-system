@@ -2,6 +2,14 @@
 
 Form-focused dialog pattern for create and edit flows. Structure the dialog around required inputs and gate the primary submit action by form validity so incomplete data cannot be submitted. Keep a clear secondary Cancel action so users can always exit without saving. In this example, Add and Edit are enabled, while destructive delete is intentionally separated and disabled.
 
+### Directly used components
+
+`syn-alert`, `syn-button`, `syn-dialog`, `syn-fieldset`, `syn-header`, `syn-icon`, `syn-input`, `syn-option`, `syn-select`, `syn-textarea`, `syn-tooltip`, `syn-validate`
+
+### Directly used styles
+
+`syn-table`
+
 ```html
 <div data-dialog-instance="form-dialogs">
   <syn-header>

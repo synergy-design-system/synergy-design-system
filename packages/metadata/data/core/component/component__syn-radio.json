@@ -143,9 +143,6 @@
       "related": {
         "components": [
           "syn-radio-group"
-        ],
-        "templates": [
-          "Forms"
         ]
       },
       "usageGuidelines": [
@@ -290,6 +287,18 @@
     {
       "id": "component:syn-icon",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-fieldset",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-radio-button",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-radio-group",
+      "type": "relates"
     }
   ],
   "since": "1.0.0",

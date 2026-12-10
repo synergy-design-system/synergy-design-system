@@ -2,6 +2,14 @@
 
 This example shows how to dynamically set localizations for Synergy components. This can be useful if you want to allow users to change the language of your application on the fly.
 
+### Directly used components
+
+`syn-card`, `syn-dropdown`, `syn-file`, `syn-header`, `syn-icon-button`, `syn-menu-item`, `syn-menu`, `syn-tooltip`
+
+### Directly used styles
+
+`syn-heading`
+
 ```html
 <!-- .synergy-demo-application -->
 <div id="localization-demo-story" class="synergy-demo-application">

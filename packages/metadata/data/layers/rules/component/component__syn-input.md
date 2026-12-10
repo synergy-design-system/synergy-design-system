@@ -50,6 +50,16 @@ Inputs collect data from the user.
 - Prefer keeping the input enabled by default by relying on default values or by validating on submit.
 - Use "autocomplete" attribute to enable automated browser assistance when filling out forms.
 
-## Related Templates
+## Used in templates
 
-- Forms
+### Dialog
+
+- Form Dialogs
+
+### Forms
+
+- Contact Form
+
+## Related components
+
+`syn-fieldset`, `syn-pagination`, `syn-validate`

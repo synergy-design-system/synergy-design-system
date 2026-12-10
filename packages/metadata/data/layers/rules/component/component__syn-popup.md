@@ -36,7 +36,6 @@ Popup is a utility that lets you declaratively anchor "popup" containers to anot
 - Do not hide critical information in popups that are hard to trigger on touch devices.
 - Use clear trigger affordances so users understand where popup content comes from.
 
-## Related Components
+## Related components
 
-- syn-dropdown
-- syn-tooltip
+`syn-dropdown`, `syn-tooltip`

@@ -151,7 +151,20 @@
         }
       ],
       "related": {
-        "templates": []
+        "templates": [
+          {
+            "exampleId": "templates-dialog--confirmation-dialogs",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-dialog--form-dialogs",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-dialog--responsive-dialog",
+            "id": "template:dialog"
+          }
+        ]
       },
       "usageGuidelines": [
         {
@@ -291,6 +304,21 @@
     {
       "id": "component:syn-icon-button",
       "type": "dependsOn"
+    },
+    {
+      "exampleId": "templates-dialog--confirmation-dialogs",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-dialog--form-dialogs",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-dialog--responsive-dialog",
+      "id": "template:dialog",
+      "type": "usedIn"
     }
   ],
   "since": "1.23.0",

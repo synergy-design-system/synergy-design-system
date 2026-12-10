@@ -32,14 +32,18 @@ export type Status = z.infer<typeof StatusSchema>;
  * A relation reference to another entity (e.g., a component depends on another component).
  */
 export const RelationRefSchema = z.object({
+  /** Optional example on the target entity. */
+  exampleId: z.string().min(1).optional(),
   /**
    * Target entity ID (e.g., "component:syn-icon")
    */
   id: z.string(),
+  /** Optional example on the source entity, including reverse example links. */
+  sourceExampleId: z.string().min(1).optional(),
   /**
    * Relation type
    */
-  type: z.enum(['dependsOn', 'usedBy', 'partOf', 'relates']),
+  type: z.enum(['dependsOn', 'usedBy', 'partOf', 'relates', 'uses', 'usedIn']),
 });
 
 export type RelationRef = z.infer<typeof RelationRefSchema>;

@@ -2,6 +2,14 @@
 
 The navigation opens when the user touches it. As the side navigation opens, a transparent mask fades in and the navigation overlaps the content area. To close the navigation, the user must touch anywhere on the content area to the right of the side navigation.
 
+### Directly used components
+
+`syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-icon`, `syn-menu-item`, `syn-menu`, `syn-nav-item`, `syn-side-nav`
+
+### Directly used styles
+
+`syn-link-list`, `syn-link`
+
 ```html
 <!-- .synergy-demo-application -->
 <div class="synergy-demo-application" id="appshell-rail-desktop">

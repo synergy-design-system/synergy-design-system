@@ -31,6 +31,37 @@ Dropdowns expose additional content that "drops down" in a panel.
 
 - Ensure that when the menu is triggered via keyboard, the first item receives focus.
 
-## Related Templates
+## Used in templates
 
-- AppShell
+### Appshell
+
+- Alternative Background
+- Rail Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--rail-navigation-mobile`)
+- Side Navigation Shrinking Content
+- Side Navigation
+- Sticky Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--sticky-navigation-mobile`)
+- Top Navigation
+
+### Breadcrumb
+
+- Breadcrumb Responsive
+- Breadcrumb Truncated
+
+### Footer
+
+- Footer Within Appshell
+
+### Localization
+
+- Dynamically Set Localizations
+
+### Tag Group
+
+- ↳ Tablet
+- Tag Group
+
+## Related components
+
+`syn-fieldset`, `syn-menu`, `syn-popup`

@@ -105,7 +105,14 @@
           "syn-optgroup"
         ],
         "templates": [
-          "Forms"
+          {
+            "exampleId": "templates-forms--contact-form",
+            "id": "template:forms"
+          },
+          {
+            "exampleId": "templates-dialog--form-dialogs",
+            "id": "template:dialog"
+          }
         ]
       },
       "usageGuidelines": [
@@ -213,6 +220,28 @@
     {
       "id": "component:syn-icon",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-combobox",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-optgroup",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-select",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-dialog--form-dialogs",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-forms--contact-form",
+      "id": "template:forms",
+      "type": "usedIn"
     }
   ],
   "since": "1.5.0",

@@ -11,6 +11,13 @@ Data is provided via the low level `@synergy-design-system/metadata` package.
 - **Asset and icon discovery**: Browse icon sets and search icons across the Synergy asset libraries.
 - **Token access**: Read CSS, JavaScript, and Sass token outputs.
 - **Styles and templates**: Retrieve CSS utility guidance and static template content.
+  `styles-info` includes available metadata style rules before either all examples
+  or a selected example. These rules cover CSS modifiers, native semantics,
+  limitations and template usage. Styles without a rules layer retain their
+  examples-only content alongside the optional tool-level AI guidance.
+  `template-info` similarly includes available canonical template rules before
+  aggregate or selected examples. The examples retain their per-story component
+  and style usage. Templates without rules preserve their existing response shape.
 - **Migration guidance**: Access both DaVinci migration guides and Synergy package migration documents.
 - **AI response rules**: Optionally prepends package-local guidance files from `rules/` to selected tool responses.
 - **stdio and HTTP transports**: Ready for editor, assistant, CLI, and containerised deployments.
@@ -694,11 +701,16 @@ If `component-info`, `intent-component-guide`, or `intent-component-validate` re
 
 **Description:** Find Synergy icons by icon set and optional name or tag filters. Returns matching icons grouped by category; use `asset-list` to discover icon set IDs.
 
+Set `includeRecommendations: true` to receive a separate content entry containing recommendations matching exact, case-insensitive filter phrases, including alternative terms.
+Each recommendation includes its intent description, icon, search terms and optional reason. Without a filter the entry includes all 2025 recommendations.
+Recommendations are independent of `limit`; legacy icon sets return an empty list. Reasons may identify provisional recommendations.
+
 **Example prompts:**
 
 - "Show me icons with add in the name"
 - "Find icons for close and cancel"
 - "List 10 icons from the current icon set"
+- "Which icon does Synergy recommend for delete actions?"
 
 ### 6. `token-info`
 

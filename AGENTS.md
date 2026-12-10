@@ -15,7 +15,6 @@ Synergy is a pnpm monorepo. Read [CONTRIBUTING.md](./CONTRIBUTING.md) and the af
 | Integration demos, E2E tests and shared tooling | [packages/_private](./packages/_private)                                                                                                                                       |
 
 Read the linked scoped instructions when work crosses those areas, even if your agent does not automatically load path-scoped instructions.
-For cross-package implementation work, use the [synergy-change skill](./.github/skills/synergy-change/SKILL.md).
 
 ## Shared contract
 

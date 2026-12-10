@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -10,16 +12,25 @@ export default {
   component: 'syn-validate',
   related: {
     components: [
-      'syn-input',
-      'syn-select',
-      'syn-textarea',
+      'syn-checkbox',
+      'syn-combobox',
       'syn-file',
+      'syn-input',
+      'syn-radio-group',
+      'syn-select',
+      'syn-switch',
+      'syn-textarea',
     ],
-    templates: [
-      'Forms',
-    ],
+    templates: [templateExamples.formDialogExample],
   },
   usageGuidelines: [
+    {
+      content: [
+        'For required form fields, keep required on the form control and wrap that control directly in its own syn-validate with variant="inline" or variant="tooltip" for Synergy validation feedback. The wrapper does not make the field required and validates only its first slotted element; its default variant="native" keeps browser feedback.',
+      ],
+      id: 'required_fields',
+      name: 'Required Field Composition',
+    },
     {
       content: [
         'Write actionable messages that tell users what to fix and how.',

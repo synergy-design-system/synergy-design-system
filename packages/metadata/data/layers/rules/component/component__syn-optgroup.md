@@ -26,12 +26,6 @@ The <syn-optgroup> element creates a grouping for <syn-option>s within a <syn-se
 
 - Ensure that the group label is short and concise as it may be read out when users enter the group.
 
-## Related Components
+## Related components
 
-- syn-select
-- syn-combobox
-- syn-option
-
-## Related Templates
-
-- Forms
+`syn-combobox`, `syn-option`, `syn-select`

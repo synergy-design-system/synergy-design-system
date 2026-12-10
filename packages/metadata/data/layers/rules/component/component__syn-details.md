@@ -32,6 +32,17 @@ Details show a brief summary and expand to show additional content.
 - Use only for non-critical information. Hiding content can become a potential barrier, making content more challenging to discover.
 - For purely decorative images, ALT-tags should be left empty so that screen readers can bypass them and concentrate on conveying meaningful content.
 
-## Related Components
+## Used in templates
 
-- syn-accordion
+### Dialog
+
+- Responsive Dialog
+
+### Tag Group
+
+- ↳ Tablet
+- Tag Group
+
+## Related components
+
+`syn-accordion`

@@ -1,5 +1,34 @@
 {
-  "custom": {},
+  "custom": {
+    "rules": {
+      "accessibility": [
+        "Give the overflow trigger an accessible label such as \"More options\". Keep hidden ancestor destinations reachable through its menu.",
+        "Keep the current page non-clickable and provide real destinations or application routing for ancestor items; the story labels alone do not implement navigation."
+      ],
+      "template": "breadcrumb",
+      "usageGuidelines": [
+        {
+          "content": [
+            "Use the breadcrumb templates to show a hierarchical path, not as a replacement for the main navigation.",
+            "Compose syn-breadcrumb with syn-breadcrumb-item entries. For truncated ancestors, preserve the syn-dropdown, labelled syn-icon-button trigger and syn-menu entries."
+          ],
+          "id": "hierarchical_navigation",
+          "name": "Hierarchical Navigation"
+        },
+        {
+          "content": [
+            "Preserve the responsive template CSS and its container-type: inline-size wrapper. The responsive example shows the full path on wide containers, an overflow menu at intermediate widths and only the previous page on narrow containers.",
+            "Update the overflow menu and positional CSS selectors together when changing the path. Do not hide ancestors without providing the intended alternative navigation."
+          ],
+          "id": "responsive_path",
+          "name": "Responsive Path"
+        }
+      ],
+      "useCases": [
+        "Provide full, truncated or mobile back-navigation paths beneath an application header."
+      ]
+    }
+  },
   "id": "template:breadcrumb",
   "kind": "template",
   "layers": {
@@ -24,11 +53,113 @@
         "layer": "examples",
         "path": "layers/examples/template/template__breadcrumb/templates-breadcrumb--breadcrumb-short.md"
       }
+    ],
+    "rules": [
+      {
+        "layer": "rules",
+        "path": "layers/rules/template/template__breadcrumb.md"
+      }
     ]
   },
   "name": "Breadcrumb",
   "package": "docs",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-breadcrumb-item",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-breadcrumb-item",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-short",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-breadcrumb-item",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-breadcrumb",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-breadcrumb",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-short",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-breadcrumb",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-dropdown",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-dropdown",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-short",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-header",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon-button",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon-button",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-icon",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-short",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu-item",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu-item",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "type": "uses"
+    },
+    {
+      "id": "component:syn-menu",
+      "sourceExampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "type": "uses"
+    }
+  ],
   "since": "1.0.0",
   "sources": [],
   "status": "stable",

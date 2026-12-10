@@ -1,5 +1,13 @@
 ## Table With Header
 
+### Directly used components
+
+`syn-button`, `syn-icon`
+
+### Directly used styles
+
+`syn-table`
+
 ```html
 <table class="syn-table--default">
   <thead>
@@ -102,6 +110,14 @@
 
 ## Table With Alternating Rows
 
+### Directly used components
+
+`syn-button`, `syn-icon`
+
+### Directly used styles
+
+`syn-table`
+
 ```html
 <table class="syn-table--alternating">
   <thead>
@@ -203,6 +219,14 @@
 ---
 
 ## Table With Borders
+
+### Directly used components
+
+`syn-button`, `syn-icon`
+
+### Directly used styles
+
+`syn-table`
 
 ```html
 <table class="syn-table--border">
@@ -308,6 +332,14 @@
 
 If using a table with borders, sticky row and scrolling mechanism together, the 'border-collapse'
 property should be set to 'separate'. Otherwise the table will have some strange behaviors.
+
+### Directly used components
+
+`syn-button`, `syn-icon`
+
+### Directly used styles
+
+`syn-table-cell`, `syn-table`
 
 ```html
 <div id="horizontal-scrollable-table">
@@ -455,6 +487,14 @@ property should be set to 'separate'. Otherwise the table will have some strange
 
 If using a table with borders, sticky row and scrolling mechanism together, the 'border-collapse'
 property should be set to 'separate'. Otherwise the table will have some strange behaviors.
+
+### Directly used components
+
+`syn-button`, `syn-icon`
+
+### Directly used styles
+
+`syn-table-cell`, `syn-table`
 
 ```html
 <div id="horizontal-scrollable-table2">
@@ -607,6 +647,14 @@ property should be set to 'separate'. Otherwise the table will have some strange
 If using a table with borders, sticky row and scrolling mechanism together, the 'border-collapse'
 property should be set to 'separate'. Otherwise the table will have some strange behaviors.
 
+### Directly used components
+
+`syn-button`, `syn-icon`
+
+### Directly used styles
+
+`syn-table-cell`, `syn-table`
+
 ```html
 <div id="vertical-scrollable-table">
   <table class="syn-table--default">
@@ -747,6 +795,14 @@ property should be set to 'separate'. Otherwise the table will have some strange
 ---
 
 ## Table Product
+
+### Directly used components
+
+`syn-button`, `syn-icon`
+
+### Directly used styles
+
+`syn-table-cell`, `syn-table`
 
 ```html
 <div id="product-table">

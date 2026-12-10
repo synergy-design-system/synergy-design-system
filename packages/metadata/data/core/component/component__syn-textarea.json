@@ -211,8 +211,18 @@
       ],
       "component": "syn-textarea",
       "related": {
+        "components": [
+          "syn-validate"
+        ],
         "templates": [
-          "Forms"
+          {
+            "exampleId": "templates-forms--contact-form",
+            "id": "template:forms"
+          },
+          {
+            "exampleId": "templates-dialog--form-dialogs",
+            "id": "template:dialog"
+          }
         ]
       },
       "usageGuidelines": [
@@ -364,7 +374,26 @@
   },
   "name": "syn-textarea",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-fieldset",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-validate",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-dialog--form-dialogs",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-forms--contact-form",
+      "id": "template:forms",
+      "type": "usedIn"
+    }
+  ],
   "since": "1.0.0",
   "sources": [
     "packages/angular/components/textarea/textarea.component.ts",

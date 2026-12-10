@@ -1,5 +1,9 @@
 ## Footer
 
+### Directly used styles
+
+`syn-link-list`, `syn-link`
+
 ```html
 <!-- footer -->
 <style>

@@ -303,9 +303,9 @@ export const McpRuntimeConfigSchema = z.object({
     tokenInfo: z.object({
       /**
        * Default token scope when none is provided by the caller.
-       * 'component' returns base component tokens (js/scss/themes).
+       * 'components' returns base component tokens (js/scss/themes).
        * 'charts' returns chart palette tokens.
-       * @default 'component'
+       * @default 'components'
        */
       tokenScope: z.enum(['components', 'charts']).default('components'),
 
@@ -317,7 +317,7 @@ export const McpRuntimeConfigSchema = z.object({
     }).default({ tokenScope: 'components', type: 'css' }),
   }).default({
     assetInfo: { iconset: 'current' },
-    componentInfo: { framework: 'vanilla', layer: 'full' },
+    componentInfo: { framework: 'vanilla', layer: 'interface' },
     davinciMigrationInfo: { package: 'basic-elements' },
     davinciMigrationList: { package: 'basic-elements' },
     intentCategoriesList: { includePhases: [...INTENT_DEFAULT_PHASES] },

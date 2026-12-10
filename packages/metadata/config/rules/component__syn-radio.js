@@ -12,9 +12,6 @@ export default {
     components: [
       'syn-radio-group',
     ],
-    templates: [
-      'Forms',
-    ],
   },
   usageGuidelines: [
     {

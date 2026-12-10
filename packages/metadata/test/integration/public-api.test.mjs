@@ -317,6 +317,34 @@ describe('public metadata api', () => {
     assert.strictEqual(notFoundResponse.errors?.[0]?.code, 'NOT_FOUND');
   });
 
+  it('returns style rules separately from examples and reports unavailable rules without fallback', async () => {
+    const { getDataForStyle } = await loadPublicApi();
+    for (const style of ['syn-heading', 'syn-link', 'syn-link-list', 'syn-table', 'syn-table-cell']) {
+      const rules = await getDataForStyle(style, { layer: 'rules', includeLinks: true });
+      assert.equal(rules.errors, undefined);
+      assert.equal(rules.meta.resolvedLayer, 'rules');
+      assert.equal(rules.data.layer, 'rules');
+      assert.equal('examples' in rules.data, false);
+      assert.equal(rules.data.rules.length, 1);
+      const markdown = rules.data.rules[0].content;
+      assert.match(markdown, /## Usage Guidelines/);
+      assert.match(markdown, /## Accessibility/);
+      assert.match(markdown, /## Used in templates\n\n### /);
+      assert.doesNotMatch(markdown, /https?:\/\//);
+      assert.ok(rules.data.links.templates.every(link => link.type === 'usedIn'));
+      const disabled = await getDataForStyle(style, { layer: 'rules' });
+      assert.equal('links' in disabled.data, false);
+      assert.deepEqual(disabled.data.rules, rules.data.rules);
+      assert.deepEqual(await getDataForStyle(style), await getDataForStyle(style, { layer: 'examples' }));
+    }
+    const missingLayer = await getDataForStyle('syn-body', { layer: 'rules' });
+    assert.equal(missingLayer.data, null);
+    assert.equal(missingLayer.errors[0].code, 'LAYER_NOT_AVAILABLE');
+    const missingStyle = await getDataForStyle('not-a-style', { layer: 'rules' });
+    assert.equal(missingStyle.data, null);
+    assert.equal(missingStyle.errors[0].code, 'NOT_FOUND');
+  });
+
   it('exposes component helper queries with pagination, id/name lookup, and layer handling', async () => {
     const {
       getComponentMetadata,
@@ -594,6 +622,17 @@ describe('public metadata api', () => {
     const byUppercaseShortIdResponse = await getAssetMetadata('SICK2025-ICONS-FILL');
     assert.strictEqual(byUppercaseShortIdResponse.errors, undefined);
     assert.strictEqual(byUppercaseShortIdResponse.data?.id, 'asset:sick2025-icons-fill');
+
+    const { default: recommendations } = await import('../../config/icon-recommendations.js');
+    const outline = await getAssetMetadata('sick2025-icons-outline');
+    const filled = await getAssetMetadata('sick2025-icons-fill');
+    const legacy = await getAssetMetadata('sick2018-icons');
+    assert.deepStrictEqual(outline.data.custom.recommendations, recommendations);
+    assert.deepStrictEqual(
+      filled.data.custom.recommendations,
+      recommendations.filter(value => value.icon in filled.data.custom.icons),
+    );
+    assert.strictEqual(legacy.data.custom.recommendations, undefined);
 
     // Not found
     const notFoundResponse = await getAssetMetadata('this-does-not-exist');

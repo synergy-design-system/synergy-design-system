@@ -28,6 +28,12 @@ Accordions provide the ability to group a list of `<syn-details>`.
 - Use only for non-critical information. Hiding content can become a potential barrier, making content more challenging to discover.
 - Use “close-others” attribute to keep only one item from the group open at a time, reducing the amount of information displayed at once and therefore reducing the cognitive load on the user.
 
-## Related Components
+## Used in templates
 
-- syn-details
+### Dialog
+
+- Responsive Dialog
+
+## Related components
+
+`syn-details`

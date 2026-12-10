@@ -34,3 +34,21 @@ In order to ensure that stories are not accidentally taken as screenshot, the ch
 Use `getIconDataURL` from the components package's icon-library utility in chart stories. Await the icon before assigning the synchronous chart configuration callback. The Storybook theme decorator already configures the shared `syn-icon` registry; custom icons can use a named library registered with the same utility.
 
 Import from the component sources, as with other story utilities, so the story shares the decorator's registry. Expose the utility on `window` for inline script examples. Do not inject icon data URLs using the Node-only assets helper. Icon stories and their bundled screenshot stories should wait for the images to render in their `play` functions.
+
+### Entity overviews
+
+Component, style and template overviews live under `stories/overview/` and share `RulesHelper`.
+Use the canonical entity ID (`component:syn-input`, `style:syn-heading`, `template:appshell`).
+Style and template pages reuse the description and a representative canvas from their existing stories.
+Their authored guidance in `../metadata/config/rules/` is optional: pages without rules still render descriptions and demos, and empty guidance sections are omitted.
+Add a `style__<name>.js` or `template__<name>.js` rule file to populate these sections later.
+
+Resolved metadata supplies related entity links, grouped template usage and exact per-example component/style composition.
+Build metadata to refresh those relationships; use its `build:all` script when Storybook examples need refreshing, after building Storybook.
+Overviews can render without generated metadata, with a notice that relationship data is unavailable.
+Present but unreadable or inconsistent metadata produces an explicit error.
+The `/Overview` title suffix keeps these pages out of metadata scraping, so existing entities and story IDs remain unchanged.
+
+After building Storybook and metadata, run the browser integration checks with
+`node --test --test-timeout=90000 packages/metadata/test/integration/storybook-overviews.test.mjs`
+from the repository root. They reuse the metadata scraper's Playwright dependency and temporary static server, and close both after checking rendering, exact usage scope and link targets.

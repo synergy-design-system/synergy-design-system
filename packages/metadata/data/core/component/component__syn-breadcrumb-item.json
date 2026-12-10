@@ -69,7 +69,18 @@
           "syn-breadcrumb"
         ],
         "templates": [
-          "Breadcrumb"
+          {
+            "exampleId": "templates-breadcrumb--breadcrumb-responsive",
+            "id": "template:breadcrumb"
+          },
+          {
+            "exampleId": "templates-breadcrumb--breadcrumb-truncated",
+            "id": "template:breadcrumb"
+          },
+          {
+            "exampleId": "templates-breadcrumb--breadcrumb-short",
+            "id": "template:breadcrumb"
+          }
         ]
       },
       "usageGuidelines": [
@@ -158,7 +169,27 @@
   },
   "name": "syn-breadcrumb-item",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-breadcrumb",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "id": "template:breadcrumb",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-breadcrumb--breadcrumb-short",
+      "id": "template:breadcrumb",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "id": "template:breadcrumb",
+      "type": "usedIn"
+    }
+  ],
   "since": "1.26.0",
   "sources": [
     "packages/angular/components/breadcrumb-item/breadcrumb-item.component.ts",

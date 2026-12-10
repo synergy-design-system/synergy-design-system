@@ -10,7 +10,7 @@ import {
   sick2018Icons,
   sick2025OutlineIcons,
 } from '../../../assets/dist/index.js';
-import { IconsSearchPage } from './IconSearchPage.js';
+import { IconsSearchPage, RecommendedIconsPage } from './IconSearchPage.js';
 
 registerIconLibrary('migration', {
   resolver: name => {
@@ -69,6 +69,13 @@ export const IconSearchPageThemes: FC<Props> = ({ debugMigration, themes }) => {
               </syn-tab-panel>
             </Fragment>
           ))}
+
+          <syn-tab panel="recommended" slot="nav">
+            Recommended Icons
+          </syn-tab>
+          <syn-tab-panel name="recommended">
+            <RecommendedIconsPage searchTerm={searchTerm} />
+          </syn-tab-panel>
 
           {debugMigration && (
             <>

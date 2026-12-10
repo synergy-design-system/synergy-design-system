@@ -3,7 +3,7 @@
  * Copies source files to data/layers/full/{kind}/{id}/ and builds layer references.
  */
 import {
-  copyFile, mkdir, writeFile,
+  copyFile, mkdir, readFile, writeFile,
 } from 'node:fs/promises';
 import {
   basename, dirname, join, relative,
@@ -16,12 +16,14 @@ import { type LayerRef } from '../schemas/layer-ref.js';
 import {
   type EnrichedOverride, getOverride,
 } from '../../config/index.js';
-import type { ComponentRules } from '../../config/types.js';
+import type { EntityRules } from '../../config/types.js';
 import { buildFigmaComponentUrl, buildFigmaDocsUrl } from '../../config/figma.js';
 import { formatGeneratedMarkdown } from '../core/markdown.js';
 import { encodeEntityIdForPath } from '../core/entity-paths.js';
 import { ensureDir, writeJsonAtomic } from './fs-utils.js';
 import { discoverExampleReferences } from '../collectors/storybook/references.js';
+import { parseExampleIndex } from '../core/example-index.js';
+import type { MetadataLink, MetadataLinks } from '../../public/types.js';
 
 export interface EntityLayers {
   [entityId: string]: Record<string, LayerRef[]>;
@@ -138,8 +140,8 @@ const getComponentInterfaceSnapshot = (entity: CoreEntity): Record<string, unkno
   return snapshot as Record<string, unknown>;
 };
 
-const getComponentRules = (entity: CoreEntity): ComponentRules | undefined => {
-  if (entity.kind !== 'component') {
+const getEntityRules = (entity: CoreEntity): EntityRules | undefined => {
+  if (entity.kind !== 'component' && entity.kind !== 'template' && entity.kind !== 'style') {
     return undefined;
   }
 
@@ -148,7 +150,7 @@ const getComponentRules = (entity: CoreEntity): ComponentRules | undefined => {
     return undefined;
   }
 
-  return rules as ComponentRules;
+  return rules as EntityRules;
 };
 
 type InterfaceNamedDescription = { description: string; name: string };
@@ -225,12 +227,12 @@ const renderReflectsCell = (attribute: InterfaceAttribute | undefined): string =
   return attribute.reflects ? 'yes' : 'no';
 };
 
-const renderMarkdownSection = (title: string, content: string | undefined): string => {
+const renderMarkdownSection = (title: string, content: string | undefined, level = 2): string => {
   if (!content || content.trim().length === 0) {
     return '';
   }
 
-  return `## ${title}\n\n${content.trimEnd()}`;
+  return `${'#'.repeat(level)} ${title}\n\n${content.trimEnd()}`;
 };
 
 const renderBulletList = (items: string[] | undefined): string | undefined => {
@@ -241,28 +243,106 @@ const renderBulletList = (items: string[] | undefined): string | undefined => {
   return items.map((item) => `- ${item}`).join('\n');
 };
 
+const getRelatedEntity = (link: MetadataLink, entities: ReadonlyMap<string, CoreEntity>): CoreEntity => {
+  const entity = entities.get(link.id);
+  if (!entity) throw new Error(`Unresolved related entity "${link.id}" while rendering Markdown.`);
+  return entity;
+};
+
+const renderRelatedNames = (links: MetadataLink[], entities: ReadonlyMap<string, CoreEntity>): string => {
+  const names = new Map(links.map(link => [link.id, getRelatedEntity(link, entities).name]));
+  return [...names.values()].map(name => `\`${name}\``).join(', ');
+};
+
+const renderEntityRelationships = (
+  links: MetadataLinks,
+  entities: ReadonlyMap<string, CoreEntity>,
+): string => {
+  const templates = new Map<string, { name: string; stories: Map<string, string>; wholeTemplate: boolean }>();
+  for (const link of links.templates.filter(reference => reference.type === 'usedIn')) {
+    const target = getRelatedEntity(link, entities);
+    const group = templates.get(link.id) ?? { name: target.name, stories: new Map<string, string>(), wholeTemplate: false };
+    if (link.exampleId) {
+      group.stories.set(link.exampleId, link.title.slice(`${target.name}: `.length));
+    } else {
+      group.wholeTemplate = true;
+    }
+    templates.set(link.id, group);
+  }
+
+  const templateSections = [...templates.values()].map(group => {
+    const titles = [...group.stories.values()];
+    const stories = [...group.stories].map(([id, title]) => (titles.filter(candidate => candidate === title).length > 1 ? `${title} (\`${id}\`)` : title));
+    return renderMarkdownSection(group.name, renderBulletList([
+      ...stories,
+      ...(group.wholeTemplate ? ['Template-wide usage; no specific story identified.'] : []),
+    ]), 3);
+  });
+  return [
+    renderMarkdownSection('Used in templates', templateSections.join('\n\n')),
+    renderMarkdownSection('Related components', renderRelatedNames(links.components.filter(link => link.type === 'relates'), entities)),
+    renderMarkdownSection('Related styles', renderRelatedNames(links.styles.filter(link => link.type === 'relates'), entities)),
+  ].filter(Boolean).join('\n\n');
+};
+
+const writeTemplateExampleUsage = async (
+  refs: LayerRef[],
+  links: MetadataLinks,
+  entities: ReadonlyMap<string, CoreEntity>,
+  outputDir: string,
+): Promise<void> => {
+  const indexRef = refs.find(ref => ref.path.endsWith('/index.json'));
+  if (!indexRef) return;
+  const examples = parseExampleIndex(
+    await readFile(join(outputDir, indexRef.path), 'utf8'),
+    dirname(indexRef.path).replaceAll('\\', '/'),
+  );
+  const contents = await Promise.all(examples.map(async (example) => {
+    const file = join(outputDir, example.path);
+    const content = await readFile(file, 'utf8');
+    const introduction = (await formatGeneratedMarkdown(`## ${example.title}\n\n${example.description}`)).trimEnd();
+    const codeStart = content.indexOf('\n```html\n', introduction.length);
+    if (!content.startsWith(introduction) || codeStart === -1) {
+      throw new Error(`Invalid template example Markdown for "${example.id}". Regenerate Storybook metadata.`);
+    }
+    const usedInStory = (references: MetadataLink[]) => references.filter(link => link.type === 'uses' && link.sourceExampleId === example.id);
+    // Rebuild the introduction from the index so repeated builds replace, rather than append, usage.
+    const markdown = await formatGeneratedMarkdown([
+      introduction,
+      renderMarkdownSection('Directly used components', renderRelatedNames(usedInStory(links.components), entities), 3),
+      renderMarkdownSection('Directly used styles', renderRelatedNames(usedInStory(links.styles), entities), 3),
+      content.slice(codeStart + 1).trimEnd(),
+    ].filter(Boolean).join('\n\n'));
+    await writeFile(file, markdown, 'utf8');
+    return markdown.trimEnd();
+  }));
+  await writeFile(join(outputDir, `${dirname(indexRef.path)}.md`), await formatGeneratedMarkdown(
+    contents.join('\n\n---\n\n'),
+  ), 'utf8');
+};
+
 const renderRulesMarkdown = (
   componentName: string,
   summary: string | undefined,
-  rules: ComponentRules,
+  rules: EntityRules | undefined,
+  relationships: string,
 ): string => {
   const sections: string[] = [
     renderMarkdownSection('Summary', summary?.trim()),
-    renderMarkdownSection('Common Use Cases', renderBulletList(rules.useCases)),
+    renderMarkdownSection('Common Use Cases', renderBulletList(rules?.useCases)),
     renderMarkdownSection(
       'Usage Guidelines',
-      rules.usageGuidelines?.map((guideline) => {
+      rules?.usageGuidelines?.map((guideline) => {
         const content = renderBulletList(guideline.content) ?? '-';
         return `### ${guideline.name}\n\n${content}`;
       }).join('\n\n'),
     ),
-    renderMarkdownSection('Accessibility', renderBulletList(rules.accessibility)),
+    renderMarkdownSection('Accessibility', renderBulletList(rules?.accessibility)),
     renderMarkdownSection(
       'Known Issues',
-      rules.knownIssues?.map((issue) => `- **${issue.browser}**: ${issue.description}`).join('\n'),
+      rules?.knownIssues?.map((issue) => `- **${issue.browser}**: ${issue.description}`).join('\n'),
     ),
-    renderMarkdownSection('Related Components', renderBulletList(rules.related?.components)),
-    renderMarkdownSection('Related Templates', renderBulletList(rules.related?.templates)),
+    relationships,
   ].filter((section) => section.length > 0);
 
   return `# ${componentName}\n\n${sections.join('\n\n')}\n`;
@@ -465,11 +545,13 @@ export async function writeLayerAssets(
   outputDir: string,
   repoRoot: string,
   ctx: Context,
+  links: ReadonlyMap<string, MetadataLinks>,
 ): Promise<Result<EntityLayers, WriteError>> {
   ctx.logger?.info('Writing layer assets');
 
   const layersDir = join(outputDir, 'layers');
   const layersByEntity: EntityLayers = {};
+  const entitiesById = new Map(entities.map(entity => [entity.id, entity]));
 
   try {
     await ensureDir(layersDir);
@@ -488,13 +570,23 @@ export async function writeLayerAssets(
     const interfaceLayerRefs: LayerRef[] = [];
     const rulesLayerRefs: LayerRef[] = [];
     let examplesLayerRefs: LayerRef[];
+    let relationships = '';
     try {
       examplesLayerRefs = await discoverExampleReferences(outputDir, entity.kind, entity.id);
+      if (entity.kind === 'component' || entity.kind === 'template' || entity.kind === 'style') {
+        const entityLinks = links.get(entity.id);
+        if (!entityLinks) throw new Error(`Missing resolved relationships for "${entity.id}".`);
+        if (entity.kind === 'template') {
+          await writeTemplateExampleUsage(examplesLayerRefs, entityLinks, entitiesById, outputDir);
+        } else {
+          relationships = renderEntityRelationships(entityLinks, entitiesById);
+        }
+      }
     } catch (cause) {
       return err({
         details: { cause: String(cause) },
         kind: 'write',
-        message: `Failed to discover examples for ${entity.id}`,
+        message: `Failed to prepare examples and relationships for ${entity.id}`,
         path: join(layersDir, 'examples', entity.kind),
       });
     }
@@ -638,15 +730,15 @@ export async function writeLayerAssets(
         ctx.logger?.debug(`Wrote interface markdown: ${relative(outputDir, interfaceMarkdownPath)}`);
       }
 
-      const rules = getComponentRules(entity);
-      if (rules) {
+      const rules = getEntityRules(entity);
+      if (rules || relationships) {
         const rulesPath = join(layersDir, 'rules', entity.kind, `${encodedEntityId}.md`);
         const summary = typeof entity.custom?.summary === 'string' ? entity.custom.summary : undefined;
 
         await ensureDir(dirname(rulesPath));
 
         const rulesMarkdown = await formatGeneratedMarkdown(
-          renderRulesMarkdown(entity.name, summary, rules),
+          renderRulesMarkdown(entity.name, summary, rules, relationships),
         );
 
         await writeFile(rulesPath, rulesMarkdown, 'utf8');
@@ -666,9 +758,12 @@ export async function writeLayerAssets(
         };
       }
     } catch (cause) {
-      ctx.logger?.warn(
-        `Failed to process layers for ${entity.id}: ${cause instanceof Error ? cause.message : String(cause)}`,
-      );
+      return err({
+        details: { cause: String(cause) },
+        kind: 'write',
+        message: `Failed to process layers for ${entity.id}`,
+        path: layersDir,
+      });
     }
   }
 

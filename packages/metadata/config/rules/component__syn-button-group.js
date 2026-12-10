@@ -1,5 +1,7 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -13,6 +15,7 @@ export default {
     components: [
       'syn-button',
     ],
+    templates: [templateExamples.tooltipExample],
   },
   usageGuidelines: [
     {
@@ -51,6 +54,15 @@ export default {
       ],
       id: 'behavior',
       name: 'Component Behavior',
+    },
+    {
+      content: [
+        'Avoid using syn-button-group solely for aligning buttons within table cells.',
+        'Use separate syn-button elements with appropriate variants and sizes for independent row actions.',
+        'Ensure each button has an accessible name, especially for icon-only buttons.',
+      ],
+      id: 'tables',
+      name: 'Grouping buttons in table cells',
     },
   ],
   useCases: [

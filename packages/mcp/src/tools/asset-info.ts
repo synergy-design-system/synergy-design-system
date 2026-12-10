@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
+  type IconRecommendation,
+  createIconRecommendationLookup,
+  getAssetMetadata,
   searchIcons,
 } from '@synergy-design-system/metadata';
 import {
@@ -68,6 +71,10 @@ export const assetInfoTool = (server: McpServer) => {
           ])
           .optional()
           .describe('The name of the icon set to retrieve icons from.'),
+        includeRecommendations: z
+          .boolean()
+          .optional()
+          .describe('Include a separate list of recommended 2025 icons for the exact filter terms, including aliases, or all recommendations when no filter is provided.'),
         limit: z
           .number()
           .optional()
@@ -78,6 +85,7 @@ export const assetInfoTool = (server: McpServer) => {
     toolHandler('asset-info', async ({
       filter,
       iconset,
+      includeRecommendations,
       limit,
     }) => {
       const resolvedIconset = iconset ?? getRuntimeConfig().tools.assetInfo.iconset;
@@ -123,9 +131,23 @@ export const assetInfoTool = (server: McpServer) => {
       // Get the AI rules for this tool, used as a preface for LLM output quality.
       const aiRules = await getToolRule('asset-info');
 
+      let recommendations: IconRecommendation[] | undefined = includeRecommendations ? [] : undefined;
+      if (recommendations && setToUse === 'sick2025Icons') {
+        const asset = await getAssetMetadata('sick2025-icons-outline');
+        if (asset.errors?.length || !asset.data?.custom?.recommendations) {
+          throw new Error('2025 icon recommendations are unavailable in metadata.');
+        }
+        const availableRecommendations = asset.data.custom.recommendations;
+        const lookup = createIconRecommendationLookup(availableRecommendations);
+        recommendations = tags.length === 0
+          ? availableRecommendations
+          : [...new Set(tags.map(term => lookup.get(term)).filter((entry): entry is IconRecommendation => entry !== undefined))];
+      }
+
       return [
         aiRules,
         finalIcons,
+        recommendations,
       ];
     }),
   );

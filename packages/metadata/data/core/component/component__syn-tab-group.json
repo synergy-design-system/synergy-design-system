@@ -285,6 +285,14 @@
     {
       "id": "component:syn-icon-button",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-tab-panel",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-tab",
+      "type": "relates"
     }
   ],
   "since": "2.1.0",

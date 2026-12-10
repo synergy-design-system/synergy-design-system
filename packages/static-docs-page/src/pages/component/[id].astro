@@ -1,12 +1,15 @@
 ---
 import {
+	createMetadataStore,
 	getComponentMetadata,
 	listComponents,
+	readLinksForEntity,
 } from '@synergy-design-system/metadata';
 import Layout from '../../layouts/Layout.astro';
 import ContentFooter from '../../components/ContentFooter.astro';
 import ContentHeader from '../../components/ContentHeader.astro';
 import { metadataStoreOptions } from '../../utils/metadataStoreOptions';
+import { withBasePath } from '../../utils/basePath';
 
 export async function getStaticPaths() {
 	const result = await listComponents({}, metadataStoreOptions);
@@ -34,7 +37,16 @@ const { data, meta } = await getComponentMetadata(componentId, {
 
 const component = data;
 const basePath = import.meta.env.BASE_URL;
-const toAppHref = (path: string) => `${basePath}${path.replace(/^\//, '')}`;
+const toAppHref = (path: string) => withBasePath(path, basePath);
+const links = component
+	? await readLinksForEntity(createMetadataStore(metadataStoreOptions), component)
+	: null;
+const relatedComponents = [...new Set((links?.components ?? [])
+	.filter(link => link.type === 'relates').map(link => link.id.replace(/^component:/, '')))];
+const relatedTemplates = [...new Set((links?.templates ?? [])
+	.filter(link => link.type === 'usedIn').map(link => link.id.replace(/^template:/, '')))];
+const relatedStyles = [...new Set((links?.styles ?? [])
+	.filter(link => link.type === 'relates').map(link => link.id.replace(/^style:/, '')))];
 
 // Make sure to only display methods that have a public documentation, otherwise the table gets cluttered with internal methods that are not relevant for users of the component.
 const methods = component?.custom?.interfaceSnapshot?.methods?.filter(method => !!method.description) ?? [];
@@ -104,37 +116,43 @@ const methods = component?.custom?.interfaceSnapshot?.methods?.filter(method => 
 			{/* /Description */}
 
 			{/* Links */}
-			<section>
-				<h2 class="syn-heading--2x-large">Related components and links</h2>
-				<ul>
-					{component.custom!.rules?.related && (
-						<>
-							{component.custom!.rules.related.components?.map(relatedComponent => {
-								const slug = relatedComponent.replace(/^component:/, '');
-								return (
-									<li>
-										<a class="syn-link" href={toAppHref(`/component/${slug}`)}>
-											<syn-badge>Related to component:</syn-badge>
-											{relatedComponent}
-										</a>
-									</li>
-								);
-							})}
-							{component.custom!.rules.related.templates?.map(relatedTemplate => {
-								const slug = relatedTemplate.replace(/^template:/, '').toLowerCase();
-								return (
-									<li>
-										<a class="syn-link" href={toAppHref(`/template/${slug}`)}>
-											<syn-badge>Used in</syn-badge>
-											{relatedTemplate}
-										</a>
-									</li>
-								);
-							})}
-						</>
-					)}
-				</ul>
-			</section>
+			{(relatedComponents.length > 0 || relatedTemplates.length > 0 || relatedStyles.length > 0) && (
+				<section>
+					<h2 class="syn-heading--2x-large">Related components and links</h2>
+					<ul>
+						{relatedComponents.map(relatedComponent => {
+							const slug = relatedComponent;
+							return (
+								<li>
+									<a class="syn-link" href={toAppHref(`/component/${slug}`)}>
+										<syn-badge>Related to component:</syn-badge>
+										{' '}{relatedComponent}
+									</a>
+								</li>
+							);
+						})}
+						{relatedTemplates.map(relatedTemplate => {
+							const slug = relatedTemplate.toLowerCase().replace(/\s+/g, '-');
+							return (
+								<li>
+									<a class="syn-link" href={toAppHref(`/template/${slug}`)}>
+										<syn-badge>Used in</syn-badge>
+										{relatedTemplate}
+									</a>
+								</li>
+							);
+						})}
+						{relatedStyles.map(relatedStyle => (
+							<li>
+								<a class="syn-link" href={toAppHref(`/style/${relatedStyle}`)}>
+									<syn-badge>Related style:</syn-badge>
+									{' '}{relatedStyle}
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
 			{/* /Links */}
 
 			{/* Design System Rules */}

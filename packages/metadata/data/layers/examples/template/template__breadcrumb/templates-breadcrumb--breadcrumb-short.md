@@ -1,5 +1,9 @@
 ## Breadcrumb Short
 
+### Directly used components
+
+`syn-breadcrumb-item`, `syn-breadcrumb`, `syn-header`, `syn-icon`
+
 ```html
 <div id="breadcrumb-short" class="synergy-demo-application">
   <syn-header label="Synergy"></syn-header>

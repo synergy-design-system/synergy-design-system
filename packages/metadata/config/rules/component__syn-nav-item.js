@@ -1,5 +1,8 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+import { creatingApplicationShells } from '../application-shell-guideline.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -13,10 +16,12 @@ export default {
       'syn-prio-nav',
     ],
     templates: [
-      'AppShell',
+      ...templateExamples.appShellExamples,
+      templateExamples.footerWithinAppShellExample,
     ],
   },
   usageGuidelines: [
+    creatingApplicationShells,
     {
       content: [
         'Use with background options of white, neutral-100, and primary-100.',
@@ -35,17 +40,26 @@ export default {
     },
     {
       content: [
-        'Use indented for nested navigation items in vertical desktop or mobile viewports and in horizontal mobile menus.',
-      ],
-      id: 'spacing',
-      name: 'Spacing',
-    },
-    {
-      content: [
         'Be consistent in the use of descriptions: Include them for all items at the same level and keep them similar in length.',
       ],
       id: 'text_styles_and_descriptions',
       name: 'Text Styles and Descriptions',
+    },
+    {
+      content: [
+        'Do not combine href with a populated children slot on the same syn-nav-item. Children take precedence: the item uses accordion behavior and ignores href. Keep the parent as an expandable section without href.',
+        'If the section also needs a landing page, add a child syn-nav-item labelled Overview with href pointing to the application section/index route, and omit href on the parent. The application must provide that route; navigation components do not create it.',
+        'Preserve hierarchy by assigning child syn-nav-item elements to slot="children", directly or inside a nav element assigned to that slot. Do not flatten nested navigation to work around the parent-link restriction.',
+      ],
+      id: 'nested_navigation',
+      name: 'Nested Navigation and Overview Routes',
+    },
+    {
+      content: [
+        'Nested children receive automatic --indentation values, capped at 2. Preserve this behavior instead of inventing margins or flattening the hierarchy. The spacing hook is --indentation-stepping, whose default uses --syn-spacing-x-large; there is no indented attribute.',
+      ],
+      id: 'spacing',
+      name: 'Spacing',
     },
   ],
   useCases: [

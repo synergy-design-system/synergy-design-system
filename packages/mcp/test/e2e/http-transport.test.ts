@@ -1,13 +1,21 @@
 import assert from 'node:assert/strict';
+import { setImmediate as nextTurn } from 'node:timers/promises';
 import { request as httpsRequest } from 'node:https';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   after,
+  afterEach,
   before,
+  beforeEach,
   describe,
   it,
+  mock,
 } from 'node:test';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { createHttpTransport } from '../../dist/transports/http.js';
+import type { TransportInstance } from '../../dist/transports/index.js';
+import { McpRuntimeConfigSchema } from '../../dist/utilities/config.js';
 import {
   type HttpClientSession,
   type HttpServerHandle,
@@ -16,6 +24,187 @@ import {
 } from '../utilities/index.ts';
 
 const fixturesDir = resolve(dirname(fileURLToPath(import.meta.url)), '../fixtures');
+
+describe('http session lifecycle', () => {
+  const endpoint = 'http://127.0.0.1:9123/mcp';
+  const hour = 60 * 60 * 1000;
+  const minute = 60 * 1000;
+  let transport: TransportInstance;
+  let stopped: boolean;
+  let closedSessions: number;
+  let toolStarted: ReturnType<typeof Promise.withResolvers<void>>;
+  let releaseTool: ReturnType<typeof Promise.withResolvers<void>>;
+
+  beforeEach(async () => {
+    mock.timers.enable({ apis: ['Date', 'setInterval'] });
+    stopped = false;
+    closedSessions = 0;
+    toolStarted = Promise.withResolvers<void>();
+    releaseTool = Promise.withResolvers<void>();
+    transport = await createHttpTransport(() => {
+      const server = new McpServer({ name: 'lifecycle-test', version: '1.0.0' });
+      server.server.onclose = () => { closedSessions += 1; };
+      server.registerTool('wait', {}, async () => {
+        toolStarted.resolve();
+        await releaseTool.promise;
+        return { content: [{ text: 'done', type: 'text' }] };
+      });
+      return server;
+    }, McpRuntimeConfigSchema.parse({ interface: 'http', port: 9123, silent: true }));
+    await transport.start();
+  });
+
+  afterEach(async () => {
+    releaseTool.resolve();
+    if (!stopped) {
+      await transport.stop?.();
+    }
+    mock.timers.reset();
+  });
+
+  const post = async (
+    sessionId: string | undefined,
+    method: string,
+    params: object = {},
+  ) => fetch(endpoint, {
+    body: JSON.stringify({ id: 1, jsonrpc: '2.0', method, params }),
+    headers: {
+      Accept: 'application/json, text/event-stream',
+      Connection: 'close',
+      'Content-Type': 'application/json',
+      ...(sessionId ? { 'mcp-session-id': sessionId } : {}),
+    },
+    method: 'POST',
+  });
+
+  const initialize = async () => {
+    const response = await post(undefined, 'initialize', {
+      capabilities: {},
+      clientInfo: { name: 'test', version: '1.0.0' },
+      protocolVersion: '2025-11-25',
+    });
+    assert.equal(response.status, 200);
+    await response.text();
+    await nextTurn();
+    const sessionId = response.headers.get('mcp-session-id');
+    assert.ok(sessionId);
+    return sessionId;
+  };
+
+  it('expires idle sessions, resets activity, and permits fresh initialization', async () => {
+    const sessionId = await initialize();
+    mock.timers.tick(hour - minute);
+    const active = await post(sessionId, 'tools/list');
+    assert.equal(active.status, 200);
+    await active.text();
+    await nextTurn();
+    mock.timers.tick(hour - minute);
+    await nextTurn();
+    assert.equal(closedSessions, 0);
+    mock.timers.tick(minute);
+    await nextTurn();
+    assert.equal(closedSessions, 1);
+    const expired = await post(sessionId, 'tools/list');
+    assert.equal(expired.status, 404);
+    await expired.text();
+    assert.notEqual(await initialize(), sessionId);
+  });
+
+  it('closes explicitly terminated sessions and rejects their old IDs', async () => {
+    const sessionId = await initialize();
+    const response = await fetch(endpoint, {
+      headers: { Connection: 'close', 'mcp-session-id': sessionId },
+      method: 'DELETE',
+    });
+    assert.equal(response.status, 200);
+    await response.text();
+    assert.equal(closedSessions, 1);
+    const expired = await post(sessionId, 'tools/list');
+    assert.equal(expired.status, 404);
+    await expired.text();
+  });
+
+  it('disposes transports for unsuccessful initialization', async () => {
+    const response = await post(undefined, 'tools/list');
+    assert.equal(response.status, 400);
+    await response.text();
+    await nextTurn();
+    assert.equal(closedSessions, 1);
+  });
+
+  it('protects open SSE streams and closes them on server shutdown', async () => {
+    const sessionId = await initialize();
+    const response = await fetch(endpoint, {
+      headers: { Accept: 'text/event-stream', Connection: 'close', 'mcp-session-id': sessionId },
+    });
+    assert.equal(response.status, 200);
+    const body = response.text();
+    mock.timers.tick(2 * hour);
+    await nextTurn();
+    assert.equal(closedSessions, 0);
+    await transport.stop?.();
+    stopped = true;
+    await body;
+    assert.equal(closedSessions, 1);
+    mock.timers.tick(2 * hour);
+    assert.equal(closedSessions, 1);
+  });
+
+  it('allows reconnection after an SSE disconnect before idle expiry', async () => {
+    const sessionId = await initialize();
+    const response = await fetch(endpoint, {
+      headers: { Accept: 'text/event-stream', Connection: 'close', 'mcp-session-id': sessionId },
+    });
+    assert.equal(response.status, 200);
+    mock.timers.tick(2 * hour);
+    await response.body?.cancel();
+    const reconnected = await post(sessionId, 'tools/list');
+    assert.equal(reconnected.status, 200);
+    await reconnected.text();
+    await nextTurn();
+    mock.timers.tick(hour - minute);
+    await nextTurn();
+    assert.equal(closedSessions, 0);
+    mock.timers.tick(minute);
+    await nextTurn();
+    assert.equal(closedSessions, 1);
+  });
+
+  it('protects a running tool and starts its idle grace period after completion', async () => {
+    const sessionId = await initialize();
+    const response = await post(sessionId, 'tools/call', { name: 'wait' });
+    const body = response.text();
+    await toolStarted.promise;
+    mock.timers.tick(2 * hour);
+    await nextTurn();
+    assert.equal(closedSessions, 0);
+    releaseTool.resolve();
+    assert.match(await body, /done/);
+    await nextTurn();
+    mock.timers.tick(hour - minute);
+    await nextTurn();
+    assert.equal(closedSessions, 0);
+    mock.timers.tick(minute);
+    await nextTurn();
+    assert.equal(closedSessions, 1);
+  });
+
+  it('protects a tool that keeps running after its client disconnects', async () => {
+    const sessionId = await initialize();
+    const response = await post(sessionId, 'tools/call', { name: 'wait' });
+    await toolStarted.promise;
+    await response.body?.cancel();
+    await nextTurn();
+    mock.timers.tick(2 * hour);
+    await nextTurn();
+    assert.equal(closedSessions, 0);
+    releaseTool.resolve();
+    await nextTurn();
+    mock.timers.tick(hour);
+    await nextTurn();
+    assert.equal(closedSessions, 1);
+  });
+});
 
 // ---------------------------------------------------------------------------
 // HTTP transport tests — one server shared across all HTTP suites

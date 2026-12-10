@@ -36,3 +36,13 @@ Spinners are used to show the progress of an indeterminate operation.
 ## Known Issues
 
 - **Safari**: The spinner component may experience animation issues in Safari, causing it to appear wobbly.
+
+## Used in templates
+
+### Forms
+
+- Multiple Files Upload Form
+
+## Related components
+
+`syn-progress-bar`, `syn-progress-ring`

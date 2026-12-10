@@ -36,7 +36,6 @@ Progress bars are used to show the status of an ongoing operation.
 - Use determinate mode when actual progress is known and indeterminate only when unknown.
 - Do not rely on color only to communicate progress status.
 
-## Related Components
+## Related components
 
-- syn-progress-ring
-- syn-spinner
+`syn-progress-ring`, `syn-spinner`

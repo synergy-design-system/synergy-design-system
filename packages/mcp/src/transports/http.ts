@@ -14,12 +14,35 @@ import {
 import { readFileSync } from 'node:fs';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import {
+  type RequestId,
+  isJSONRPCErrorResponse,
+  isJSONRPCRequest,
+  isJSONRPCResultResponse,
+} from '@modelcontextprotocol/sdk/types.js';
 import { getMetadataInfo, getSynergyLogo } from '@synergy-design-system/metadata';
 import { runWithLoggingContext } from '../utilities/logging-context.js';
 import type { McpRuntimeConfig } from '../utilities/config.js';
 import type { TransportInstance } from './index.js';
 
 type NodeServer = HttpServer | HttpsServer;
+
+/**
+ * Session idle timeout in milliseconds.
+ */
+const SESSION_IDLE_TIMEOUT_MS = 60 * 60 * 1000;
+
+/**
+ * Session cleanup interval in milliseconds.
+ */
+const SESSION_CLEANUP_INTERVAL_MS = 60 * 1000;
+
+type HttpSession = {
+  activeRequests: number;
+  lastActivity: number;
+  pendingRequests: Set<RequestId>;
+  transport: StreamableHTTPServerTransport;
+};
 
 /**
  * Creates an HTTP or HTTPS transport for the MCP server.
@@ -41,6 +64,7 @@ export async function createHttpTransport(
   // Resolve metadata version info once at startup for use in response headers
   let metadataVersion: string | undefined;
   let metadataBuildDate: string | undefined;
+
   try {
     const info = await getMetadataInfo();
     metadataVersion = info.version;
@@ -79,8 +103,36 @@ export async function createHttpTransport(
     nodeServer = createHttpServer();
   }
 
-  // Session store: maps mcp-session-id -> transport for that client
-  const sessions = new Map<string, StreamableHTTPServerTransport>();
+  const sessions = new Map<string, HttpSession>();
+  let cleanupTimer: NodeJS.Timeout | undefined;
+  let stopping = false;
+
+  const handleSessionRequest = async (
+    sessionState: HttpSession,
+    req: IncomingMessage,
+    res: ServerResponse,
+  ) => {
+    const session = sessionState;
+    // The SDK handler may return before SSE closes, or continue after a disconnect.
+    session.activeRequests += 2;
+    session.lastActivity = Date.now();
+    res.once('close', () => {
+      session.activeRequests -= 1;
+      session.lastActivity = Date.now();
+    });
+    try {
+      await runWithLoggingContext(
+        {
+          sessionId: session.transport.sessionId ?? 'pending-http',
+          transport: 'http',
+        },
+        async () => session.transport.handleRequest(req, res),
+      );
+    } finally {
+      session.activeRequests -= 1;
+      session.lastActivity = Date.now();
+    }
+  };
 
   // Create request handler that routes to the transport
   nodeServer.on('request', async (req: IncomingMessage, res: ServerResponse) => {
@@ -101,6 +153,12 @@ export async function createHttpTransport(
       res.setHeader('x-synergy-metadata-build-date', metadataBuildDate);
     }
 
+    if (stopping) {
+      res.statusCode = 503;
+      res.end('Server shutting down\n');
+      return;
+    }
+
     try {
       const sessionId = req.headers['mcp-session-id'] as string | undefined;
 
@@ -108,7 +166,7 @@ export async function createHttpTransport(
         // Route to existing session
         const existing = sessions.get(sessionId);
         if (!existing) {
-          res.statusCode = 400;
+          res.statusCode = 404;
           res.setHeader('Content-Type', 'application/json');
           res.end(JSON.stringify({
             error: { code: -32000, message: 'Unknown session ID' },
@@ -117,24 +175,26 @@ export async function createHttpTransport(
           }));
           return;
         }
-        await runWithLoggingContext(
-          {
-            sessionId,
-            transport: 'http',
-          },
-          async () => existing.handleRequest(req, res),
-        );
+        await handleSessionRequest(existing, req, res);
         return;
       }
 
       // New client — create a dedicated server + transport pair
       const newServer = serverFactory();
+      let session: HttpSession;
       const transport = new StreamableHTTPServerTransport({
         onsessioninitialized: sid => {
-          sessions.set(sid, transport);
+          sessions.set(sid, session);
         },
         sessionIdGenerator: () => randomUUID(),
       });
+
+      session = {
+        activeRequests: 0,
+        lastActivity: Date.now(),
+        pendingRequests: new Set(),
+        transport,
+      };
 
       transport.onclose = () => {
         if (transport.sessionId) {
@@ -142,14 +202,36 @@ export async function createHttpTransport(
         }
       };
 
-      await newServer.connect(transport);
-      await runWithLoggingContext(
-        {
-          sessionId: transport.sessionId ?? 'pending-http',
-          transport: 'http',
-        },
-        async () => transport.handleRequest(req, res),
-      );
+      // Track protocol work independently of the lifetime of its HTTP response.
+      transport.onmessage = message => {
+        session.lastActivity = Date.now();
+        if (isJSONRPCRequest(message)) {
+          session.pendingRequests.add(message.id);
+        }
+      };
+      const send = transport.send.bind(transport);
+      transport.send = async (message, options) => {
+        try {
+          await send(message, options);
+        } finally {
+          if (
+            (isJSONRPCResultResponse(message) || isJSONRPCErrorResponse(message))
+            && message.id !== undefined
+          ) {
+            session.pendingRequests.delete(message.id);
+          }
+          session.lastActivity = Date.now();
+        }
+      };
+
+      try {
+        await newServer.connect(transport);
+        await handleSessionRequest(session, req, res);
+      } finally {
+        if (!transport.sessionId) {
+          await transport.close();
+        }
+      }
     } catch (error) {
       // Only write error response if headers haven't been sent yet
       if (!res.headersSent) {
@@ -175,7 +257,29 @@ export async function createHttpTransport(
         }
       });
 
-      nodeServer.on('listening', () => {
+      nodeServer.once('listening', () => {
+        stopping = false;
+        cleanupTimer = setInterval(() => {
+          const now = Date.now();
+          sessions.forEach((session, sid) => {
+            if (
+              session.activeRequests === 0
+              && session.pendingRequests.size === 0
+              && now - session.lastActivity >= SESSION_IDLE_TIMEOUT_MS
+            ) {
+              sessions.delete(sid);
+              session.transport.close().catch((error: unknown) => {
+                process.stderr.write(
+                  `[synergy-mcp] Session cleanup error: ${error instanceof Error ? error.message : String(error)}\n`,
+                );
+              });
+            }
+          });
+        }, SESSION_CLEANUP_INTERVAL_MS);
+
+        // Make sure the cleanup timer doesn't keep the Node.js event loop alive
+        cleanupTimer.unref();
+
         if (!config.silent) {
           process.stdout.write(`${getSynergyLogo()}`);
           process.stdout.write(
@@ -189,17 +293,25 @@ export async function createHttpTransport(
       nodeServer.listen(port, host);
     }),
 
-    stop: async () => new Promise((resolve, reject) => {
-      nodeServer.close((error) => {
-        if (error) {
-          reject(error);
-        } else {
-          if (!config.silent) {
-            process.stdout.write('[synergy-mcp] ✓ Server stopped\n');
-          }
-          resolve();
-        }
-      });
-    }),
+    stop: async () => {
+      stopping = true;
+      clearInterval(cleanupTimer);
+
+      await Promise.all([
+        new Promise<void>((resolve, reject) => {
+          nodeServer.close((error) => {
+            if (error) {
+              reject(error);
+            } else {
+              resolve();
+            }
+          });
+        }),
+        ...Array.from(sessions.values(), session => session.transport.close()),
+      ]);
+      if (!config.silent) {
+        process.stdout.write('[synergy-mcp] ✓ Server stopped\n');
+      }
+    },
   };
 }

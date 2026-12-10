@@ -41,11 +41,37 @@ Menus provide a list of options for the user to choose from.
 - Accessible Shortcuts: If the menu includes keyboard shortcuts or accelerators, ensure these are clearly communicated in the UI (e.g., with tooltips or labels like "Ctrl + S" for save) and accessible to screen readers.
 - Descriptive State Announcements: For dynamic menu behaviors (e.g., opening/closing or item selection), ensure that screen readers announce changes in state, such as "Menu opened" or "Option selected." Use ARIA live regions or alerts as needed.
 
-## Related Components
+## Used in templates
 
-- syn-menu-item
-- syn-dropdown
+### Appshell
 
-## Related Templates
+- Alternative Background
+- Rail Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--rail-navigation-mobile`)
+- Side Navigation Shrinking Content
+- Side Navigation
+- Sticky Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--sticky-navigation-mobile`)
+- Top Navigation
 
-- AppShell
+### Breadcrumb
+
+- Breadcrumb Responsive
+- Breadcrumb Truncated
+
+### Footer
+
+- Footer Within Appshell
+
+### Localization
+
+- Dynamically Set Localizations
+
+### Tag Group
+
+- ↳ Tablet
+- Tag Group
+
+## Related components
+
+`syn-dropdown`, `syn-menu-item`, `syn-menu-label`, `syn-prio-nav`

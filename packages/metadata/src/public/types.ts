@@ -3,7 +3,7 @@
  * These types intentionally avoid coupling to internal collector/pipeline modules.
  */
 
-import type { ComponentRules } from '../config/types.js';
+import type { ComponentRules, StyleRules, TemplateRules } from '../config/types.js';
 
 /** Logical metadata layer names used for query and response shaping. */
 export type LayerName = 'full' | 'interface' | 'examples' | 'rules';
@@ -139,6 +139,10 @@ export type ComponentCustom = {
   rules?: ComponentRules;
 };
 
+export type TemplateCustom = {
+  rules?: TemplateRules;
+};
+
 // ---------------------------------------------------------------------------
 // Intent policy types (re-exported from single source of truth)
 // ---------------------------------------------------------------------------
@@ -182,6 +186,7 @@ export type FontCustom = {
 /** Style entity custom metadata. */
 export type StyleCustom = {
   moduleName?: string;
+  rules?: StyleRules;
 };
 
 // ---------------------------------------------------------------------------
@@ -229,6 +234,14 @@ export type SetupCustom = {
 // Asset custom types
 // ---------------------------------------------------------------------------
 
+/** A curated icon recommendation for an intent and its search terms. */
+export type IconRecommendation = {
+  description: string;
+  icon: string;
+  reason?: string;
+  terms: string[];
+};
+
 /** Metadata for one icon inside an icon-set asset. */
 export type AssetIconData = {
   categories?: string[];
@@ -240,6 +253,7 @@ export type AssetIconSetCustom = {
   exportName: string;
   iconCount: number;
   icons: Record<string, AssetIconData>;
+  recommendations?: IconRecommendation[];
   theme: string;
   variant: string;
 };
@@ -269,6 +283,7 @@ export type AssetCustom = {
   files?: string[];
   iconCount?: number;
   icons?: Record<string, AssetIconData>;
+  recommendations?: IconRecommendation[];
   theme?: string;
   variant?: string;
 };
@@ -324,12 +339,32 @@ export type MetadataRelationType =
   | 'dependsOn'
   | 'usedBy'
   | 'partOf'
-  | 'relates';
+  | 'relates'
+  | 'uses'
+  | 'usedIn';
 
 /** Relation reference from one entity to another. */
 export type MetadataRelationRef = {
+  exampleId?: string;
   id: string;
+  sourceExampleId?: string;
   type: MetadataRelationType;
+};
+
+/** Resolved related entity or individual example, without loading its content. */
+export type MetadataLink = {
+  exampleId?: string;
+  id: string;
+  sourceExampleId?: string;
+  title: string;
+  type: 'relates' | 'uses' | 'usedIn';
+  url: string;
+};
+
+export type MetadataLinks = {
+  components: MetadataLink[];
+  styles: MetadataLink[];
+  templates: MetadataLink[];
 };
 
 /** Reference to one generated layer file. */

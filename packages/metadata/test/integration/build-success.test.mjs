@@ -1,5 +1,7 @@
 import {
   access,
+  cp,
+  mkdir,
   mkdtemp,
   readFile,
   rm,
@@ -16,16 +18,52 @@ describe('metadata build integration', () => {
   const __dirname = path.dirname(__filename);
   const metadataPackageDir = path.resolve(__dirname, '..', '..');
 
+  it('builds an empty output without Storybook data or scraping', async () => {
+    const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'metadata-clean-build-test-'));
+    try {
+      const outputDir = path.join(tempRoot, 'data');
+      const result = await execa('node', ['dist/internal/cli/build.js'], {
+        cwd: metadataPackageDir,
+        env: {
+          ...process.env,
+          METADATA_LOG_LEVEL: 'info',
+          METADATA_LOG_SCOPES: 'metadata-build',
+          METADATA_LOG_SILENT: 'false',
+          RUN_STORYBOOK_SCRAPER: 'false',
+          SYNERGY_METADATA_OUTPUT_DIR: outputDir,
+        },
+      });
+      assert.match(result.stdout, /Skipping storybook scraper/);
+      assert.match(result.stderr, /Omitted unavailable Storybook relationships/);
+      const index = JSON.parse(await readFile(path.join(outputDir, 'index.json'), 'utf8'));
+      assert.ok(index.entities.some(entity => entity.id === 'component:syn-input'));
+      assert.equal(index.entities.some(entity => entity.kind === 'template'), false);
+      const input = JSON.parse(await readFile(path.join(outputDir, 'core/component/component__syn-input.json'), 'utf8'));
+      assert.ok(input.relations.some(relation => relation.id === 'component:syn-validate' && relation.type === 'relates'));
+      assert.equal(input.relations.some(relation => relation.id.startsWith('template:')), false);
+      const rules = await readFile(path.join(outputDir, 'layers/rules/component/component__syn-input.md'), 'utf8');
+      assert.match(rules, /`syn-validate`/);
+      assert.doesNotMatch(rules, /## Used in templates/);
+      await access(path.join(outputDir, 'manifest.json'));
+      await access(path.join(outputDir, 'schemas/core-entity.schema.json'));
+    } finally {
+      await rm(tempRoot, { recursive: true, force: true });
+    }
+  });
+
   it('builds and writes expected metadata artifacts', async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'metadata-build-test-'));
 
     try {
       const outputDir = path.join(tempRoot, 'data');
+      await mkdir(path.join(outputDir, 'layers'), { recursive: true });
+      await cp(path.join(metadataPackageDir, 'data/layers/examples'), path.join(outputDir, 'layers/examples'), { recursive: true });
 
       await execa('node', ['dist/internal/cli/build.js'], {
         cwd: metadataPackageDir,
         env: {
           ...process.env,
+          RUN_STORYBOOK_SCRAPER: 'false',
           SYNERGY_METADATA_OUTPUT_DIR: outputDir,
         },
       });
@@ -282,7 +320,8 @@ describe('metadata build integration', () => {
       assert.ok(accordionRulesMarkdown.includes('## Common Use Cases'));
       assert.ok(accordionRulesMarkdown.includes('## Usage Guidelines'));
       assert.ok(accordionRulesMarkdown.includes('## Accessibility'));
-      assert.ok(accordionRulesMarkdown.includes('## Related Components'));
+      assert.ok(accordionRulesMarkdown.includes('## Related components'));
+      assert.ok(accordionRulesMarkdown.includes('## Used in templates'));
       assert.strictEqual(alertJson.custom.frameworks?.react?.jsx?.typeName, 'SynAlertJSXElement');
       assert.ok(alertJson.custom.frameworks.react.jsx.events.some(
         (event) => event.name === 'syn-show' && event.type === 'SynShowEvent',

@@ -1,5 +1,8 @@
 // @ts-check
 
+import * as templateExamples from '../template-examples.js';
+import { creatingApplicationShells } from '../application-shell-guideline.js';
+
 /** @type {import('../../src/config/types.js').ComponentRules} */
 export default {
   accessibility: [
@@ -14,10 +17,16 @@ export default {
       'syn-nav-item',
     ],
     templates: [
-      'AppShell',
+      ...templateExamples.appShellExamples,
+      ...templateExamples.breadcrumbExamples,
+      ...templateExamples.dialogExamples,
+      templateExamples.footerWithinAppShellExample,
+      templateExamples.localizationExample,
+      templateExamples.tooltipExample,
     ],
   },
   usageGuidelines: [
+    creatingApplicationShells,
     {
       content: [
         'Place navigation items in the navigation slot, the logo at the left, and meta navigation on the right in wider viewports to keep consistency across products.',

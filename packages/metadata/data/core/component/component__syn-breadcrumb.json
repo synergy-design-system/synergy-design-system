@@ -113,7 +113,18 @@
           "syn-breadcrumb-item"
         ],
         "templates": [
-          "Breadcrumb"
+          {
+            "exampleId": "templates-breadcrumb--breadcrumb-responsive",
+            "id": "template:breadcrumb"
+          },
+          {
+            "exampleId": "templates-breadcrumb--breadcrumb-truncated",
+            "id": "template:breadcrumb"
+          },
+          {
+            "exampleId": "templates-breadcrumb--breadcrumb-short",
+            "id": "template:breadcrumb"
+          }
         ]
       },
       "usageGuidelines": [
@@ -238,6 +249,25 @@
     {
       "id": "component:syn-icon",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-breadcrumb-item",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-breadcrumb--breadcrumb-responsive",
+      "id": "template:breadcrumb",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-breadcrumb--breadcrumb-short",
+      "id": "template:breadcrumb",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-breadcrumb--breadcrumb-truncated",
+      "id": "template:breadcrumb",
+      "type": "usedIn"
     }
   ],
   "since": "1.26.0",

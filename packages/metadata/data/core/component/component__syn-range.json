@@ -257,9 +257,6 @@
       "related": {
         "components": [
           "syn-range-tick"
-        ],
-        "templates": [
-          "Forms"
         ]
       },
       "usageGuidelines": [
@@ -448,6 +445,14 @@
     {
       "id": "component:syn-tooltip",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-fieldset",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-range-tick",
+      "type": "relates"
     }
   ],
   "since": "2.6.0",

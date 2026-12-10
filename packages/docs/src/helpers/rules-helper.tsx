@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Markdown } from '@storybook/addon-docs/blocks';
+import type { EntityRules } from '../../../metadata/src/config/types.js';
+import type {
+  ComponentCustom, MetadataEntity, MetadataLink, MetadataLinks,
+} from '../../../metadata/src/public/types.js';
+import { type ExampleEntry, parseExampleIndex } from '../../../metadata/src/internal/core/example-index.js';
+import { isLinkRelation, resolveEntityLinks } from '../../../metadata/src/internal/core/links.js';
 import {
   type Component as ComponentHelperType,
   generateStoryDescription,
@@ -12,79 +18,144 @@ import '../../../components/src/components/icon-button/icon-button.js';
 import '../../../components/src/components/spinner/spinner.js';
 import '../../../components/src/components/tooltip/tooltip.js';
 
-type UsageGuideline = {
-  content: string[];
-  id: string;
-  name: string;
-};
+type CoreMetadata = MetadataEntity<Pick<ComponentCustom, 'override'>>;
 
-type ComponentRules = {
-  accessibility?: string[];
-  component: string;
-  related?: {
-    components?: string[];
-    templates?: string[];
-  };
-  usageGuidelines?: UsageGuideline[];
-  useCases?: string[];
-};
+function indexModules<T>(modules: Record<string, () => Promise<T>>) {
+  return new Map(Object.entries(modules).map(([fullPath, loader]): [string, () => Promise<T>] => {
+    const segments = fullPath.split('/');
+    const fileName = segments.pop();
+    const itemKey = fileName === 'index.json' ? segments.pop() : fileName?.replace(/\.(js|json)$/, '');
+    if (!itemKey) throw new Error(`Invalid metadata module path "${fullPath}".`);
+    return [itemKey, loader];
+  }));
+}
 
-type RuleModule = { default?: ComponentRules };
-type RuleModuleLoader = () => Promise<RuleModule>;
-type CoreComponentMetadata = {
-  custom?: {
-    override?: {
-      figmaComponentId?: string;
-      figmaDocsId?: string;
-    };
-  };
-  since?: string;
-  status?: string;
-};
-type CoreComponentModule = { default?: CoreComponentMetadata };
-type CoreComponentModuleLoader = () => Promise<CoreComponentModule>;
-
-const ruleModules = import.meta.glob<RuleModule>('../../../metadata/config/rules/*.js');
-const coreComponentModules = import.meta.glob<CoreComponentModule>('../../../metadata/data/core/component/*.json');
-
-const ruleModulesByItem = Object.entries(ruleModules).reduce(
-  (acc, [fullPath, loader]) => {
-    const fileName = fullPath.split('/').pop();
-    const itemKey = fileName?.replace(/\.js$/, '');
-
-    if (itemKey) {
-      acc[itemKey] = loader;
-    }
-
-    return acc;
-  },
-  {} as Record<string, RuleModuleLoader>,
+const ruleModulesByItem = indexModules(import.meta.glob<EntityRules>(
+  '../../../metadata/config/rules/*.js',
+  { import: 'default' },
+));
+const coreModulesByItem = indexModules(import.meta.glob<CoreMetadata>(
+  '../../../metadata/data/core/{component,style,template}/*.json',
+  { import: 'default' },
+));
+const exampleModules = import.meta.glob<string>(
+  '../../../metadata/data/layers/examples/{component,style,template}/*/index.json',
+  { import: 'default', query: '?raw' },
 );
-
-const coreComponentModulesByItem = Object.entries(coreComponentModules).reduce(
-  (acc, [fullPath, loader]) => {
-    const fileName = fullPath.split('/').pop();
-    const itemKey = fileName?.replace(/\.json$/, '');
-
-    if (itemKey) {
-      acc[itemKey] = loader;
-    }
-
-    return acc;
-  },
-  {} as Record<string, CoreComponentModuleLoader>,
-);
+const exampleModulesByItem = indexModules(Object.fromEntries(
+  Object.entries(exampleModules).map(([fullPath, loader]) => [
+    fullPath,
+    async () => parseExampleIndex(
+      await loader(),
+      fullPath.replace('../../../metadata/data/', '').replace('/index.json', ''),
+    ),
+  ]),
+));
 
 type RulesState = {
-  content: ComponentRules | null;
-  coreMetadata: CoreComponentMetadata | null;
+  content: EntityRules | null;
+  coreMetadata: CoreMetadata | null;
+  entities: Map<string, CoreMetadata>;
+  error?: string;
+  examples: Map<string, ExampleEntry[]>;
+  links: MetadataLinks;
   status: 'loading' | 'loaded' | 'error';
 };
 
 type RulesHelperProps = {
   children?: React.ReactNode;
+  description?: string;
   forItem: string;
+  title?: string;
 };
+
+const emptyState: RulesState = {
+  content: null,
+  coreMetadata: null,
+  entities: new Map(),
+  examples: new Map(),
+  links: { components: [], styles: [], templates: [] },
+  status: 'loading',
+};
+
+const loadOverview = async (forItem: string): Promise<RulesState> => {
+  if (!/^(component|style|template):[a-z0-9][a-z0-9-]*$/.test(forItem)) {
+    throw new Error(`Invalid overview entity ID "${forItem}".`);
+  }
+  const moduleId = forItem.replace(':', '__');
+  const loadRule = ruleModulesByItem.get(moduleId);
+  const loadCore = coreModulesByItem.get(moduleId);
+  if (!loadRule && forItem.startsWith('component:')) {
+    throw new Error(`No authored rules available for "${forItem}".`);
+  }
+  const [content, coreMetadata] = await Promise.all([
+    loadRule ? loadRule() : null,
+    loadCore ? loadCore() : null,
+  ]);
+  if (!coreMetadata) return { ...emptyState, content, status: 'loaded' };
+
+  const relations = coreMetadata.relations.filter(isLinkRelation);
+  const targetIds = [...new Set(relations.map(relation => relation.id))];
+  const targets = await Promise.all(targetIds.map(async (id) => {
+    const loader = coreModulesByItem.get(id.replace(':', '__'));
+    if (!loader) throw new Error(`Unresolved related entity "${id}" on "${forItem}".`);
+    return loader();
+  }));
+  const entities = new Map([coreMetadata, ...targets].map(entity => [entity.id, entity]));
+  const exampleIds = new Set(relations.filter(relation => relation.exampleId).map(relation => relation.id));
+  if (coreMetadata.kind === 'template') exampleIds.add(coreMetadata.id);
+  const examples = new Map(await Promise.all([...exampleIds].map(async (id): Promise<[string, ExampleEntry[]]> => {
+    const loader = exampleModulesByItem.get(id.replace(':', '__'));
+    return [id, loader ? await loader() : []];
+  })));
+  return {
+    content,
+    coreMetadata,
+    entities,
+    examples,
+    links: resolveEntityLinks(coreMetadata, entities, examples),
+    status: 'loaded',
+  };
+};
+
+const storybookPath = (id: string, overview = false): string => {
+  const page = id === 'component:syn-chart'
+    ? `charts${overview ? '' : '-syn-chart'}`
+    : id.replace(':', 's-');
+  return `/?path=/docs/${page}${overview ? '-overview' : ''}--docs`;
+};
+
+const exampleTitle = (example: ExampleEntry, examples: ExampleEntry[]): string => (
+  examples.some(entry => entry.id !== example.id && entry.title === example.title)
+    ? `${example.title} (${example.id})`
+    : example.title
+);
+
+const LinksBlock: React.FC<{
+  heading: string;
+  headlineType?: 'h2' | 'h4';
+  links: MetadataLink[];
+}> = ({ heading, headlineType = 'h2', links }) => (
+  links.length > 0 && (
+    <section className="rules-helper-section">
+      {headlineType === 'h2' ? (
+        <Markdown>{`## ${heading}`}</Markdown>
+      ) : (
+        <h4 id={`${links[0].sourceExampleId}-${heading.toLowerCase().replace(/\s+/g, '-')}`}>{heading}</h4>
+      )}
+      <ul>
+        {links.map(link => (
+          <li key={`${link.id}:${link.exampleId ?? ''}:${link.sourceExampleId ?? ''}:${link.type}`}>
+            <a
+              className="syn-link"
+              href={link.exampleId ? `/?path=/story/${link.exampleId}` : storybookPath(link.id, true)}
+            >{link.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+);
 
 type RulesBlockProps = {
   heading: string;
@@ -114,6 +185,13 @@ const styles = `
   h3 {
     border: none;
     font: var(--syn-heading-x-large);
+    margin: 0 0 var(--syn-spacing-medium) 0;
+    padding: 0;
+  }
+
+  h4 {
+    border: none;
+    font: var(--syn-heading-large);
     margin: 0 0 var(--syn-spacing-medium) 0;
     padding: 0;
   }
@@ -162,47 +240,39 @@ const RulesBlock: React.FC<RulesBlockProps> = ({
 );
 
 /**
- * Component that renders rules for components or styles.
- * Draws data dynamically from the metadata package source.
+ * Renders authored guidance and resolved metadata relationships for an entity.
  */
+export const RulesHelper: React.FC<RulesHelperProps> = ({
+  children, description: suppliedDescription, forItem, title,
 // eslint-disable-next-line complexity
-export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) => {
+}) => {
   const [{
     content,
     coreMetadata,
+    entities,
+    error,
+    examples,
+    links,
     status,
-  }, setRuleData] = useState<RulesState>({
-    content: null,
-    coreMetadata: null,
-    status: 'loading',
-  });
+  }, setRuleData] = useState<RulesState>(emptyState);
 
   useEffect(() => {
-    // #1334: Breaking Change: We now use "__" as a separator in the file system for entity IDs instead of ":"
-    // to avoid issues with file paths on some operating systems.
-    // This means that the entity ID "component:syn-button" is now stored as "component__syn-button" in the file system.
-    // The rules helper will automatically handle this change when loading rules for components or styles.
-    const moduleId = forItem.replace(':', '__');
-    const loadRule = ruleModulesByItem[moduleId];
-    const loadCoreComponent = coreComponentModulesByItem[moduleId];
-
-    if (!loadRule) {
-      setRuleData({ content: null, coreMetadata: null, status: 'error' });
-      return;
-    }
-
-    Promise.all([
-      loadRule(),
-      loadCoreComponent ? loadCoreComponent().catch(() => null) : Promise.resolve(null),
-    ])
-      .then(([ruleModule, coreComponentModule]) => {
-        setRuleData({
-          content: ruleModule.default || null,
-          coreMetadata: coreComponentModule?.default || null,
-          status: 'loaded',
-        });
+    let active = true;
+    setRuleData(emptyState);
+    loadOverview(forItem)
+      .then((data) => {
+        if (active) setRuleData(data);
       })
-      .catch(() => setRuleData({ content: null, coreMetadata: null, status: 'error' }));
+      .catch((cause: unknown) => {
+        if (active) {
+          setRuleData({
+            ...emptyState,
+            error: cause instanceof Error ? cause.message : String(cause),
+            status: 'error',
+          });
+        }
+      });
+    return () => { active = false; };
   }, [forItem]);
 
   if (status === 'loading') {
@@ -213,25 +283,27 @@ export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) =
 
   if (status === 'error') {
     return (
-      <syn-alert variant="danger" open>Error loading rules for "{forItem}".</syn-alert>
+      <syn-alert variant="danger" open>Error loading overview for "{forItem}": {error}</syn-alert>
     );
   }
 
-  if (!content) {
-    return (
-      <syn-alert variant="danger" open>No content available for "{forItem}".</syn-alert>
-    );
-  }
-
-  const componentWithoutPrefix = content.component.replace('syn-', '');
-  const description = generateStoryDescription(componentWithoutPrefix as ComponentHelperType<'components'>, 'default');
+  const component = content && 'component' in content ? content.component : null;
+  const description = suppliedDescription ?? (component
+    ? generateStoryDescription(component.replace('syn-', '') as ComponentHelperType<'components'>, 'default')
+    : undefined);
+  const heading = title ?? component ?? coreMetadata?.name ?? forItem.split(':')[1];
   const figmaDocsId = coreMetadata?.custom?.override?.figmaDocsId;
   // Check if it is a full URL (starts with http or https), otherwise treat it as a node id
   const figmaDocsUrl = figmaDocsId && (figmaDocsId.startsWith('http') ? figmaDocsId : `https://www.figma.com/design/bZFqk9urD3NlghGUKrkKCR/Synergy-Digital-Design-System?node-id=${figmaDocsId}`);
 
-  const component = content.component.toLowerCase();
-  const subPath = component === 'syn-chart' ? 'charts' : 'components';
-  const storybookPath = `/?path=/docs/${subPath}-${component}--docs`;
+  const usedInTemplates = [...entities.values()]
+    .filter(entity => entity.kind === 'template')
+    .map(entity => ({
+      entity,
+      links: links.templates.filter(link => link.id === entity.id && link.type === 'usedIn'),
+    }))
+    .filter(group => group.links.length > 0);
+  const templateExamples = coreMetadata?.kind === 'template' ? examples.get(coreMetadata.id) ?? [] : [];
 
   // Final output
   return (
@@ -242,10 +314,10 @@ export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) =
         sharp
       >
         <div className="rules-helper-header" slot="header">
-          <Markdown>{`# ${content.component}`}</Markdown>
+          <Markdown>{`# ${heading}`}</Markdown>
 
           <nav>
-            {coreMetadata?.status && (
+            {component && coreMetadata?.status && (
               <syn-tooltip>
                 <div slot="content">
                   <strong>Current development status.</strong>
@@ -260,7 +332,7 @@ export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) =
                 </syn-badge>
               </syn-tooltip>
             )}
-            {coreMetadata?.since && (
+            {component && coreMetadata?.since && (
               <syn-tooltip content={`Available since version ${coreMetadata.since}.`}>
                 <syn-badge variant="neutral">
                   {coreMetadata.since}
@@ -269,7 +341,7 @@ export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) =
             )}
             <syn-tooltip content="View Storybook documentation">
               <syn-icon-button
-                href={storybookPath}
+                href={storybookPath(forItem)}
                 label="Storybook Documentation"
                 size="large"
                 src="/storybook-logo.svg"
@@ -291,10 +363,13 @@ export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) =
         </div>
 
         <div className="rules-helper-content">
-          <Markdown>## Description</Markdown>
-          <Markdown>{description}</Markdown>
-
-          <syn-divider />
+          {description && (
+            <>
+              <Markdown>## Description</Markdown>
+              <Markdown>{description}</Markdown>
+              <syn-divider />
+            </>
+          )}
 
           {children && (
             <>
@@ -304,43 +379,78 @@ export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) =
             </>
           )}
 
-          {content?.related?.components && content?.related?.components.length > 0 && (
-            <>
-              <Markdown>## Related components</Markdown>
-              <ul>
-                {content.related.components.map((comp) => (
-                  <li key={comp}>
-                    <a className="syn-link" href={`/?path=/docs/components-${comp.toLowerCase()}-overview--docs`}>{comp}</a>
-                  </li>
-                ))}
-              </ul>
-            </>
+          {!coreMetadata && (
+            <syn-alert variant="neutral" open>
+              Related usage data is unavailable. Build the metadata package to populate these relationships.
+            </syn-alert>
           )}
 
-          {content?.related?.templates && content?.related?.templates.length > 0 && (
+          <LinksBlock heading="Related components" links={links.components.filter(link => link.type === 'relates')} />
+          <LinksBlock heading="Related styles" links={links.styles.filter(link => link.type === 'relates')} />
+          <LinksBlock heading="Related templates" links={links.templates.filter(link => link.type === 'relates')} />
+          <LinksBlock heading="Directly used components" links={links.components.filter(link => link.type === 'uses' && !link.sourceExampleId)} />
+          <LinksBlock heading="Directly used styles" links={links.styles.filter(link => link.type === 'uses' && !link.sourceExampleId)} />
+
+          {usedInTemplates.length > 0 && (
             <>
-              <Markdown>## Related templates</Markdown>
-              <ul>
-                {content.related.templates.map((template) => (
-                  <li key={template}>
-                    <a className="syn-link" href={`/?path=/docs/templates-${template.toLowerCase()}--docs`}>{template}</a>
-                  </li>
-                ))}
-              </ul>
+              <Markdown>## Used in templates</Markdown>
+              {usedInTemplates.map(({ entity, links: templateLinks }) => (
+                <section key={entity.id}>
+                  <h3 id={`used-in-${entity.id.replace(':', '-')}`}>
+                    <a className="syn-link" href={storybookPath(entity.id, true)}>{entity.name}</a>
+                  </h3>
+                  <ul>
+                    {templateLinks.map((link) => {
+                      const entries = examples.get(entity.id) ?? [];
+                      const entry = entries.find(item => item.id === link.exampleId);
+                      return (
+                        <li key={`${link.exampleId ?? ''}:${link.sourceExampleId ?? ''}`}>
+                          <a
+                            className="syn-link"
+                            href={link.exampleId ? `/?path=/story/${link.exampleId}` : storybookPath(entity.id)}
+                          >{entry ? exampleTitle(entry, entries) : entity.name}</a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))}
               <syn-divider />
             </>
           )}
 
-          {content.useCases && content.useCases.length > 0 && (
+          {coreMetadata && templateExamples.length > 0 && (
+            <>
+              <Markdown>## Template examples</Markdown>
+              {templateExamples.map((example) => {
+                const scoped = resolveEntityLinks(coreMetadata, entities, examples, example.id);
+                const directlyUsed = (link: MetadataLink) => link.type === 'uses' && link.sourceExampleId === example.id;
+                return (
+                  <section key={example.id}>
+                    <h3 id={example.id}>
+                      <a className="syn-link" href={`/?path=/story/${example.id}`}>{exampleTitle(example, templateExamples)}</a>
+                    </h3>
+                    <LinksBlock heading="Directly used components" headlineType="h4" links={scoped.components.filter(directlyUsed)} />
+                    <LinksBlock heading="Directly used styles" headlineType="h4" links={scoped.styles.filter(directlyUsed)} />
+                  </section>
+                );
+              })}
+              <syn-divider />
+            </>
+          )}
+
+          {content?.useCases && content.useCases.length > 0 && (
             <RulesBlock
               heading="Common use cases"
               rules={content.useCases}
             />
           )}
 
-          <Markdown>## Usage guidelines</Markdown>
+          {content?.usageGuidelines && content.usageGuidelines.length > 0 && (
+            <Markdown>## Usage guidelines</Markdown>
+          )}
 
-          {(content.usageGuidelines || []).map(({
+          {(content?.usageGuidelines ?? []).map(({
             content: rules,
             id,
             name,
@@ -353,7 +463,7 @@ export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) =
             />
           ))}
 
-          {content.accessibility && content.accessibility.length > 0 && (
+          {content?.accessibility && content.accessibility.length > 0 && (
             <>
               <syn-divider />
               <RulesBlock
@@ -361,6 +471,12 @@ export const RulesHelper: React.FC<RulesHelperProps> = ({ children, forItem }) =
                 rules={content.accessibility}
               />
             </>
+          )}
+          {content?.knownIssues && content.knownIssues.length > 0 && (
+            <RulesBlock
+              heading="Known issues"
+              rules={content.knownIssues.map(issue => `${issue.browser}: ${issue.description}`)}
+            />
           )}
         </div>
       </syn-card>

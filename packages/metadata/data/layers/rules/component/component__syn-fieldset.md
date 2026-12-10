@@ -44,22 +44,17 @@ Fieldsets are used to group related elements in a form.
 - Keep grouped fields in a logical reading and tab order so keyboard and screen reader users can complete the section predictably.
 - Use the disabled state sparingly and only when the entire group is unavailable; explain why the section is disabled whenever possible.
 
-## Related Components
+## Used in templates
 
-- syn-button
-- syn-checkbox
-- syn-checkbox-group
-- syn-combobox
-- syn-dropdown
-- syn-file
-- syn-input
-- syn-radio
-- syn-radio-group
-- syn-range
-- syn-select
-- syn-switch
-- syn-textarea
+### Dialog
 
-## Related Templates
+- Form Dialogs
+- Responsive Dialog
 
-- Forms
+### Forms
+
+- Contact Form
+
+## Related components
+
+`syn-button`, `syn-checkbox-group`, `syn-checkbox`, `syn-combobox`, `syn-dropdown`, `syn-file`, `syn-input`, `syn-radio-group`, `syn-radio`, `syn-range`, `syn-select`, `syn-switch`, `syn-textarea`

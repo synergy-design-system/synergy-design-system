@@ -40,6 +40,16 @@ Textareas collect data from the user and allow multiple lines of text.
 - Use helper and error text that can be announced by assistive technologies (e.g., by linking descriptions and errors to the field).
 - Prefer keeping the field enabled by default and validate on submit or during input instead of blocking input unnecessarily.
 
-## Related Templates
+## Used in templates
 
-- Forms
+### Dialog
+
+- Form Dialogs
+
+### Forms
+
+- Contact Form
+
+## Related components
+
+`syn-fieldset`, `syn-validate`

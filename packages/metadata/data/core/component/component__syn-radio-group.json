@@ -211,10 +211,8 @@
       "related": {
         "components": [
           "syn-radio",
-          "syn-radio-button"
-        ],
-        "templates": [
-          "Forms"
+          "syn-radio-button",
+          "syn-validate"
         ]
       },
       "usageGuidelines": [
@@ -384,6 +382,22 @@
     {
       "id": "component:syn-button-group",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-fieldset",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-radio-button",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-radio",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-validate",
+      "type": "relates"
     }
   ],
   "since": "1.0.0",

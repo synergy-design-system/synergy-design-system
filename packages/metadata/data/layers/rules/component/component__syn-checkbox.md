@@ -35,10 +35,12 @@ Checkboxes allow the user to toggle an option on or off.
 - Nesting other interactive elements like links inside labels should be avoided.
 - An error-text with a warning icon should be placed underneath an invalid checkbox. Error messages should always provide hints for solutions.
 
-## Related Components
+## Used in templates
 
-- syn-checkbox-group
+### Forms
 
-## Related Templates
+- Contact Form
 
-- Forms
+## Related components
+
+`syn-checkbox-group`, `syn-fieldset`, `syn-switch`, `syn-validate`

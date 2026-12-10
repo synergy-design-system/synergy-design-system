@@ -358,10 +358,14 @@
       "related": {
         "components": [
           "syn-option",
-          "syn-optgroup"
+          "syn-optgroup",
+          "syn-validate"
         ],
         "templates": [
-          "Forms"
+          {
+            "exampleId": "templates-forms--contact-form",
+            "id": "template:forms"
+          }
         ]
       },
       "usageGuidelines": [
@@ -586,6 +590,27 @@
     {
       "id": "component:syn-tag",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-fieldset",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-optgroup",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-option",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-validate",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-forms--contact-form",
+      "id": "template:forms",
+      "type": "usedIn"
     }
   ],
   "since": "2.8.0",

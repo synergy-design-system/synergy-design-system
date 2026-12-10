@@ -14,9 +14,6 @@ export default {
     components: [
       'syn-range',
     ],
-    templates: [
-      'Forms',
-    ],
   },
   usageGuidelines: [
     {

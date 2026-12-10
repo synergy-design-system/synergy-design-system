@@ -122,6 +122,12 @@
       "related": {
         "components": [
           "syn-details"
+        ],
+        "templates": [
+          {
+            "exampleId": "templates-dialog--responsive-dialog",
+            "id": "template:dialog"
+          }
         ]
       },
       "usageGuidelines": [
@@ -238,7 +244,17 @@
   },
   "name": "syn-accordion",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-details",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-dialog--responsive-dialog",
+      "id": "template:dialog",
+      "type": "usedIn"
+    }
+  ],
   "since": "2.3.0",
   "sources": [
     "packages/angular/components/accordion/accordion.component.ts",

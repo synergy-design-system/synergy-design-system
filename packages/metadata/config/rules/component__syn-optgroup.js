@@ -12,9 +12,6 @@ export default {
       'syn-combobox',
       'syn-option',
     ],
-    templates: [
-      'Forms',
-    ],
   },
   usageGuidelines: [
     {

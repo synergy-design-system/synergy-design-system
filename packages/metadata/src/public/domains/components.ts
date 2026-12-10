@@ -1,4 +1,5 @@
 import { createMetadataStore } from '../store.js';
+import { readLinksForEntity } from '../links.js';
 import {
   type ComponentAngularCustom,
   type ComponentCustom,
@@ -7,6 +8,7 @@ import {
   type ComponentVueCustom,
   type LayerName,
   type MetadataEntity,
+  type MetadataLinks,
   type MetadataStoreOptions,
   type PublicRequestOptions,
   type PublicResponse,
@@ -37,6 +39,7 @@ export type ComponentFramework = 'angular' | 'react' | 'vanilla' | 'vue';
 /** Options for retrieving high-level component data content. */
 export type ComponentDataQueryOptions = {
   framework?: ComponentFramework;
+  includeLinks?: boolean;
   layer?: ComponentDataLayer;
 };
 
@@ -55,6 +58,7 @@ export type ComponentFrameworkDetails =
 export type ComponentLayerContent = {
   content: string;
   layer: LayerName;
+  links?: MetadataLinks;
   path: string;
 };
 
@@ -403,6 +407,7 @@ export const getDataForComponent = async (
     component: metadata.data.id,
     framework: resolvedFramework,
     layer: metadata.meta.resolvedLayer,
+    ...(options.includeLinks ? { links: await readLinksForEntity(store, metadata.data) } : {}),
     requestedFrameworkDetails: frameworkDetails,
     warnings: metadata.meta.warnings,
   };

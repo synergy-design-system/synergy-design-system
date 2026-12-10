@@ -44,6 +44,59 @@ describe('component-info tool', () => {
     assert.match(infoContent.text, /syn-button|button/i);
   });
 
+  it('discovers validation from a form control and retrieves required-field composition rules', async () => {
+    const control = toToolResponse(await session.client.callTool({
+      arguments: { component: 'syn-input', framework: 'vanilla', layer: 'rules' },
+      name: 'component-info',
+    }));
+    assert.match(control.content.map(entry => entry.text).join('\n'), /## Related components\n\n[^\n]*`syn-validate`/);
+    const validation = toToolResponse(await session.client.callTool({
+      arguments: { component: 'syn-validate', framework: 'vanilla', layer: 'rules' },
+      name: 'component-info',
+    }));
+    const rules = validation.content.map(entry => entry.text).join('\n');
+    assert.match(rules, /### Required Field Composition/);
+    assert.match(rules, /keep required on the form control/);
+    assert.match(rules, /variant="inline" or variant="tooltip"/);
+    assert.match(rules, /validates only its first slotted element/);
+  });
+
+  it('returns nested-navigation restrictions and Overview guidance for both navigation components', async () => {
+    for (const component of ['syn-nav-item', 'syn-side-nav']) {
+      const response = toToolResponse(await session.client.callTool({
+        arguments: { component, framework: 'vanilla', layer: 'rules' },
+        name: 'component-info',
+      }));
+      const rules = response.content.map(entry => entry.text).join('\n');
+      assert.match(rules, /ignores href/);
+      assert.match(rules, /expandable section without href/);
+      assert.match(rules, /Overview/);
+      if (component === 'syn-nav-item') {
+        assert.match(rules, /slot="children"/);
+        assert.match(rules, /automatic --indentation values, capped at 2/);
+      }
+    }
+  });
+
+  it('directs shell components to AppShell examples and retains composition requirements', async () => {
+    const sections = await Promise.all(['syn-header', 'syn-side-nav', 'syn-prio-nav', 'syn-nav-item'].map(async (component) => {
+      const response = toToolResponse(await session.client.callTool({
+        arguments: { component, layer: 'rules' },
+        name: 'component-info',
+      }));
+      const content = response.content.map(entry => entry.text).join('\n');
+      const section = content.match(/### Creating Application Shells\n([\s\S]*?)(?=\n### |\n## |$)/)?.[1];
+      assert.ok(section, component);
+      assert.match(section, /template-list, template-list-examples and template-info/);
+      assert.match(section, /composition baseline, not just visual inspiration/);
+      assert.match(section, /wrapper structure, layout CSS/);
+      assert.match(section, /connectSideNavigation/);
+      assert.match(section, /burger-menu handling when no side navigation is present/);
+      return section;
+    }));
+    assert.equal(new Set(sections).size, 1);
+  });
+
   it('returns framework-specific rules when framework is provided', async () => {
     const response = await session.client.callTool({
       arguments: {

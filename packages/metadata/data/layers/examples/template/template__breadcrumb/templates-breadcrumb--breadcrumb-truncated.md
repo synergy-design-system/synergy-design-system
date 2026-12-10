@@ -1,5 +1,9 @@
 ## Breadcrumb Truncated
 
+### Directly used components
+
+`syn-breadcrumb-item`, `syn-breadcrumb`, `syn-dropdown`, `syn-header`, `syn-icon-button`, `syn-menu-item`, `syn-menu`
+
 ```html
 <div id="breadcrumb-truncated" class="synergy-demo-application">
   <syn-header label="Synergy"></syn-header>

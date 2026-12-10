@@ -49,6 +49,38 @@ Buttons represent actions that are available to the user.
 - For icon-only: Include an ARIA label describing its function (e.g., "Expand section") to ensure the button is accessible to screen readers.
 - Prefer keeping the button enabled by default by relying on default values or by validating on submit.
 
-## Related Templates
+## Used in templates
 
-- Forms
+### Dialog
+
+- Confirmation Dialogs
+- Form Dialogs
+- Responsive Dialog
+
+### Forms
+
+- Contact Form
+- Multiple Files Upload Form
+
+### Table
+
+- Table Product
+- Table Shadow Left Column
+- Table Shadow Right Column
+- Table Shadow Top Row
+- Table With Alternating Rows
+- Table With Borders
+- Table With Header
+
+### Tag Group
+
+- ↳ Tablet
+- Tag Group
+
+### Tooltip
+
+- Single Instance
+
+## Related components
+
+`syn-button-group`, `syn-fieldset`, `syn-icon-button`, `syn-icon`

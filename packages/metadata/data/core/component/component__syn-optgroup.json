@@ -55,9 +55,6 @@
           "syn-select",
           "syn-combobox",
           "syn-option"
-        ],
-        "templates": [
-          "Forms"
         ]
       },
       "usageGuidelines": [
@@ -165,6 +162,18 @@
     {
       "id": "component:syn-divider",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-combobox",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-option",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-select",
+      "type": "relates"
     }
   ],
   "since": "1.5.0",

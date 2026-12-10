@@ -15,6 +15,7 @@ import {
 export { clearMetadataStoreCache, createMetadataStore, getMetadataInfo } from './store.js';
 export { generateSkillBundle } from './skills/index.js';
 export { getSynergyLogo } from './branding.js';
+export { createIconRecommendationLookup } from './icon-recommendations.js';
 export type { SkillBundleOptions, SkillName } from './skills/index.js';
 export { getAssetMetadata, listAssets, searchIcons } from './domains/assets.js';
 export { getIntentPolicyDocument, getIntentPolicyDocuments } from './domains/intent-policy-document.js';
@@ -27,6 +28,10 @@ export {
 } from './domains/components.js';
 export { getFontMetadata, listFonts } from './domains/fonts.js';
 export { getExample, listExamples } from './domains/examples.js';
+export { readLinksForEntity } from './links.js';
+export type {
+  ComponentRules, RelatedReference, StyleRules, TemplateRules,
+} from '../config/types.js';
 export { getMigrations } from './domains/migrations.js';
 export { getDataForSetup } from './domains/setup.js';
 export { getDataForStyle, getStyleMetadata, listStyles } from './domains/styles.js';
@@ -132,6 +137,7 @@ export type {
   FontEntity,
   FrameworkProfile,
   IconFilterMode,
+  IconRecommendation,
   IconSearchQuery,
   IconSearchResult,
   LayerName,
@@ -139,6 +145,8 @@ export type {
   MetadataIndex,
   MetadataIndexEntry,
   MetadataLayerRef,
+  MetadataLink,
+  MetadataLinks,
   MetadataQuery,
   MetadataRelationRef,
   MetadataStore,
@@ -169,6 +177,7 @@ export type {
   PublicResponseMeta,
   StyleCustom,
   StyleEntity,
+  TemplateCustom,
   TokenCustom,
   TokenEntity,
   Verbosity,

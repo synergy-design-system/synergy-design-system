@@ -1,0 +1,9 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { RulesHelper } from '../../../src/helpers/rules-helper.tsx';
+import * as Stories from '../../templates/appshell.stories.tsx';
+
+<Meta title="Templates/AppShell/Overview" tags={['Rules', 'A11y']} />
+
+<RulesHelper forItem="template:appshell" title="AppShell" description={Stories.default.parameters.docs.description.component}>
+  <Canvas of={Stories.SideNavigation} />
+</RulesHelper>

@@ -39,10 +39,6 @@ Ticks visually improve positioning on range sliders.
 - When subdivision ticks are unlabeled, ensure major labeled ticks still provide enough context for orientation.
 - For precise input scenarios, provide an additional text or numeric input method because ticks are not interactive controls.
 
-## Related Components
+## Related components
 
-- syn-range
-
-## Related Templates
-
-- Forms
+`syn-range`

@@ -35,7 +35,7 @@ export const GET = async ({ params, props }: {
 	}
 
 	const [styleMetadata, styleData] = await Promise.all([
-		getStyleMetadata(styleId, {}, metadataStoreOptions),
+		getStyleMetadata(styleId, { includeLayerRefs: true }, metadataStoreOptions),
 		getDataForStyle(styleId, {}, metadataStoreOptions),
 	]);
 
@@ -49,15 +49,23 @@ export const GET = async ({ params, props }: {
 	}
 
 	const style = styleMetadata.data;
+	const rulesData = style.layers?.rules?.length
+		? await getDataForStyle(styleId, { layer: 'rules' }, metadataStoreOptions)
+		: null;
+	if (rulesData && !rulesData.data?.rules) {
+		throw new Error(`Unable to load rules for ${styleId}: ${rulesData.errors?.map(error => error.message).join('; ') ?? 'Missing rules content.'}`);
+	}
+	const rules = rulesData?.data?.rules?.map(entry => entry.content.trimEnd()).join('\n\n') ?? '';
 	const htmlUrl = toAppHref(`/style/${routeId}`);
 	const examples = styleData.data?.examples?.map(example => example.content.trimEnd()).join('\n\n') ?? '';
 
 	const lines = [
 		`# ${style.name}`,
 		'',
-		'This page forwards the style examples markdown from the metadata package.',
+		'This page forwards the available style rules and examples markdown from the metadata package.',
 		`Human-facing HTML page: ${htmlUrl}`,
 		'',
+		...(rules ? ['## Rules', rules] : []),
 		'## Examples',
 		examples || '- No examples available.',
 	].join('\n\n');

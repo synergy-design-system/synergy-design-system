@@ -45,3 +45,11 @@ Dialogs, sometimes called "modals", appear above the page and require the user's
 ## Known Issues
 
 - **Firefox / Chrome**: When the headline is set by slot instead of attribute, the dialog name is not being announced by VoiceOver in Chrome and Firefox.
+
+## Used in templates
+
+### Dialog
+
+- Confirmation Dialogs
+- Form Dialogs
+- Responsive Dialog

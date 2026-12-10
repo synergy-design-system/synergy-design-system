@@ -6,38 +6,55 @@ import {
   type Cluster,
   ClusterSchema,
   ComponentOverrideSchema,
-  type ComponentRules,
   ComponentRulesSchema,
   type ConfigContext,
   type EnrichedOverride,
+  type EntityRules,
   type StorybookArtifact,
   StorybookArtifactSchema,
+  StyleRulesSchema,
+  TemplateRulesSchema,
 } from './types.js';
 
 const parseJsonUnknown = (content: string): unknown => JSON.parse(content) as unknown;
 
 /**
- * Load component rules from package config/rules.
+ * Load component, template and style rules from package config/rules.
  */
-async function loadRules(configDir: string): Promise<Map<string, ComponentRules>> {
-  const rules = new Map<string, ComponentRules>();
+async function loadRules(configDir: string): Promise<Map<string, EntityRules>> {
+  const rules = new Map<string, EntityRules>();
   const rulesDir = resolve(configDir, 'rules');
-
+  let files: string[];
   try {
-    const files = await readdir(rulesDir);
-    for (const file of files) {
-      if (!file.endsWith('.js')) continue;
-      const filePath = join(rulesDir, file);
-      const fileUrl = pathToFileURL(filePath).href;
-      const mod = await import(fileUrl) as { default: unknown };
-      const parsed = ComponentRulesSchema.parse(mod.default);
-      const entityId = decodeEntityIdFromPath(file.replace('.js', ''));
-      rules.set(entityId, parsed);
-    }
-  } catch {
-    // Rules directory is optional
+    files = await readdir(rulesDir);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return rules;
+    throw error;
   }
-
+  for (const file of files.toSorted()) {
+    if (!file.endsWith('.js')) continue;
+    const entityId = decodeEntityIdFromPath(file.replace('.js', ''));
+    const fileUrl = pathToFileURL(join(rulesDir, file)).href;
+    const mod = await import(fileUrl) as { default: unknown };
+    let parsed: EntityRules;
+    let declaredId: string;
+    if (entityId.startsWith('component:')) {
+      parsed = ComponentRulesSchema.parse(mod.default);
+      declaredId = `component:${parsed.component}`;
+    } else if (entityId.startsWith('template:')) {
+      parsed = TemplateRulesSchema.parse(mod.default);
+      declaredId = `template:${parsed.template}`;
+    } else if (entityId.startsWith('style:')) {
+      parsed = StyleRulesSchema.parse(mod.default);
+      declaredId = `style:${parsed.style}`;
+    } else {
+      throw new Error(`Unsupported rules entity "${entityId}" in file "${file}".`);
+    }
+    if (declaredId !== entityId) {
+      throw new Error(`Rules file "${file}" declares "${declaredId}" instead of "${entityId}".`);
+    }
+    rules.set(entityId, parsed);
+  }
   return rules;
 }
 

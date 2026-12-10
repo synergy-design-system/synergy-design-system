@@ -3,6 +3,14 @@
 If using a table with borders, sticky row and scrolling mechanism together, the 'border-collapse'
 property should be set to 'separate'. Otherwise the table will have some strange behaviors.
 
+### Directly used components
+
+`syn-button`, `syn-icon`
+
+### Directly used styles
+
+`syn-table-cell`, `syn-table`
+
 ```html
 <div id="vertical-scrollable-table">
   <table class="syn-table--default">

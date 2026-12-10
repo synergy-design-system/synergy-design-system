@@ -180,6 +180,18 @@
     {
       "id": "component:syn-divider",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-divider",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-menu-item",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-menu",
+      "type": "relates"
     }
   ],
   "since": "1.12.0",

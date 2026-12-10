@@ -108,6 +108,14 @@
         "Use to provide clear separation between sections, helping users understand content flow. Screen readers announce dividers, offering context about transitions between sections."
       ],
       "component": "syn-divider",
+      "related": {
+        "templates": [
+          {
+            "exampleId": "templates-forms--multiple-files-upload-form",
+            "id": "template:forms"
+          }
+        ]
+      },
       "usageGuidelines": [
         {
           "content": [
@@ -215,7 +223,17 @@
   },
   "name": "syn-divider",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-menu-label",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-forms--multiple-files-upload-form",
+      "id": "template:forms",
+      "type": "usedIn"
+    }
+  ],
   "since": "1.4.0",
   "sources": [
     "packages/angular/components/divider/divider.component.ts",

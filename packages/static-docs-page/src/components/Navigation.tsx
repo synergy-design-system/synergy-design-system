@@ -21,7 +21,6 @@ type NavigationSection = {
 	iconName: string;
 	entries: NavigationEntry[];
 	slot?: 'footer';
-	showIntentBadge?: boolean;
 };
 
 function isCurrentPathWithinRoot(path: string, rootPath: string): boolean {
@@ -43,7 +42,6 @@ export default function Navigation({ basePath, currentPath }: NavigationProps) {
 		id: section.id,
 		name: section.name,
 		rootPath: section.rootPath,
-		showIntentBadge: section.showIntentBadge,
 		slot: section.slot,
 	}));
 
@@ -58,11 +56,6 @@ export default function Navigation({ basePath, currentPath }: NavigationProps) {
 		>
 			<syn-icon slot="prefix" name={section.iconName} library="sidenav" />
 			{section.name}
-			{section.showIntentBadge && (
-				<syn-tooltip slot="suffix" content="Intent policies are currently in development and subject to change.">
-					<syn-badge variant="warning">!</syn-badge>
-				</syn-tooltip>
-			)}
 
 			{section.entries.map(entry => (
 				<syn-nav-item

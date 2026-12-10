@@ -31,10 +31,13 @@ Tags are used as labels to organize things or to indicate a selection.
 - When tags are presented as a set (for example, active filters), provide group context with a clear label via syn-tag-group or an equivalent labeled container.
 - After a tag is removed, move focus predictably to a logical next element and provide feedback about the updated state when relevant.
 
-## Related Components
+## Used in templates
 
-- syn-tag-group
+### Tag Group
 
-## Related Templates
-
+- ↳ Tablet
 - Tag Group
+
+## Related components
+
+`syn-tag-group`

@@ -169,7 +169,10 @@
           "syn-checkbox"
         ],
         "templates": [
-          "Forms"
+          {
+            "exampleId": "templates-forms--contact-form",
+            "id": "template:forms"
+          }
         ]
       },
       "usageGuidelines": [
@@ -321,7 +324,21 @@
   },
   "name": "syn-checkbox-group",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-checkbox",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-fieldset",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-forms--contact-form",
+      "id": "template:forms",
+      "type": "usedIn"
+    }
+  ],
   "since": "3.18.0",
   "sources": [
     "packages/angular/components/checkbox-group/checkbox-group.component.ts",

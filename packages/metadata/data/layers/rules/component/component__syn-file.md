@@ -36,10 +36,16 @@ File controls allow selecting an arbitrary number of files for uploading.
 - Ensure drag and drop interactions are complemented by a clickable file picker.
 - Expose validation errors in text and not by color alone.
 
-## Related Components
+## Used in templates
 
-- syn-validate
+### Forms
 
-## Related Templates
+- Multiple Files Upload Form
 
-- Forms
+### Localization
+
+- Dynamically Set Localizations
+
+## Related components
+
+`syn-fieldset`, `syn-validate`

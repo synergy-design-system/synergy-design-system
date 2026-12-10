@@ -1,5 +1,13 @@
 ## Multiple Files Upload Form
 
+### Directly used components
+
+`syn-button`, `syn-divider`, `syn-file`, `syn-icon-button`, `syn-spinner`
+
+### Directly used styles
+
+`syn-heading`
+
 ```html
 <div class="synergy-upload-form-demo">
   <h1 class="syn-heading--3x-large">Multiple files upload</h1>

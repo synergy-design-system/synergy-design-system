@@ -22,7 +22,7 @@ Each component page renders the following sections from the canonical metadata:
 
 - **Header** — component name, status badge (`stable` / `deprecated` / `experimental`), `since` version badge, and icon-button links to the Figma and Storybook documentation pages.
 - **Description** — summary text from the component metadata.
-- **Related components and links** — linked list of related components and templates derived from the rules layer.
+- **Related components and links** — linked list of related components, templates and styles from the resolved metadata graph, including inverse authored relationships. Example-scoped references are grouped into one link per entity. The section is omitted when all three lists are empty. Precise example links remain available through the metadata API.
 - **Rules** — structured usage guidelines broken down into:
   - Common use cases
   - Named usage guideline categories (e.g. behaviour, content, styling)
@@ -42,7 +42,7 @@ Each template page renders:
 
 - **Header** — template name and metadata generation timestamp.
 - **Description** — summary from the template metadata.
-- **Code samples** — fenced code blocks extracted from the template's markdown example layer, grouped by section heading and displayed with syntax highlighting.
+- **Code samples** — fenced code blocks extracted from individual template examples and displayed with syntax highlighting. Each sample links its directly used styles to their local documentation pages, using the exact example ID rather than its potentially duplicated title. Empty style lists are omitted; source paths identify the individual examples.
 
 ### Style pages (`/style/:id`)
 
@@ -114,6 +114,20 @@ STATIC_DOCS_BASE=/static-docs pnpm --filter @synergy-design-system/static-docs-p
 ```
 
 Output is written to `dist/`.
+
+## Validation
+
+From the repository root, run:
+
+```bash
+node --test --test-timeout=120000 packages/static-docs-page/test/style-links.test.mjs
+```
+
+These regression tests build temporary metadata fixtures under both root and
+`/knowledge` hosting. They check style-only and inverse component relationships,
+deduplication, exact template-story usage, empty sections, local link targets,
+template/style AI rules forwarding and omission of unavailable rules.
+Build metadata first when its implementation or generated inputs have changed.
 
 ## Preview
 
@@ -203,3 +217,5 @@ src/
 - Metadata-backed rendering ensures docs stay aligned with the current Synergy source packages.
 - Pages are deterministic and suitable for crawling or file-based ingestion pipelines.
 - Discovery files include `llms.txt`, the exhaustive `llms-full.txt` URL index, and `sitemap.xml`.
+- Component AI Markdown inherits URL-free template usage and explicitly related component/style sections from the metadata rules layer. Template AI Markdown includes available template rules before examples and inherits per-story component/style usage headings from the examples layer; template HTML retains the story titles for its code samples. Empty sections are omitted; no related source content is embedded.
+- Style AI Markdown includes available metadata rules before examples, including usage, accessibility and template-discovery guidance. Styles without a rules layer omit that section.

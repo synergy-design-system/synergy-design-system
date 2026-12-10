@@ -1,5 +1,13 @@
 ## Table Product
 
+### Directly used components
+
+`syn-button`, `syn-icon`
+
+### Directly used styles
+
+`syn-table-cell`, `syn-table`
+
 ```html
 <div id="product-table">
   <table class="syn-table--default">

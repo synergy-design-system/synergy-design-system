@@ -194,7 +194,66 @@
       "component": "syn-button",
       "related": {
         "templates": [
-          "Forms"
+          {
+            "exampleId": "templates-dialog--confirmation-dialogs",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-dialog--form-dialogs",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-dialog--responsive-dialog",
+            "id": "template:dialog"
+          },
+          {
+            "exampleId": "templates-forms--contact-form",
+            "id": "template:forms"
+          },
+          {
+            "exampleId": "templates-forms--multiple-files-upload-form",
+            "id": "template:forms"
+          },
+          {
+            "exampleId": "templates-table--table-with-header",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-with-alternating-rows",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-with-borders",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-shadow-left-column",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-shadow-right-column",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-shadow-top-row",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-table--table-product",
+            "id": "template:table"
+          },
+          {
+            "exampleId": "templates-tag-group--tag-group",
+            "id": "template:tag-group"
+          },
+          {
+            "exampleId": "templates-tag-group--tag-group-tablet",
+            "id": "template:tag-group"
+          },
+          {
+            "exampleId": "templates-tooltip--single-instance",
+            "id": "template:tooltip"
+          }
         ]
       },
       "usageGuidelines": [
@@ -370,6 +429,97 @@
     {
       "id": "component:syn-spinner",
       "type": "dependsOn"
+    },
+    {
+      "id": "component:syn-button-group",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-fieldset",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-icon-button",
+      "type": "relates"
+    },
+    {
+      "id": "component:syn-icon",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-dialog--confirmation-dialogs",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-dialog--form-dialogs",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-dialog--responsive-dialog",
+      "id": "template:dialog",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-forms--contact-form",
+      "id": "template:forms",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-forms--multiple-files-upload-form",
+      "id": "template:forms",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-product",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-shadow-left-column",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-shadow-right-column",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-shadow-top-row",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-with-alternating-rows",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-with-borders",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-table--table-with-header",
+      "id": "template:table",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-tag-group--tag-group-tablet",
+      "id": "template:tag-group",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-tag-group--tag-group",
+      "id": "template:tag-group",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-tooltip--single-instance",
+      "id": "template:tooltip",
+      "type": "usedIn"
     }
   ],
   "since": "1.0.0",

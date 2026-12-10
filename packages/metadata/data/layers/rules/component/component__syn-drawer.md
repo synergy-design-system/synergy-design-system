@@ -39,7 +39,3 @@ Drawers slide in from a container to expose additional options and information.
 
 - Always provide a label for the drawer so that screenreaders correctly announce the component.
 - Make sure that the close button is always visible to ensure users are able to close the drawer.
-
-## Related Templates
-
-- AppShell

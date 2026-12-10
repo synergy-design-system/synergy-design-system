@@ -14,6 +14,14 @@ that can be used to add applications name, toolbar and primary navigation.
 
 ## Usage Guidelines
 
+### Creating Application Shells
+
+- When creating an application shell with a header, navigation and content area, consult the AppShell templates before assembling individual components.
+- Choose a documented side, rail, sticky or top-navigation example that matches the intended layout. Retrieve its complete example code and template rules, not only the individual component APIs. With MCP, use template-list, template-list-examples and template-info with the returned template name and example ID.
+- Use the selected template as the composition baseline, not just visual inspiration. Preserve its wrapper structure, layout CSS, header/navigation slot placements and connector handling when adapting the layout.
+- Preserve the connection between the matching header and side navigation, including connectSideNavigation where used by the example, and the burger-menu handling when no side navigation is present. Do not assume that copying header and navigation markup alone reproduces the complete shell behavior.
+- Consult the rules for the directly used components and styles. Replace demo navigation with application-owned routing and verify opening, closing and responsive behavior in the adapted shell.
+
 ### Layout
 
 - Place navigation items in the navigation slot, the logo at the left, and meta navigation on the right in wider viewports to keep consistency across products.
@@ -38,11 +46,43 @@ that can be used to add applications name, toolbar and primary navigation.
 - Provide a unique ID on the header container for skip links, ensuring keyboard users can quickly bypass navigation if desired.
 - When placing a logo in the header, the alt text should describe its target (e.g., 'Start Page') rather than the image itself (e.g., 'SICK Logo'), and it should either match the visual label or at least start with the same words.
 
-## Related Components
+## Used in templates
 
-- syn-prio-nav
-- syn-nav-item
+### Appshell
 
-## Related Templates
+- Alternative Background
+- Rail Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--rail-navigation-mobile`)
+- Side Navigation Shrinking Content
+- Side Navigation
+- Sticky Navigation (Desktop)
+- ↳ Tablet (`templates-appshell--sticky-navigation-mobile`)
+- Top Navigation
 
-- AppShell
+### Breadcrumb
+
+- Breadcrumb Responsive
+- Breadcrumb Short
+- Breadcrumb Truncated
+
+### Dialog
+
+- Confirmation Dialogs
+- Form Dialogs
+- Responsive Dialog
+
+### Footer
+
+- Footer Within Appshell
+
+### Localization
+
+- Dynamically Set Localizations
+
+### Tooltip
+
+- Single Instance
+
+## Related components
+
+`syn-nav-item`, `syn-prio-nav`, `syn-side-nav`

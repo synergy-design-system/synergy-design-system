@@ -104,7 +104,14 @@
           "syn-tag"
         ],
         "templates": [
-          "Tag-Group"
+          {
+            "exampleId": "templates-tag-group--tag-group",
+            "id": "template:tag-group"
+          },
+          {
+            "exampleId": "templates-tag-group--tag-group-tablet",
+            "id": "template:tag-group"
+          }
         ]
       },
       "usageGuidelines": [
@@ -223,7 +230,22 @@
   },
   "name": "syn-tag-group",
   "package": "components",
-  "relations": [],
+  "relations": [
+    {
+      "id": "component:syn-tag",
+      "type": "relates"
+    },
+    {
+      "exampleId": "templates-tag-group--tag-group-tablet",
+      "id": "template:tag-group",
+      "type": "usedIn"
+    },
+    {
+      "exampleId": "templates-tag-group--tag-group",
+      "id": "template:tag-group",
+      "type": "usedIn"
+    }
+  ],
   "since": "3.7.0",
   "sources": [
     "packages/angular/components/tag-group/tag-group.component.ts",

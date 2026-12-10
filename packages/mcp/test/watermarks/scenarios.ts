@@ -276,7 +276,8 @@ export const WATERMARK_SCENARIOS: WatermarkScenario[] = [
       template: 'Appshell',
     },
     budget: {
-      maxRegressionAbs: 500,
+      // AppShell includes usage rules and per-example component and style references.
+      maxRegressionAbs: 800,
       maxRegressionPct: 20,
       maxTokens: 18000,
     },

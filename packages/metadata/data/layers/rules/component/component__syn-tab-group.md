@@ -33,3 +33,7 @@ Tab groups organize content into a container that shows one section at a time.
 - The tab group takes a single tabstop, then focus moves to the first interactive element in the tab panel, or the tab panel if there is none. Arrow keys should be used to move between tabs.
 - Use only for non-critical information. Hiding content can become a potential barrier, making it more challenging for users to access information.
 - For purely decorative images, ALT-tags should be left empty so that screen readers can bypass them and concentrate on conveying meaningful content.
+
+## Related components
+
+`syn-tab-panel`, `syn-tab`

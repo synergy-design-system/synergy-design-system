@@ -1,5 +1,13 @@
 ## Table With Borders
 
+### Directly used components
+
+`syn-button`, `syn-icon`
+
+### Directly used styles
+
+`syn-table`
+
 ```html
 <table class="syn-table--border">
   <thead>

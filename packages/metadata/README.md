@@ -186,7 +186,6 @@ outline icon keys and validated during the metadata build.
 Filled and outline entities include only recommendations available in that variant.
 Recommendations marked provisional are awaiting expert review.
 
-
 ### Build modes
 
 From the repository root:
